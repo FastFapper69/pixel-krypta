@@ -708,3 +708,8 @@ Jakub: „zapracuj ho … zatím nic nepushuj na web“. Rozhodnutí: věž úr.
 - Viditelnost: střely nepřátel s obrysem a pulzem, posuvníky „Moje útoky“ / „Střely nepřátel“ (`save.fxo`, `save.esh`, jen zařízení), mazlíček modrý obrys.
 - Přezdívka až 18 znaků v klientu; **serverová migrace `supabase/migrations/20261206a_nick_18.sql` čeká na souhlas uživatele – bez ní server delší přezdívky odmítne, před nasazením spustit.**
 - Testy: proklik 495 kliků 0 chyb JS, menucheck, savekeys, i18n static, novinky, runpole OK.
+
+## Ze stavu CLAUDE.md (přesunuto 6. 12. 2026)
+- **12w Kovárna postupně** (`treeVis`, tajné uzly, pečeť + `spotOn` na nový uzel, `docs/KOVARNA.md`, test `kovarna-postupne.js`); popisek „Schopnosti“. **Návrhy, jak strom udělat zajímavější, v `docs/KOVARNA.md` – čekají na uživatele.** Zbývá z auditu: hrdinové (H1–H3).
+- **12v audit grafiky, 2. dávka:** Aurel větší (24×21), úhoř a Stín pod ledem vlastní sprity (`BOSS_DEFS.eel/serpent.rows`), věže Střelecká/Dělo/Ohniště/Písečný vír překreslené; úvodní karta bosse `by=Math.max(6,…)`. Zbývá hrdinové (H1–H3) a Kovárna: postupné odemykání (uživatel schválil) + návrhy, jak strom udělat zajímavější.
+- **12u audit grafiky, 1. dávka** (uživatel: „udělej všechno“): bič a Řetězový bič (`whip` kresba ve 3 fázích, `crack`, značka drápů `e.wm`), Světelné kopí poprvé vidět (`sspear`), Halapartna, Šípy; černá díra fialově (`explode(x,y,r,d,1)`, `BOOM_VOID`); čísla poškození sčítaná (`e.nr`), menší; ohnivé plochy průhlednější; pečeť jen u nové zbraně; **zvuky map do rytmu**: nový zvon (telefon), `lava` + `lavaSpit` (prskání na každou druhou dobu), `warn` u erupcí/lavin/chapadel, `bridge`, `boom` se středním pásmem. Zbývá: bossové, věže, hrdinové (`docs/AUDIT-GRAFIKY.md`).
