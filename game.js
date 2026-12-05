@@ -57,7 +57,7 @@ function loadSave(){let raw=null,s=null;try{raw=localStorage.getItem(SAVE_KEY);}
 function clamp01(x){return isFinite(x)?Math.max(0,Math.min(1,x)):1;}
 const SYNC_KEYS=['coins','heroes','cleared','best','meta','stats','updated','mats','hlv','inv','eq','nm','pity','daily','codex','uidc','qd','qw','coopPlayed','ach','title','tut','newsSeen','unl','ch','fin','fb','fzIntro','setP','chT','tw','pets','metaV','seen','nmw','nmV','econV','esF','esD','endD','endB','chD','endW','setCh','htal','hpr','av',
   // 09h–09m keys (Cesta mechanik, příběh, runy, Souhvězdí, týdenní výzva, věže) – každý nový klíč v save patří sem i do loadSave, kontrola tests/tools/savekeys.js
-  'feat','featNew','featSum','storyNew','runes','runeDay','sky','wk','twU','acol','reb','rbw','rebN'];
+  'feat','featNew','featSum','storyNew','runes','runeDay','sky','wk','twU','acol','ash','rbBest','rebN','clE','nmE'];
 function persist(){save.updated=Date.now();save.version=save.version||SAVE_VER;if(save.mats&&save.mats.shard>6000){const x=save.mats.shard-6000;save.mats.shard=6000;save.coins=(save.coins||0)+Math.floor(x/3);}try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){saveRetry();}cloudSave();}
 // full storage: drop cached map postcards (they redraw on demand) and try again; warn once per session if it still fails
 let saveWarned=false;function saveRetry(){try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf('pk-th-')===0)localStorage.removeItem(k);}localStorage.setItem(SAVE_KEY,JSON.stringify(save));return;}catch(e){}if(!saveWarned){saveWarned=true;try{note(_t('Postup se neuložil – telefon je plný.'),5000);}catch(e){}}}
@@ -2913,7 +2913,7 @@ const META=[
 const META_RANKS=[{to:10,col:'#d08850'},{to:20,col:'#c8d0dc',mat:'shard',need:'trun'},{to:30,col:'#f6c744',mat:'ess',need:'brana'}],META_MAX=30;
 const REV_HP=[0,.5,.7,.9],REV_COST=[{gold:400},{gold:1500,shard:40},{gold:4000,shard:40,ess:10}];
 const metaRank=L=>L<10?0:L<20?1:2;
-const metaOpen=r=>!META_RANKS[r].need||!!(save.cleared&&save.cleared[META_RANKS[r].need]);
+const metaOpen=r=>!META_RANKS[r].need||clEver(META_RANKS[r].need);
 function mB(id,L){const M=META.find(m=>m.id===id);if(!M||!M.per)return 0;L=L||0;return M.per*(Math.min(L,10)+.5*clamp(L-10,0,10)+.25*clamp(L-20,0,10));}
 function metaCost(M,L){if(M.rev)return REV_COST[L]||null;if(L>=META_MAX)return null;const c={gold:Math.round(M.base*Math.pow(1.115,L))};
   if(L>=10)c.shard=Math.round((3+(L-10))*2*M.base/35);if(L>=20)c.ess=2+(L-20);return c;}
@@ -3714,7 +3714,7 @@ function startRun(heroId,mapId,o){metaInit();treeMigrate();if(BI){BI=null;biLine
     p:{x:map.size/2,y:map.size/2,hp:100,max:100,inv:0,r:4,face:{x:0,y:1},moving:false,anim:0,flash:0,haz:0,reg:0},
     W:{},P:{},enemies:[],shots:[],eshots:[],gems:[],items:[],fx:[],parts:[],nums:[],
     spawnT:.4,eliteI:0,evI:0,combo:0,comboT:0,hitstop:0,flashScr:0,amb:[],beatNow:false,barNow:false,gemChain:0,boss:null,bossSpawned:false,revived:false,shake:0,over:false,won:false,cam:{x:0,y:0},lastHud:{}};
-  run.nm=o.nm||0;run.reb=o.reb||0;run.mod=o.mod||null;run.mods=o.mods||(o.mod?[o.mod]:[]);run.wk=!!o.wk;run.mat=0;run.endless=!!o.endless;run.trial=!!o.mod&&!mapUnlocked(mapId);
+  run.nm=o.nm||0;run.mod=o.mod||null;run.mods=o.mods||(o.mod?[o.mod]:[]);run.wk=!!o.wk;run.mat=0;run.endless=!!o.endless;run.trial=!!o.mod&&!mapUnlocked(mapId);
   run.thm=o.mod||o.endless?null:qTheme().id; // theme of the day bonus (not in the challenges)
   {const nw=(save.wNew||[]).filter(id=>WEAPONS[id]&&wOpen(id)&&id!==hero.start);if(nw.length&&!o.coop)setTimeout(()=>{if(run&&!run.over)toast(_t('Nová zbraň: ')+nw.map(id=>WEAPONS[id].name).join(', '),3200);},2400);}
   run.tut=!save.tut&&!(save.stats&&save.stats.runs)&&!o.mod?{s:0,t:0,mv:0}:null;if(run.tut)run.tip=true;$('#tut').hidden=true;run.bonus=heroBonus(heroId);run.qc=qNewC();
@@ -3742,16 +3742,16 @@ function nWeapons(){return Object.keys(run.W).length}
 function nPassives(){return Object.keys(run.P).length}
 
 /* ----- enemies ----- */
-const MORTAR_P=.05,mortarOn=()=>!run.pls&&!run.tut&&((run.nm||0)>0||run.endless||(run.reb||0)>0)&&runMin()>=1;
+const MORTAR_P=.05,mortarOn=()=>!run.pls&&!run.tut&&((run.nm||0)>0||run.endless)&&runMin()>=1;
 function chooseEnemy(){
   if(mortarOn()&&Math.random()<MORTAR_P)return'mortar';
   const m=Math.floor(runMin()),pool=run.map.spawns.filter(s=>m>=s.from&&(s.to===undefined||m<=s.to));
   let tot=0;pool.forEach(s=>tot+=s.w);let r=Math.random()*tot;for(const s of pool){r-=s.w;if(r<=0)return s.e;}return pool[0].e;
 }
 function makeEnemy(id,x,y,elite){
-  const d=ENEMY_DEFS[id],m=runMin(),sc=(1+m*.45)*(run.map.hpm||1)*(1+NM_HP*(run.nm||0))*(1+REB_K*(run.reb||0))*(run.endless?1+.08*Math.max(0,m-EN_T0):1),sp=elite?eliteSprite(id):SPR.enemy[id];
+  const d=ENEMY_DEFS[id],m=runMin(),sc=(1+m*.45)*(run.map.hpm||1)*(1+NM_HP*(run.nm||0))*(run.endless?1+.08*Math.max(0,m-EN_T0):1),sp=elite?eliteSprite(id):SPR.enemy[id];
   const hp=d.hp*sc*(elite?7:1)*(run.pls?(elite?1.5:1.25):1);
-  return{id,d,x,y,hp,max:hp,spd:d.spd*run.map.speedMul*rnd(.9,1.1)*(hasMod('fast')?1.3:1),dmg:d.dmg*(1+m*.08)*(elite?1.5:1)*(run.map.dmm||1)*(1+NM_DMG*(run.nm||0))*(1+REB_K*(run.reb||0))*(run.endless?1+.05*Math.max(0,m-EN_T0):1),r:d.r*(elite?2:1),spr:sp,w:sp.w,h:sp.h,
+  return{id,d,x,y,hp,max:hp,spd:d.spd*run.map.speedMul*rnd(.9,1.1)*(hasMod('fast')?1.3:1),dmg:d.dmg*(1+m*.08)*(elite?1.5:1)*(run.map.dmm||1)*(1+NM_DMG*(run.nm||0))*(run.endless?1+.05*Math.max(0,m-EN_T0):1),r:d.r*(elite?2:1),spr:sp,w:sp.w,h:sp.h,
     kx:0,ky:0,flash:0,slowT:0,elite:!!elite,boss:false,phase:Math.random()*6.28,off:{x:rnd(-9,9),y:rnd(-9,9)},mode:0,mT:rnd(1,2.5),dx:0,dy:0,
     kbm:elite?.3:1,xp:d.xp*(elite?5:1),hc:{},shootT:rnd(1,2.5),dead:false,par:Math.random()<.5};
 }
@@ -3766,8 +3766,8 @@ function spawnEnemy0(id,elite){if(run.enemies.length>=170&&!elite)return null;co
 function spawnBoss(){if(st&&st.ms&&st.ms.bossSh&&run&&run.p&&!run.pls){run.p.sh=1;toast(_t('Štít proti bossovi!'),1500);} // 12z1 milník Odolnost 30
 
   const id=run.map.boss,d=BOSS_DEFS[id],sp=SPR.boss[id],q=edgePos(30);
-  const bh=d.hp*(run.map.bhm||1)*(run.pls?1.8:1)*(1+NM_HP*(run.nm||0))*(1+REB_K*(run.reb||0))*(run.thm==='boss'?.85:1);
-  const e={id,d,x:q.x,y:q.y,hp:bh,max:bh,spd:d.spd,dmg:d.dmg*(1+NM_DMG*(run.nm||0))*(1+REB_K*(run.reb||0)),r:d.r,spr:sp,w:sp.w,h:sp.h,kx:0,ky:0,flash:0,slowT:0,elite:false,boss:true,phase:0,off:{x:0,y:0},
+  const bh=d.hp*(run.map.bhm||1)*(run.pls?1.8:1)*(1+NM_HP*(run.nm||0))*(run.thm==='boss'?.85:1);
+  const e={id,d,x:q.x,y:q.y,hp:bh,max:bh,spd:d.spd,dmg:d.dmg*(1+NM_DMG*(run.nm||0)),r:d.r,spr:sp,w:sp.w,h:sp.h,kx:0,ky:0,flash:0,slowT:0,elite:false,boss:true,phase:0,off:{x:0,y:0},
     mode:0,mT:3,dx:0,dy:0,kbm:0,xp:60,hc:{},shootT:2.5,tA:3,tB:6,dead:false,par:false};
   if(run.endless){const w=run.enW||0;e.evo=w+1;e.hp=e.max=e.max*(1+.5*w);e.dmg*=1+.15*w;e.spd*=(1+.04*w)*(e.evo>=4?1.2:1);e.bc=0;}
   e.born=run.t;run.boss=e;run.enemies.push(e);run.bossSpawned=true;mfCall('boss',e);
@@ -4564,7 +4564,7 @@ function twInit(){const T=save.tw=save.tw||{};
   const S=save.tw;S.cards=S.cards||[];if(!Array.isArray(S.deck))S.deck=[];
   // 09c: a map win only unlocks the tower for the Builder's Crate; cards come from the crate alone
   if(!save.twU){save.twU={};for(const k of T_IDS)if(twMapWon(k))save.twU[k]=1;}}
-const twMapWon=k=>!!(TW_UNL[k]&&save.cleared&&save.cleared[TW_UNL[k]]);
+const twMapWon=k=>!!(TW_UNL[k]&&clEver(TW_UNL[k]));
 const twCard=u=>(save.tw&&save.tw.cards||[]).find(c=>c.u===u)||null;
 const twOpen=k=>!!(save.tw&&save.tw.cards&&save.tw.cards.some(c=>c.k===k));
 const twBest=k=>(save.tw.cards||[]).filter(c=>c.k===k).sort((a,b)=>(b.r-a.r)||(b.lv-a.lv))[0]||null;
@@ -5082,7 +5082,7 @@ function updateAmbient(dt){
   run.amb=A.filter(a=>a.life>0);
 }
 // map hazards scale with the map's difficulty and the hero's max health, so they still bite late in the game
-function hazDm(base,pct,p){p=p||run.p;return Math.max(1,Math.round(base*(1+NM_DMG*(run.nm||0))*(1+REB_K*(run.reb||0))*((run.map&&run.map.hpm)||1)+pct*(p.max||100)));}
+function hazDm(base,pct,p){p=p||run.p;return Math.max(1,Math.round(base*(1+NM_DMG*(run.nm||0))*((run.map&&run.map.hpm)||1)+pct*(p.max||100)));}
 function hurtPlayerHaz(){const p=run.p;if(run.over||run.dying||p.down)return;if(window.__krypta&&window.__krypta.god)return;
   const amt=Math.max(1,hazDm(6,.03)-Math.floor(st.armor/2));tmHit('haz',amt);p.hp-=amt;p.flash=.12;sfx('hurt');run.nums.push({x:p.x,y:p.y-8,txt:String(amt),life:.6,col:'#ff9a3c'});
   if(p.hp<=0){p.hp=1;p.inv=0;hurtPlayer(99,'haz');}}
@@ -6231,7 +6231,7 @@ const rewT=()=>run.endless?run.t:Math.min(run.t,run.map.dur+BOSS_RAGE+60)*(run.m
 // 2000, 10 % above that, so very long fights don't pay thousands – plus time and the win bonus
 const keepGold=c=>.3*Math.min(c,2000)+.1*Math.max(0,c-2000);
 // 12c: combo gold (11z2, every 25 kills) is for towers during the run, not for the bank – it had doubled the gold per run (bots: +420…730 in chapter I)
-function endCoins(won){return Math.round((keepGold(Math.max(0,run.coins+(run.spent||0)-run.startCoins-(run.kgG||0)))+Math.floor(rewT()/4)+(won?100+(run.map.gb||0):0))*(1+((st&&st.gold)||0)+.3*(run.nm||0)+REB_K*(run.reb||0)+(run.thm==='feast'?.2:0))*petGoldMul()*chGoldMul());}
+function endCoins(won){return Math.round((keepGold(Math.max(0,run.coins+(run.spent||0)-run.startCoins-(run.kgG||0)))+Math.floor(rewT()/4)+(won?100+(run.map.gb||0):0))*(1+((st&&st.gold)||0)+.3*(run.nm||0)+(run.thm==='feast'?.2:0))*petGoldMul()*chGoldMul());}
 // 10j: like Shards, gold grows +15 % per chapter (bots: a win in II paid only 6 % more than in I although II is much harder)
 const chGoldMul=()=>{const C=!run.endless&&CH_OF[run.mapId];return C?1+.15*C.i:1;};
 function finish(won){
@@ -6241,7 +6241,6 @@ function finish(won){
   if(run.pls){netSend({t:'end',won,cd:!!run.crystalDead,tt:run.t,c:run.coins,sp:run.spent||0,mt:run.mat||0,k:run.kills,lv:run.level,q:run.qc,sum:run.sum});setTimeout(()=>{netClose();CO.on=false;CO.role=null;},1500);}
   const gain=endCoins(won);save.coins+=gain;run.rw=runRewards(won);run.gift=loseGift(won);if(run.endless){save.endW=save.endW||{};run.endPrev=save.endW[run.mapId]||0;if((run.enW||0)>run.endPrev)save.endW[run.mapId]=run.enW||0;}const QC=qFinishC();run.qres=qCommit(QC);run.achNew=achTrack(QC,won);
   let unlocked='';
-  if(won&&run.reb&&run.reb===save.reb){save.rbw=save.rbw||{};if(run.mapId===rebFinal()&&!save.rbw[run.mapId]){save.rebN=(save.rebN||0)+1;setTimeout(()=>note(_t('Znovuzrození ')+run.reb+_t(' dokončeno! Můžeš začít další.'),4000),600);}save.rbw[run.mapId]=1;}
   if(won&&!run.trial){const nx=nextMap(run.mapId),was=nx&&mapUnlocked(nx);save.cleared[run.mapId]=true;featCheck();if(nx&&!was&&mapUnlocked(nx)){const C=CH_OF[nx];unlocked=(C!==CH_OF[run.mapId]?_t('kapitola ')+ROMAN_CH[C.i]+' '+C.name+' · ':'')+MAPS[nx].name;}}
   const bk=run.mapId;if(!run.coop&&(!save.best[bk]||run.t>save.best[bk]))save.best[bk]=Math.floor(run.t);
   persist();run.gain=gain;run.unlocked=unlocked;
@@ -7180,7 +7179,7 @@ function mapThumb(id){if(thumbs[id])return thumbs[id];
   return thumbs[id]=c;}
 function heroLock(id){const h=HEROES[id];if(h.soon)return _t('Přijde s kapitolou ')+SOON_CH[h.soon]+'.';
   if(h.need&&!mapUnlocked(h.need))return _t('Odemkneš, až se dostaneš na mapu ')+MAPS[h.need].name+_t(' (kapitola ')+ROMAN_CH[CH_OF[h.need].i]+').';
-  if(h.win&&!save.cleared[h.win])return _t('Přidá se k tobě, až porazíš Aurela ve finále kapitoly X.');
+  if(h.win&&!clEver(h.win))return _t('Přidá se k tobě, až porazíš Aurela ve finále kapitoly X.');
   if(h.ach){const A=ACHM[h.ach];return achDone(A)?_t('Splněno, vyzvedni si ho v Mistrovství.'):_t('Odemkneš v Mistrovství: ')+A.desc;}return '';}
 function confirmHero(id){const h=HEROES[id],pop=$('#newsPop'),coin='<img alt="" src="'+dataUrl(SPR.icon.coin)+'" style="width:14px;vertical-align:-2px">';
   const lock=heroLock(id),miss=lock?0:Math.max(0,h.cost-save.coins);
@@ -7237,28 +7236,29 @@ function renderCampaign(){
   const C=CHAPTERS[chSel];
   // chapter difficulty: the chosen tier must be open in this chapter, otherwise fall back to the highest one that is
   {let k=Math.min(sel.nm||0,NM_MAX);while(k>0&&!nmChapterOpen(C,k))k--;sel.nm=k;}
-  const FIN=C.maps[C.maps.length-1],ENok=!C.soon&&!!(save.fin&&save.fin[FIN]),RB=!!sel.reb&&rebUnl()&&!C.soon;if(!RB)sel.reb=false;else sel.endless=false;const EN=!!sel.endless&&ENok;if(!EN)sel.endless=false;else sel.map=FIN;
+  const FIN=C.maps[C.maps.length-1],ENok=!C.soon&&!!(save.fin&&save.fin[FIN]),RB=!!sel.reb&&rebUnl();if(!RB)sel.reb=false;else sel.endless=false;const EN=!!sel.endless&&ENok;if(!EN)sel.endless=false;else sel.map=FIN;
   const NK=sel.nm,done=C.maps.filter(m=>nmWin(m,NK)).length,open=mapOpenAt(C.maps[0],NK);
   box.style.setProperty('--chc',C.col);
   let h='<div class="chbar"><button class="btn alt sm" id="chPrev"'+(chSel?'':' disabled')+' aria-label="'+_t('Předchozí kapitola')+'">‹</button>'+
-    '<div class="chh"><small>'+_t('KAPITOLA ')+ROMAN_CH[chSel]+'</small><h3>'+C.name+'</h3>'+(EN?'':RB?'<span class="mt">'+(save.reb?_t('Znovuzrození ')+save.reb+': '+C.maps.filter(m=>save.rbw&&save.rbw[m]).length+' / '+C.maps.length:_t('Znovuzrození'))+'</span>':'<span class="mt">'+(NK?_t('Pokořené na ')+NM_SHORT[NK]+': ':_t('Pokořené mapy')+' ')+done+' / '+C.maps.length+'</span>')+'</div>'+
+    '<div class="chh"><small>'+_t('KAPITOLA ')+ROMAN_CH[chSel]+'</small><h3>'+C.name+'</h3>'+(EN?'':RB?'<span class="mt">'+_t('Znovuzrození')+(save.rebN?' · '+save.rebN+'×':'')+'</span>':'<span class="mt">'+(NK?_t('Pokořené na ')+NM_SHORT[NK]+': ':_t('Pokořené mapy')+' ')+done+' / '+C.maps.length+'</span>')+'</div>'+
     '<button class="btn alt sm" id="chNext"'+(chSel<CHAPTERS.length-1?'':' disabled')+' aria-label="'+_t('Další kapitola')+'">›</button></div>';
   if(!C.soon){h+='<div class="nmtabs">';for(let k=0;k<=NM_MAX;k++){const ok=nmChapterOpen(C,k);h+='<button data-k="'+k+'" class="'+(k===NK&&!EN&&!RB?'on':'')+(ok?'':' lk')+'">'+NM_SHORT[k]+'</button>';}
-    h+=(save.fin&&Object.keys(save.fin).length?'<button data-k="e" class="endt'+(EN?' on':'')+(ENok?'':' lk')+'" aria-label="'+_t('Nekonečná krypta')+'">∞</button>':'')+(rebUnl()?'<button data-k="r" class="rbt'+(RB?' on':'')+'" aria-label="'+_t('Znovuzrození')+'"><img alt="" src="'+dataUrl(SPR.icon.star)+'">'+(save.reb||'')+'</button>':'')+'</div>'+(RB?'<p class="hint nmh">'+(save.reb?_t('<b>Znovuzrození ')+save.reb+(_t(':</b> síla NM III +')+Math.round(REB_K*save.reb*100)+_t(' %, zlato a Úlomky +')+Math.round(REB_K*save.reb*100)+_t(' %. Mapy jdeš znovu od Hřbitova.')).replace(/ %/g,' %'):_t('<b>Znovuzrození:</b> kampaň znovu od Hřbitova, těžší nepřátelé a víc kořisti. Hrdinové, výbava a Kovárna zůstanou.'))+'</p>'+
-      (!save.reb||rebDone()?'<button class="btn sm rbgo" id="rbGo">'+_t('Znovuzrodit')+(save.reb?' · '+(save.reb+1):'')+'</button>':''):EN?'<p class="hint nmh">'+_t('<b>Nekonečná krypta kapitoly:</b> souboj s finálním bossem. Po každém zabití se vrátí <b>silnější a s novým útokem</b>. Esence za každého bosse, denně plně 20.')+'</p>':NK?'<p class="hint nmh">'+_t('Silnější nepřátelé, zlato +')+(30*NK)+_t(' %, Úlomky +')+(50*NK)+_t(' %. Mapy jdeš znovu postupně, první výhra finále dá kus setu.')+'</p>'+
+    h+=(save.fin&&Object.keys(save.fin).length?'<button data-k="e" class="endt'+(EN?' on':'')+(ENok?'':' lk')+'" aria-label="'+_t('Nekonečná krypta')+'">∞</button>':'')+(rebUnl()?'<button data-k="r" class="rbt'+(RB?' on':'')+'" aria-label="'+_t('Znovuzrození')+'"><img alt="" src="'+dataUrl(SPR.icon.star)+'">'+(save.rebN||'')+'</button>':'')+'</div>'+(RB?(()=>{const g=rebGain(),A=ash();return '<ul class="ic-st rbp"><li><span>'+_t('Popel')+'</span><b>'+A+'</b></li><li><span>'+_t('Zdraví a poškození')+'</span><b>+'+pc1(A*ASH_ST)+'</b></li><li><span>'+_t('Zlato a zkušenosti')+'</span><b>+'+pc1(A*ASH_GX)+'</b></li><li><span>'+_t('Za znovuzrození teď')+'</span><b>+'+g+'</b></li></ul>'+
+      '<p class="hint nmh">'+(g?_t('Popel dostaneš za každou výhru (mapy i stupně NM) nad svůj nejlepší postup. Smaže se postup, zlato a úrovně hrdinů.'):_t('Za znovuzrození teď nic nedostaneš. Dostaň se dál, než jsi byl minule (')+(save.rbBest||0)+_t(' výher).'))+'</p>'+
+      '<button class="btn sm rbgo" id="rbGo"'+(g?'':' disabled')+'>'+_t('Znovuzrodit')+(g?' · +'+g:'')+'</button>';})():EN?'<p class="hint nmh">'+_t('<b>Nekonečná krypta kapitoly:</b> souboj s finálním bossem. Po každém zabití se vrátí <b>silnější a s novým útokem</b>. Esence za každého bosse, denně plně 20.')+'</p>':NK?'<p class="hint nmh">'+_t('Silnější nepřátelé, zlato +')+(30*NK)+_t(' %, Úlomky +')+(50*NK)+_t(' %. Mapy jdeš znovu postupně, první výhra finále dá kus setu.')+'</p>'+
       (featOn('runes')?'<div class="rnday"><span>'+_t('Runy z bossů dnes')+' <b>'+runeDayLeft()+' / '+RUNE_DAY+'</b></span><button class="btn alt sm'+(save.runeOff?'':' on')+'" id="runeTg">'+(save.runeOff?_t('Neberu'):_t('Beru'))+'</button></div>':''):'');}
   h+='<div class="mpath"></div>';
   box.innerHTML=h;const path=box.querySelector('.mpath');
   {const rt=box.querySelector('#runeTg');if(rt)rt.onclick=()=>{save.runeOff=!save.runeOff;persist();sfx('ui');note(save.runeOff?_t('Runy z bossů teď nebereš. Denní limit ti zůstane.'):_t('Runy z bossů zase bereš.'));renderSelect();};}
   {const rg=box.querySelector('#rbGo');if(rg)rg.onclick=rebAsk;}
-  box.querySelectorAll('.nmtabs button').forEach(b=>b.onclick=()=>{if(b.dataset.k==='r'){sel.reb=!RB;sel.endless=false;sfx('ui');if(sel.reb&&save.reb){const c=C.maps.find(m=>rebOpen(m)&&!(save.rbw&&save.rbw[m]))||C.maps.filter(rebOpen).pop();if(c)sel.map=c;}renderSelect();return;}sel.reb=false;if(b.dataset.k==='e'){if(!ENok){note(_t('Nekonečnou kryptu kapitoly odemkneš poražením jejího finále.'));return;}sel.endless=!EN;sfx('ui');if(!sel.endless){const c=C.maps.find(m=>mapOpenAt(m,sel.nm||0)&&!nmWin(m,sel.nm||0))||FIN;sel.map=c;}renderSelect();return;}const wasE=EN;sel.endless=false;const k=+b.dataset.k;if(wasE&&k===sel.nm){sfx('ui');renderSelect();return;}
+  box.querySelectorAll('.nmtabs button').forEach(b=>b.onclick=()=>{if(b.dataset.k==='r'){sel.reb=!RB;sel.endless=false;sfx('ui');renderSelect();return;}sel.reb=false;if(b.dataset.k==='e'){if(!ENok){note(_t('Nekonečnou kryptu kapitoly odemkneš poražením jejího finále.'));return;}sel.endless=!EN;sfx('ui');if(!sel.endless){const c=C.maps.find(m=>mapOpenAt(m,sel.nm||0)&&!nmWin(m,sel.nm||0))||FIN;sel.map=c;}renderSelect();return;}const wasE=EN;sel.endless=false;const k=+b.dataset.k;if(wasE&&k===sel.nm){sfx('ui');renderSelect();return;}
     if(!nmChapterOpen(C,k)){note(k===1?_t('Odemkneš poražením finále kapitoly'):_t('Odemkneš výhrou finále kapitoly na stupni ')+NM_SHORT[k-1]);return;}
     if(k===sel.nm)return;sel.nm=k;sfx('ui');if(!mapOpenAt(sel.map,k)||CH_OF[sel.map]!==C){const nx=C.maps.find(m=>mapOpenAt(m,k)&&!nmWin(m,k))||C.maps.filter(m=>mapOpenAt(m,k)).pop();if(nx)sel.map=nx;}renderSelect();});
-  C.maps.forEach((id,k)=>{if(EN&&id!==FIN)return;const m=MAPS[id],ok=EN?!!save.cleared[id]:RB?rebOpen(id):mapOpenAt(id,NK),on=sel.map===id&&ok;
+  C.maps.forEach((id,k)=>{if(RB||(EN&&id!==FIN))return;const m=MAPS[id],ok=EN?!!save.cleared[id]:mapOpenAt(id,NK),on=sel.map===id&&ok;
     const b=document.createElement('button');b.className='card mnode'+(on?' sel':'')+(ok?'':' lock')+(m.finale?' fin':'');
     const cv=document.createElement('canvas');cv.width=cv.height=TH;const g2=cv.getContext('2d');g2.imageSmoothingEnabled=false;
     const src=thumbSrc(id);if(src)g2.drawImage(src,0,0,TH,TH);else{g2.fillStyle=m.c1||'#2a2236';g2.fillRect(0,0,TH,TH);}
-    const st=RB?(!save.reb?_t('Nejdřív se znovuzroď.'):ok?(save.rbw&&save.rbw[id]?_t('Pokořeno ve znovuzrození'):_t('Čeká na tebe')):_t('Odemkneš výhrou na předchozí mapě')):EN?(ok?((save.endW&&save.endW[id])?_t('Rekord: ')+save.endW[id]+' '+(save.endW[id]===1?_t('boss'):save.endW[id]<5?_t('bossové'):_t('bossů')):_t('Bez rekordu')):_t('Nejdřív mapu dohraj.')):ok?mapStatus(id,NK):(k?_t('Odemkneš výhrou na předchozí mapě'):NK>1?_t('Odemkneš výhrou finále kapitoly na stupni ')+NM_SHORT[NK-1]:NK?_t('Odemkneš poražením finále kapitoly'):_t('Odemkneš poražením finále kapitoly ')+ROMAN_CH[Math.max(0,chSel-1)]);
+    const st=EN?(ok?((save.endW&&save.endW[id])?_t('Rekord: ')+save.endW[id]+' '+(save.endW[id]===1?_t('boss'):save.endW[id]<5?_t('bossové'):_t('bossů')):_t('Bez rekordu')):_t('Nejdřív mapu dohraj.')):ok?mapStatus(id,NK):(k?_t('Odemkneš výhrou na předchozí mapě'):NK>1?_t('Odemkneš výhrou finále kapitoly na stupni ')+NM_SHORT[NK-1]:NK?_t('Odemkneš poražením finále kapitoly'):_t('Odemkneš poražením finále kapitoly ')+ROMAN_CH[Math.max(0,chSel-1)]);
     const d=document.createElement('div');
     d.innerHTML='<h3><span class="num">'+(k+1)+'</span>'+m.name+(m.finale?'<span class="badge fin">'+_t('Finále')+'</span>':'')+(ok?'':_t('<span class="badge lk">Zamčeno</span>'))+'</h3>'+
       (st?'<small>'+st+'</small>':'')+(on&&!EN?'<p class="mdesc">'+m.desc+'</p>':'');
@@ -7267,9 +7267,9 @@ function renderCampaign(){
     b.appendChild(cv);b.appendChild(d);
     b.addEventListener('click',()=>{if(ok){sel.picked=1;if(sel.map!==id){sel.map=id;sfx('ui');renderSelect();}}else note(st);});
     path.appendChild(b);});
-  if(C.soon){const n=document.createElement('div');n.className='chsoon';n.textContent=_t('Další mapy kapitoly připravujeme.');path.appendChild(n);}
+  if(C.soon&&!RB){const n=document.createElement('div');n.className='chsoon';n.textContent=_t('Další mapy kapitoly připravujeme.');path.appendChild(n);}
   // chapter treasure: opens once the finale is won, holds a piece of the chapter set
-  const sid=!EN&&SET_OF_CH[C.id];if(sid){const S=SETS[sid],fin=C.maps[C.maps.length-1],won=!!(save.fin&&save.fin[fin]),got=!!(save.chT&&save.chT[C.id]),own=Object.keys(setOwned(sid)).length;
+  const sid=!EN&&!RB&&SET_OF_CH[C.id];if(sid){const S=SETS[sid],fin=C.maps[C.maps.length-1],won=!!(save.fin&&save.fin[fin]),got=!!(save.chT&&save.chT[C.id]),own=Object.keys(setOwned(sid)).length;
     const b=document.createElement('button');b.className='card mnode tre'+(got?' got':won?' ready':' lock');{const sp=document.createElement('div');sp.className='tre-sep';sp.textContent=_t('ODMĚNA KAPITOLY');path.appendChild(sp);}
     b.innerHTML='<span class="tre-rb">'+(got?_t('OTEVŘENO'):won?_t('PŘIPRAVENO'):_t('ZAMČENO'))+'</span><div class="tre-ic"><img alt="" src="'+dataUrl(SPR.icon.chest_gold)+'"></div><div><h3>'+_t('Poklad kapitoly')+'</h3><small>'+(got?_t('Otevřeno · ')+S.name+' '+own+'/'+setMax(sid):won?_t('Otevři ho! Kus setu, 300 zlata, 50 Úlomků a 10 Esence.'):_t('Poraz finále a poklad je tvůj. Uvnitř je kus setu ')+S.name+'.')+'</small>'+
       '<span class="si-p">'+setSlots(sid).map(k=>'<img class="'+(setOwned(sid)[k]?'on':'')+'" alt="" src="'+dataUrl(itemSpr(k,3,sid))+'">').join('')+'</span></div>';
@@ -7381,7 +7381,7 @@ function renderSelect(){sealBtnSync();const opening=state!=='select'; // 12s: ro
   {const id=heroOwned(sel.hero)?sel.hero:'knight',h=HEROES[id];
    $('#heroInfo').innerHTML='<div class="hi-t"><h3>'+h.name+'</h3><small>'+_t('Start: ')+WEAPONS[h.start].name+'</small></div><p>'+h.desc+'</p>';}
   renderCampaign();
-  {const k=mapOpenAt(sel.map,sel.nm||0)?(sel.nm||0):0;const en=!!sel.endless,rb=!!sel.reb&&!!save.reb;$('#goBtn').textContent=_t('Vyrazit')+(rb?' · ★'+save.reb:en?' · ∞':k?' · '+NM_SHORT[k]:'');$('#goBtn').classList.toggle('nm',!!k||en||rb);}
+  {const k=mapOpenAt(sel.map,sel.nm||0)?(sel.nm||0):0;const en=!!sel.endless;$('#goBtn').textContent=_t('Vyrazit')+(en?' · ∞':k?' · '+NM_SHORT[k]:'');$('#goBtn').classList.toggle('nm',!!k||en);}
   const di=dailyInfo(),db=$('#dailyBox');db.hidden=!featOn('daily'); // unlocks on the first desert map (09h)
   // 11v: kompaktní karta – pohlednice mapy, název, modifikátor s ikonou, odpočet; dole odměny a Hrát v jedné řadě
   const sr=thumbSrc(di.map),th=sr?(sr.toDataURL?sr.toDataURL():sr.src):thumbUrl(di.map),mi=DAILY_MOD_IC[di.mod.id]||'skull',
@@ -7708,7 +7708,7 @@ function bindUi(){
   document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.mt[data-mat]');if(t&&!t.closest('button'))note(matInfo(t.dataset.mat),4200);});
   document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{sfx('ui');refreshMenu();setState('menu');});
   $('#sealBtn').onclick=()=>{sfx('ui');openSeals();};
-  $('#goBtn').onclick=()=>{if(!heroOwned(sel.hero))sel.hero='knight';if(sel.reb&&rebUnl()){if(!save.reb){rebAsk();return;}if(!rebOpen(sel.map)){note(_t('Odemkneš výhrou na předchozí mapě'));return;}startRun(sel.hero,sel.map,{nm:NM_MAX,reb:save.reb});return;}if(sel.endless){if(!(MAPS[sel.map].finale&&save.fin&&save.fin[sel.map])){note(_t('Nekonečnou kryptu kapitoly odemkneš poražením jejího finále.'));return;}startRun(sel.hero,sel.map,{endless:true});return;}if(!mapUnlocked(sel.map))sel.map='hrbitov';startRun(sel.hero,sel.map,{nm:mapOpenAt(sel.map,sel.nm||0)?(sel.nm||0):0});};
+  $('#goBtn').onclick=()=>{if(!heroOwned(sel.hero))sel.hero='knight';sel.reb=false;if(sel.endless){if(!(MAPS[sel.map].finale&&save.fin&&save.fin[sel.map])){note(_t('Nekonečnou kryptu kapitoly odemkneš poražením jejího finále.'));return;}startRun(sel.hero,sel.map,{endless:true});return;}if(!mapUnlocked(sel.map))sel.map='hrbitov';startRun(sel.hero,sel.map,{nm:mapOpenAt(sel.map,sel.nm||0)?(sel.nm||0):0});};
   buildBarInit();onTap($('#upBtn'),()=>upgradeTower());
   {const sb=$('#sellBtn');let tm=0;const stop=()=>{clearTimeout(tm);tm=0;sb.classList.remove('hold');};
    sb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audioInit();stop();sb.classList.add('hold');tm=setTimeout(()=>{tm=0;sb.classList.remove('hold');sellTower();},SELL_HOLD*1000);});
@@ -8229,7 +8229,7 @@ function heroBonus(h){
   const sc={};for(const s of SLOT_IDS){const it=eq[s]&&itemById(eq[s]);if(!it)continue;const S=itemStats(it);for(const k in S)B[k]+=S[k];if(it.lg)B.lg[it.lg]=1;if(it.af&&AFX[it.af])B.af[it.af]=(B.af[it.af]||0)+afVal(it);if(it.set)sc[it.set]=(sc[it.set]||0)+1;if(it.rn&&featOn('runes'))runeBonus(B,it);}
   runeApply(B);
   if(sc.star>=2){B.crit+=.06;B.fuse+=.10;}if(sc.star>=4)B.lg.sst4=1;if(sc.void>=2){B.dodge+=.05;B.dmg+=.06;}if(sc.void>=4)B.lg.sv4=1;if(sc.dawn>=2){B.regen+=.5;B.hpPct+=.06;}if(sc.dawn>=4)B.lg.sd4=1;if(sc.gold>=2){B.gold+=.10;B.dmg+=.06;}if(sc.gold>=4)B.lg.sg4=1;if(sc.crown>=2){B.dmg+=.08;B.hpPct+=.08;}if(sc.crown>=4)B.lg.sc4=1;if(sc.crown>=6){B.lg.sc6=1;B.fuse+=.15;}if(sc.bone>=2){B.hpPct+=.10;B.lg.sb2=1;}if(sc.bone>=4)B.lg.sb4=1;if(sc.sun>=2){B.cd+=.08;B.spd+=.06;}if(sc.sun>=4)B.lg.ss4=1;if(sc.forge>=2){B.dmg+=.10;B.armor+=1;}if(sc.forge>=4)B.lg.sf4=1;if(sc.frost>=2){B.hpPct+=.10;B.lg.sfr2=1;}if(sc.frost>=4)B.lg.sfr4=1;if(sc.tide>=2){B.spd+=.08;B.mag+=.15;}if(sc.tide>=4)B.lg.st4=1;if(sc.tide>=6){B.lg.st6=1;B.dmg+=.10;B.hpPct+=.10;}B.sets=sc;
-  const L=heroLv(h),L1=Math.min(L,20)-1,L2=Math.max(0,L-20),pr=heroPr(h)*PR_PCT;B.hpPct+=.02*L1+.01*L2+pr;B.dmg+=.02*L1+.01*L2+pr;
+  const L=heroLv(h),L1=Math.min(L,20)-1,L2=Math.max(0,L-20),pr=heroPr(h)*PR_PCT;B.hpPct+=.02*L1+.01*L2+pr+ash()*ASH_ST;B.dmg+=.02*L1+.01*L2+pr+ash()*ASH_ST;B.xp+=ash()*ASH_GX;B.gold+=ash()*ASH_GX;
   const TO=featOn('talents');
   for(const t of TAL_TIERS){if(!TO||L<t)continue;const c=heroTal(h,t);if(c<0)continue;const id=TAL_CH[t][c].id;B.tal[id]=1;
     if(id==='atk')B.dmg+=.08;else if(id==='def'){B.hpPct+=.12;B.armor+=1;}else if(id==='crit')B.crit+=.06;else if(id==='rate')B.cd+=.08;
@@ -8292,28 +8292,33 @@ const nmWin=(id,k)=>k?!!(save.nmw&&save.nmw[k+'|'+id]):!!save.cleared[id];
 function nmChapterOpen(C,k){if(!k||save.cheat)return true;if(!C||C.soon)return false;return nmWin(C.maps[C.maps.length-1],k-1);}
 function mapOpenAt(id,k){if(!k)return mapUnlocked(id);const C=CH_OF[id];if(!nmChapterOpen(C,k))return false;if(save.cheat)return true;const i=C.maps.indexOf(id);return i<=0||nmWin(C.maps[i-1],k);}
 function nmTiers(map){let t=0;for(let k=1;k<=NM_MAX;k++)if(mapOpenAt(map,k))t=k;return t;}
-// 13d Znovuzrození (grinder: „reset po dohrání a těžší levely“; Jakub: po Aurelovi na NM III se kampaň zamkne od začátku, hrdinové/výbava/Kovárna zůstanou,
-// nepřátelé +25 % za každé znovuzrození, odměna titul a víc kořisti). Je to oddělený svět: save.cleared (odemykání hrdinů, funkcí, výzev) se nemaže,
-// postup znovuzrození je v save.rbw, hraje se na síle NM III × REB_K a mapy jdou postupně přes všechny kapitoly.
-const REB_K=.25;
-const rebFinal=()=>{const C=CHAPTERS.filter(c=>!c.soon).pop();return C.maps[C.maps.length-1];};
-const rebUnl=()=>nmWin(rebFinal(),NM_MAX)||!!save.reb;
-const rebOrder=()=>CHAPTERS.filter(c=>!c.soon).flatMap(c=>c.maps);
-function rebOpen(id){if(!save.reb)return false;const O=rebOrder(),i=O.indexOf(id);return i===0||(i>0&&!!(save.rbw&&save.rbw[O[i-1]]));}
-const rebDone=()=>!!(save.reb&&save.rbw&&save.rbw[rebFinal()]);
-function rebAsk(){const pop=$('#newsPop'),n=(save.reb||0)+1;
-  pop.innerHTML='<div class="pop-card news"><h2 class="title" style="font:var(--k30)">'+_t('Znovuzrození ')+n+'</h2><small>'+_t('Kampaň začne znovu od Hřbitova. Hrdinové, výbava, Kovárna i odemčené věci ti zůstanou.')+'</small>'+
-    '<ul class="ic-st ipop"><li><span>'+_t('Síla nepřátel')+'</span><b>NM III +'+Math.round(REB_K*n*100)+' %</b></li><li><span>'+_t('Zlato a Úlomky')+'</span><b>+'+Math.round(REB_K*n*100)+' %</b></li><li><span>'+_t('Za dohrání')+'</span><b>'+_t('titul')+'</b></li></ul>'+
+// 13d Znovuzrození = prestiž (Jakub 6. 12.: „smazat progres a dát malé procento k lootu, XP a stats, ať se přenesu přes bod, kde jsem stagnoval“).
+// Odemkne finále kapitoly V. Smaže postup kampaně a NM, zlato a úrovně hrdinů; výbava, Kovárna, věže, mazlíčci, hrdinové, úspěchy a finále (save.fin) zůstanou.
+// Popel = počet výher (mapy + stupně NM) NAD nejlepší dosavadní postup (save.rbBest) → znovuzrození ve stejném bodě nic nedá, musíš dál.
+// Každý Popel natrvalo: zdraví a poškození +0,5 %, zlato a XP +1 % (heroBonus). Odemykání (Kovárna, věže, Souhvězdí, první výhry) jede přes „kdy jsem kdy vyhrál“ clE/nmE.
+const ASH_ST=.005,ASH_GX=.01,ash=()=>save.ash||0;
+const rebAt=()=>CHAPTERS[4].maps[CHAPTERS[4].maps.length-1];
+const clEver=id=>!!((save.cleared&&save.cleared[id])||(save.clE&&save.clE[id]));
+const rebUnl=()=>!!(save.rebN||clEver(rebAt()));
+const rebPts=()=>MAP_IDS.filter(m=>save.cleared[m]).length+Object.keys(save.nmw||{}).filter(k=>save.nmw[k]).length;
+const rebGain=()=>Math.max(0,rebPts()-(save.rbBest||0));
+const pc1=v=>cz(Math.round(v*1000)/10)+'\u00a0%';
+function rebDo(){const g=rebGain();if(!g)return false;save.clE=Object.assign(save.clE||{},save.cleared);save.nmE=Object.assign(save.nmE||{},save.nmw||{});
+  save.rbBest=Math.max(save.rbBest||0,rebPts());save.ash=ash()+g;save.rebN=(save.rebN||0)+1;save.cleared={};save.nmw={};save.unl={};save.coins=0;save.hlv={};
+  persist();evLog('reb',save.rebN);return g;}
+function rebAsk(){const g=rebGain();if(!g)return;const pop=$('#newsPop'),n=(save.rebN||0)+1,A=ash()+g;
+  pop.innerHTML='<div class="pop-card news"><h2 class="title" style="font:var(--k30)">'+_t('Znovuzrození ')+n+'</h2><small>'+_t('Smaže se postup v kampani i Nočních můrách, zlato a úrovně hrdinů. Výbava, Kovárna, věže, mazlíčci, hrdinové a úspěchy zůstanou.')+'</small>'+
+    '<ul class="ic-st ipop"><li><span>'+_t('Přijdeš o zlato')+'</span><b>'+fmtN(save.coins||0)+'</b></li><li><span>'+_t('Získáš Popel')+'</span><b>+'+g+'</b></li><li><span>'+_t('Zdraví a poškození')+'</span><b>+'+pc1(A*ASH_ST)+'</b></li><li><span>'+_t('Zlato a zkušenosti')+'</span><b>+'+pc1(A*ASH_GX)+'</b></li></ul>'+
     '<div class="pop-btns"><button class="btn alt sm" id="rbNo">'+_t('Zatím ne')+'</button><button class="btn sm" id="rbYes">'+_t('Znovuzrodit')+'</button></div></div>';
   $('#rbNo').onclick=()=>{pop.hidden=true;sfx('ui');};
-  $('#rbYes').onclick=()=>{pop.hidden=true;save.reb=n;save.rbw={};persist();sfx('level');evLog('reb',n);sel.reb=true;sel.endless=false;sel.map=rebOrder()[0];chSel=0;note(_t('Znovuzrození ')+n+_t(' začíná. Hodně štěstí!'),3000);renderSelect();};
+  $('#rbYes').onclick=()=>{pop.hidden=true;if(!rebDo())return;sfx('level');sel.reb=false;sel.endless=false;sel.nm=0;sel.map=MAP_IDS[0];chSel=0;note(_t('Znovuzrození ')+save.rebN+_t(' začíná. Hodně štěstí!'),3000);renderSelect();};
   pop.hidden=false;sfx('ui');}
 function nmMigrate(){if(save.nmV===2)return;save.nmw=save.nmw||{};for(const id in save.nm||{}){const n=Math.min(NM_MAX,(save.nm[id]|0)-1);for(let k=1;k<=n;k++)save.nmw[k+'|'+id]=1;}save.nmV=2;}
 
 // ----- daily challenge: same map and modifier for everyone on the same day -----
 // 12k: výzvy jen na mapách, které hráč už vyhrál (dřív ze všech map: hráč z kapitoly II dostal Poslední světlo z VII a umíral do 15 s).
 // Mapa se zamkne na den/týden (save.daily.pk, save.wk.map), aby se nezměnila, když hráč mezitím vyhraje další. Stejný postup = stejná mapa.
-function chalPool(){const P=MAP_IDS.filter(id=>save.cleared&&save.cleared[id]);return P.length?P:[MAP_IDS[0]];}
+function chalPool(){const P=MAP_IDS.filter(clEver);return P.length?P:[MAP_IDS[0]];}
 function dailyInfo(){const d=today();let h=0;for(const ch of d)h=(h*31+ch.charCodeAt(0))>>>0;
   const mod=DAILY_MODS[(h>>>4)%DAILY_MODS.length];save.daily=save.daily||{};let pk=save.daily.pk;
   if(!pk||pk.d!==d||!MAPS[pk.map]){const P=chalPool();pk=save.daily.pk={d,map:P[h%P.length]};}
@@ -8344,7 +8349,7 @@ function runRewards(won){
   if(won&&!R.trial){twInit();for(const k in TW_UNL)if(TW_UNL[k]===R.mapId&&!save.twU[k]){save.twU[k]=1;out.twU=k;}}
   let nmFirst=false;
   // 08e: the campaign pays gear only once per map and tier (first win); chests are the renewable source and the only one of the common legendaries
-  if(won&&R.nm>0){const k=Math.min(NM_MAX,R.nm);save.nmw=save.nmw||{};nmFirst=!save.nmw[k+'|'+R.mapId];save.nmw[k+'|'+R.mapId]=1;if(nmFirst&&k>=3&&R.map.boss)out.av='b:'+R.map.boss;
+  if(won&&R.nm>0){const k=Math.min(NM_MAX,R.nm);save.nmw=save.nmw||{};nmFirst=!save.nmw[k+'|'+R.mapId]&&!(save.nmE&&save.nmE[k+'|'+R.mapId]);save.nmw[k+'|'+R.mapId]=1;if(nmFirst&&k>=3&&R.map.boss)out.av='b:'+R.map.boss;
     if(nmFirst&&save.inv.length<INV_MAX){const it=makeItem(ECON.nmItem[k]);addItem(it);out.item=it;}
     if(R.map.boss&&!R.coop&&!R.trial){const rk=runeDrop('boss',{nm:R.nm});if(rk)out.rune=rk;}}
   if(won&&R.mapId==='korunace'&&!R.trial&&!save.heroes.paladin)save.heroes.paladin=true; // 11p: the Paladin joins you for beating Aurel
@@ -8461,7 +8466,7 @@ const skyNextCost=(c,i)=>{const L=skyLv(c,i);return L>=SKY_RK?0:SKY_COST[i]+2*L;
 const skyLit=(c,i)=>!!(skyInit().lit[c]&(1<<i));
 const skyFull=c=>skyInit().lit[c]===127;
 // where the points come from (computed from the save, so old progress counts too)
-function skySrc(){const S=skyInit(),nm=Object.keys(save.nmw||{}).filter(k=>save.nmw[k]).length,fin=SKY_FIN.filter(m=>save.cleared&&save.cleared[m]).length;
+function skySrc(){const S=skyInit(),nm=Object.keys(Object.assign({},save.nmE||{},save.nmw||{})).length,fin=SKY_FIN.filter(clEver).length;
   const ach=SKY_ACH.filter(id=>{const A=ACHM[id];try{return A&&achProg(A)>=A.n;}catch(_){return false;}}).length;
   return [{ic:'eye',t:_t('Noční můra: první výhra na každé mapě a stupni'),n:nm,per:1,u:_t('za každou')},{ic:'trophy',t:_t('Finále kapitoly'),n:fin,per:3,u:_t('za každé')},
     {ic:'medal_g',t:_t('Zlatá medaile v týdenní výzvě'),n:S.wg|0,per:2,u:_t('za každou')},{ic:'star',t:_t('Mistrovství'),n:ach,per:1,u:_t('za každé')}];}
@@ -9629,8 +9634,8 @@ function achInit(){const S=save.stats||(save.stats={wins:0,kills:0,runs:0,best:{
   const T=S.tot||(S.tot={});for(const k of ['el','cart','pf','combo','want','dc','nmw','cw','ck'])T[k]=+T[k]||0;S.hw=S.hw||{};save.ach=save.ach||{};return S;}
 const nmWon=()=>{const S=achInit();return Math.min(NM_MAX,Math.max(S.tot.nmw||0,...Object.keys(save.nmw||{}).map(k=>+k.split('|')[0]),0));};
 const ACH=[
- {id:'reb1',ic:'star',name:_t('Znovuzrozený'),desc:_t('Dohraj celé Znovuzrození.'),title:_t('Znovuzrozený'),n:1,v:()=>save.rebN||0,g:1500},
- {id:'reb3',ic:'star',name:_t('Věčný'),desc:_t('Dohraj Znovuzrození třikrát.'),title:_t('Věčný'),n:3,v:()=>save.rebN||0,g:4000},
+ {id:'reb1',ic:'star',name:_t('Znovuzrozený'),desc:_t('Znovuzroď se.'),title:_t('Znovuzrozený'),n:1,v:()=>save.rebN||0,g:1500},
+ {id:'reb3',ic:'star',name:_t('Věčný'),desc:_t('Znovuzroď se třikrát.'),title:_t('Věčný'),n:3,v:()=>save.rebN||0,g:4000},
  {id:'win1',ic:'trophy',name:_t('První vítězství'),desc:_t('Vyhraj na libovolné mapě.'),title:_t('Přeživší'),n:1,v:S=>(S.wins||0)+S.tot.cw,g:100},
  {id:'maps',ic:'skull',name:_t('Přemožitel Morvana'),desc:_t('Poraz Morvana, pána kostí, ve finále kapitoly I.'),title:_t('Přemožitel Morvana'),n:1,v:()=>save.cleared.trun?1:0,g:300},
  {id:'sphinx',ic:'trophy',name:_t('Luštitel hádanek'),desc:_t('Poraz Sfingu ve finále kapitoly II.'),title:_t('Luštitel hádanek'),n:1,v:()=>save.cleared.brana?1:0,g:500},
@@ -9923,7 +9928,7 @@ const LW_RUNS=3,LW_AV=['e:ghost','e:mummy','e:wraith'];
 const LW_TH=[{id:'gear',ic:'chest_iron',t:_t('Týden výbavy')},{id:'tower',ic:'chest_tower',t:_t('Týden věží'),f:'arsenal'},{id:'pet',ic:'chest_pet',t:_t('Týden mazlíčků'),f:'pets'},{id:'hero',ic:'ess',t:_t('Týden hrdinů')}];
 function lwInit(){const L=save.lw=save.lw||{};if(L.v!==1){L.v=1;L.n=0;L.wk=0;L.d='';L.tid='';L.av=L.av||[];}return L;}
 function lwTheme(){const L=lwInit();if(L.n&&L.tid)return LW_TH.find(T=>T.id===L.tid)||LW_TH[0];for(let k=0;k<4;k++){const T=LW_TH[(L.wk+k)%4];if(!T.f||featOn(T.f))return T;}return LW_TH[0];}
-function lwChapter(){let c=0;for(const m in save.cleared||{})if(save.cleared[m]&&CH_OF[m])c=Math.max(c,CH_OF[m].i);return c;}
+function lwChapter(){let c=0;for(const m of MAP_IDS)if(clEver(m)&&CH_OF[m])c=Math.max(c,CH_OF[m].i);return c;}
 function lwDays(){const L=lwInit(),T=lwTheme(),k=(1+.15*lwChapter())*(1+.1*Math.min(L.wk,5)),r=x=>Math.max(5,Math.round(x*k/5)*5);
   const D=[{g:r(80)},{m:r(15)},{chest:'wood'},featOn('quests')?{c:3}:{g:r(120)},{gear:{m:r(30)},tower:{g:r(250)},pet:{m:r(30)},hero:{ess:3}}[T.id],{g:r(200)},{gear:{chest:'iron'},tower:{tower:1},pet:{pet:1},hero:{ess:6}}[T.id]];
   if(L.wk%4===3){const av=LW_AV.find(a=>!L.av.includes(a));if(av)D[6]=Object.assign({av},D[6]);else D[6]={chest:'gold'};}
@@ -10888,7 +10893,7 @@ function drawMateArrow(g,ox,oy){const m=coMate();if(!m)return;const cx=m.x+ox,cy
 /* ============ news (what's new popup), install to home screen, result sharing ============ */
 // newest first; v must grow (date + letter). Shown once per new version, all of it under menu "Novinky".
 const NEWS=[
- {v:'2026-11-13d',d:'6. 12. 2026',t:_t('Znovuzrození a Mistrovská věž'),hl:[{ic:'star',t:_t('Znovuzrození'),d:_t('Po NM III znovu od Hřbitova, těžší a bohatší.')},{ic:'tower:fire',t:_t('Mistrovská věž a prodej'),d:_t('Věž úrovně 4 a prodej podržením tlačítka.')},{ic:'enemy:mortar',t:_t('Nový nepřítel: Minometčík'),d:_t('V Nočních můrách hází granáty na takt.')}],
+ {v:'2026-11-13d',d:'6. 12. 2026',t:_t('Znovuzrození a Mistrovská věž'),hl:[{ic:'star',t:_t('Znovuzrození'),d:_t('Smaž postup, získej trvalý bonus.')},{ic:'tower:fire',t:_t('Mistrovská věž a prodej'),d:_t('Věž úrovně 4 a prodej podržením tlačítka.')},{ic:'enemy:mortar',t:_t('Nový nepřítel: Minometčík'),d:_t('V Nočních můrách hází granáty na takt.')}],
   items:[_t('Barva útoků pro každého hrdinu, nové barvy s úrovní hrdiny.'),_t('Šance truhel po ťuknutí v Obchodě, otazník u úrovně hrdiny.'),_t('Po vylepšení všeho nabízí nová úroveň Přetížení, které se sčítá.'),
    _t('Runy z bossů jdou vypnout a ukazuje se, kolik jich dnes zbývá.'),_t('Více Stavitelových beden a košíků denně, Noční můry o kus těžší.'),_t('Výraznější střely nepřátel, vlastní efekty jdou ztlumit.'),_t('Mazlíček má modrý obrys, ať ho poznáš od nepřátel.')]},
  {v:'2026-11-13c',d:'13. 11. 2026',t:_t('Drobné opravy'),hl:[],items:[_t('Kořist krypty stojí u ohně, horní lišta se už nepřekrývá.'),_t('Příprava se otevře rovnou u vybrané mapy, bez probliknutí a skoku.'),_t('Pohár v Síni slávy stojí na podstavci, nevisí ve vzduchu.')]},

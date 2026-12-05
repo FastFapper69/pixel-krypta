@@ -1667,3 +1667,4 @@ body:has(#scr-over:not([hidden])) #buildbar{visibility:hidden}
 .nmtabs .rbt img{width:16px;height:16px;image-rendering:pixelated}
 .rbgo{display:block;margin:6px auto 0}
 .nmtabs:has(.rbt) .endt{flex:0 0 46px!important}.nmtabs:has(.rbt) button:first-child{flex:1.5 1 0}
+ul.ic-st.rbp{margin:8px 0 2px;padding:0}
