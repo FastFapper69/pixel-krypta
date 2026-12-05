@@ -56,6 +56,7 @@ Skutečná data dvou hráčů (Supabase `profiles`, 8. 11.): za běh ~500–900 
 
 - Zlato a Úlomky docházejí zhruba stejně rychle, nic se nehromadí do ~40 h. Esence je záměrně úzké hrdlo pro vrchol (úroveň hrdiny 10+, výbava +6+, Vylepšení 20+).
 - Hráč, který výbavu nevylepšuje, Úlomky hromadí (strop je zastaví), ale má na co je utratit.
+- Denní limity truhel (`CH_LIMIT`, od 13d): Okovaná 4, Zlatá 2, Stavitelova bedna 8, Kouzelný košík 8 (dřív 3 a 3, grinder je chtěl 5–10).
 - Po ~100 h roste zlato (truhly mají denní limit). To pohltí kapitoly IV–VI a noví hrdinové; kdyby ne, přidat další výdaj za zlato.
 
 ### Převod starých uložených pozic (`econ2Migrate`)

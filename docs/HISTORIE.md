@@ -694,3 +694,17 @@ Přání uživatele (snímek okna předmětu ve Vybavení): porovnat s tím, co 
 
 ## 13c (13. 11. 2026) – horní lišta
 - Uživatel poslal snímek z iPhonu: počet fialových krystalů lezl přes truhlu Kořisti krypty. Měny (`#mCur`) potřebují ~165 px, s truhlou a 4 ikonami se do lišty nevešly (na SE truhla zakryla celou ikonu). Truhla přesunutá na podlahu krypty (uprostřed pod přehlídkou postav, `lootPlace`), karta mechaniky „Truhla u ohně v kryptě“, šipka Ukaž mi to teď míří shora (`ukazmi.js` upravený).
+
+## 13d (6. 12. 2026) – zpětná vazba grindera a Aryska (větev `feedback-arysko`, NENASAZENO)
+Jakub: „zapracuj ho … zatím nic nepushuj na web“. Rozhodnutí: věž úr. 4 podle Aryska, barvy útoků teď a skiny později, Znovuzrození, nové kapitoly až po tomhle balíku.
+- **Mistrovská věž (úr. 4):** jen tlačítkem (postání opravuje), cena ×3 (`LV4_K`), poškození ×1,3 a výstřel navíc každý takt, sousedům v dosahu +20 % (`t.aura`). Nejvýš 1 za běh, Stavitel s talentem úr. 20 dvě (`lv4Max`). Zlatý obrys a korunka.
+- **Prodej věže:** tlačítko vlevo dole (naproti Vylepšit), podržet 0,7 s, vrací 65 % zaplaceného (`t.paid`, `SELL_K`). Hosté a tutoriál ne.
+- **Pasivka Věžmistr** (+15 % poškození věží) a **Přetížení** v nabídce úrovně, když je všechno vylepšené (`OVER`, `run.ov`, sčítá se; léčení jen pod 60 % zdraví).
+- **Minometčík** (`ENEMY_DEFS.mortar`, `BEH.mortar`, granáty `run.msh`): drží odstup 110–160, každé 2 takty granát (elita 3), kruh na zemi a dopad přesně za takt. Jen NM, Nekonečná krypta, Znovuzrození, od 1. minuty, 5 % výběru (`MORTAR_P`). Kampaň beze změny balancu.
+- **Znovuzrození** (`REB_K`, `save.reb`, `save.rbw`, `save.rebN`, `rebAsk`, záložka ★ vedle ∞): odemkne výhra finále posledního hotového aktu na NM III. Oddělený svět: `save.cleared` se nemaže, mapy jdou postupně přes všechny kapitoly (`rebOrder`), síla NM III × (1 + 0,25·N), zlato a Úlomky +25 %·N, za dohrání úspěchy/tituly Znovuzrozený a Věčný. Test ve scratch: HP ×1,25, výhra otevře další mapu.
+- **Barva útoků** (`ACOL`, `save.acol[hrdina]`): přebarví vrstvu vlastních zbraní blendem `color` (`tintLayer`), barvy se odemykají úrovní hrdiny 5–40. V co-opu vypnuto.
+- **Vysvětlivky:** ťuknutí na truhlu v Obchodě = šance a co rarita znamená (`chestInfo`), „?“ u úrovně hrdiny = co úrovně dávají a ceny dalších 4 (`heroLvInfo`, `infoPop`).
+- Runy z bossů: denní zbytek `RUNE_DAY` a přepínač Beru/Neberu (`save.runeOff`). Limity Stavitelovy bedny a košíku 3 → 8 denně. NM HP .75→.8, zásahy .3→.33.
+- Viditelnost: střely nepřátel s obrysem a pulzem, posuvníky „Moje útoky“ / „Střely nepřátel“ (`save.fxo`, `save.esh`, jen zařízení), mazlíček modrý obrys.
+- Přezdívka až 18 znaků v klientu; **serverová migrace `supabase/migrations/20261206a_nick_18.sql` čeká na souhlas uživatele – bez ní server delší přezdívky odmítne, před nasazením spustit.**
+- Testy: proklik 495 kliků 0 chyb JS, menucheck, savekeys, i18n static, novinky, runpole OK.
