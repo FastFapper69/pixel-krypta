@@ -198,8 +198,14 @@ Příběh (`docs/PRIBEH.md`): uvnitř slunce, které Aurel ukoval ze sedmi stře
 **Aurel** (`aurel:1`, `aurelHold`): 1) král 100–70 % (vějíře, garda); 2) 70–40 % sedm střepů (`shard7`, `beh:'orbit'`), každé 2 takty jeden použije útok své kapitoly (`SH7_ATK`), rozbitý ubere Aurelovi 4 %; 3) 40–10 % slunce: Aurel ve středu, spirály, každé 4 takty výšleh (takt varování, zbělání), bezpečí jen ve stínu za sloupem (`aurShade`, pryč od Aurela) nebo u věže (Svatyně má velký stín); 4) pod 10 % tma (`run.kdark`), 16 s nesmrtelný a honí hrdinu, pak padne jen zásahem na první dobu taktu (`e.ls===2`). Úvodní karta finále aktu: 2 doby ticho a prasknutí (`actCrack`, `actHush`).
 Nepřátelé: `sunguard` (tank), `spark` (fast, létá, `die:'burst'` kruh jisker), `chorist` (`beh:'chorus'`, každý 2. takt léčí okolí o 12 %). Konec aktu: `actEndShow` (STORY.korunace, Paladin, „Akt II připravujeme“), Paladin `win:'korunace'`, titul `aurel`.
 
+## Kapitola XI Mělký sen (13e, akt II)
+Mapy `polstare` (blink), `ovci` (doors), `loznice` (bez mechaniky, plaza R 440 a XL nábytek), `mesic` (blink + doors), `ukolebavka` (finále: blink + doors + strike). Všechny s `kit.look` (terasy, útes do oblohy, louky, háje) a malovanými předměty `KIT_ART` c11_*.
+**`blink`**: každé 4 takty (ve 2. fázi Písečníka 2) takt předem obrysy na nejbližších nepřátelích (bez 4 nejbližších), pak skočí o `hop` px k hrdinovi. **`doors`**: dvojice dveří (`C11_DOORS`), vstup přenese ke druhým, 1,4 s prodleva, 2 takty +30 % poškození (`dmgMul`). Co-op hosté se nepřenášejí.
+Nepřátelé `dmoth` (fast, wave, létá), `pillow` (tank, `die:'feather'` zpomalí hrdinu do 34 px), `sheep` (charger), `dozer` (ranged3). Bossové `watchman` (3 světla), `ramcount` (řady 1/2/3 ovcí), `pillowq` (kruh polštářů, zpomalí), `sleepwalk` (každé 4 takty vedle hrdiny), `sandman` (spirála písku, `ph2 mf:'ph2'`).
+Obtížnost: vlastní `MAP_TIER` (kitTier dával 3× tužší nepřátele, viz HISTORIE 13e), laděno `ladeni.js c11`.
+
 ## Zbývá / nápady
 - **Plán příběhu aktů I a II (kapitoly VIII–XX, boss aktu Aurel): `docs/PRIBEH.md`** (návrh 11. 11., čeká na schválení).
-- Akt I hotový (X v 11p). Další: akt II (`docs/PRIBEH.md`: XI Mělký sen, hrdina; Probuzení hrdinů; přepínač aktu v Přípravě). Kapitola VII zatím nic do `FEATS` nepřidává. **Odložený nápad** (uživatel 11. 11.: nemazat, jen teď nedělat): Síň bossů = vybraná kapitola, všech 5 bossů za sebou bez vln, odměna jen za první dokončení.
+- Akt I hotový (X v 11p). Akt II: kapitola XI Mělký sen hotová v 13e (Luna, Relikvie, Probuzení Rytíře a Mága, přepínač aktů; návrh a pořadí dalších kapitol `docs/AKT2.md`). Další: XII až po datech hráčů z XI. Kapitola VII zatím nic do `FEATS` nepřidává. **Odložený nápad** (uživatel 11. 11.: nemazat, jen teď nedělat): Síň bossů = vybraná kapitola, všech 5 bossů za sebou bez vln, odměna jen za první dokončení.
 - Úkoly a Mistrovství pro nové mechaniky (zapálené pochodně `run.qc.torch`, zvony `bell`, pasti `trap` se už počítají).
 - Ověřit na telefonu výkon tmy v Kostnici a mlhy v bažině.

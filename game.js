@@ -108,7 +108,8 @@ const HERO_PROP={
  astro:['.g.','ggg','.g.','.w.','.w.','.w.','.w.'],
  nyx:['vvvv','v..w','...w','...w','...w','...w','...w'],
  reva:['.r.','ryr','.r.','.l.','.ll','.l.','.l.'],
- paladin:['.g.','gyg','.g.','.s.','.s.','.w.','.w.','.w.','.w.']};
+ paladin:['.g.','gyg','.g.','.s.','.s.','.w.','.w.','.w.','.w.'],
+ luna:['.bb.','b..b','b.yb','.bb.','..w.','..w.','..w.']};
 function heroPropsApply(){const P=3;for(const id in HERO_PROP){const sp=SPR.hero[id];if(!sp||!sp.c||sp.prop)continue;const R=HERO_PROP[id],pw=Math.max(...R.map(r=>r.length)),ph=R.length;
   const W0=sp.c.width,H0=sp.c.height,W=W0+2*P,px=P+W0-4,py=Math.max(1,Math.round(H0*.64)-(ph-2));
   const comp=(src,tint)=>{const c=document.createElement('canvas');c.width=W;c.height=H0;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(src,P,0);
@@ -270,6 +271,15 @@ const ENEMY_DEFS={
   '....aa','...aaa','..cggg','.cgggg','.ggege','.ggggg','..gggg','..ssss','.SSSSS','.sssss']},
  // 13d nový typ (grinder: „teď jsou jen 3 – melee slow, range co střílí koule, melee dash“): drží odstup a na první dobu taktu
  // vypálí granát; kruh na zemi ukáže, kam dopadne, výbuch přijde přesně za takt. Jen Noční můry, Nekonečná krypta a Znovuzrození (MORTAR_P).
+ // 13e chapter XI Mělký sen
+ dmoth:{name:_t('Můra'),...kitFoe(10,'fast'),beh:'wave',fly:1,pal:{w:'#c8b8ec',W:'#8a7ab8',k:'#2a1c4a',e:'#ffe58a'},rows:[
+  'w.....','ww....','wwW.kk','wwWkek','wwWkkk','.wWkkk','..Wkk.','..w.k.']},
+ pillow:{name:_t('Polštářák'),...kitFoe(10,'tank'),beh:'chase',die:'feather',pal:{a:'#f0e8ff',b:'#b0a4cc',k:'#2a1c4a',r:'#ff8ab0'},rows:[
+  '......','.aaaaa','aaaaaa','aakaaa','aakaar','aaaaaa','aaakkk','aaaaaa','baaaaa','.bbbbb','..b..b']},
+ sheep:{name:_t('Ovce'),...kitFoe(10,'charger'),beh:'charger',pal:{w:'#f4f0ff',g:'#c8b8ec',k:'#3a2a4a',e:'#ffe58a'},rows:[
+  '..ww..','.wwwww','wwwwgw','kkwwww','kewwww','kkwwww','.wwwgw','..wwww','..k..k','..k..k']},
+ dozer:{name:_t('Uspávač'),...kitFoe(10,'ranged'),beh:'ranged3',pal:{h:'#4a3a8a',k:'#1a1030',z:'#a0e4ff',c:'#6a5aa8',y:'#ffe58a'},rows:[
+  '....hh','...hhh','..hhhh','..hkkk','..hkzk','...hhh','.y.ccc','yyy.cc','.y.ccc','..cccc','..c..c']},
  mortar:{name:_t('Minometčík'),hp:30,spd:20,dmg:12,r:5,xp:4,beh:'mortar',pal:{a:'#e0b088',b:'#6a7a4a',c:'#9a3a2a',d:'#2a2a34',e:'#ffb040'},rows:[
   '.....d','....de','...bbd','..bbbb','.bbbbb','.aapaa','.aaaaa','.ccccc','cccddd','.cc.cc','.dd.dd']}
 };
@@ -423,6 +433,27 @@ const BOSS_DEFS={
   '......h....t','..h.....y.tt','...h...yy.Yt','.......yYyYY','..h....YYYYY','.h.....wwwww','h......wwkww','.h.....wwwww','.......wbbbb','.......bbbbb','..rrYYYccccc','.rrYYYYcccmc','rrr.YYccmmmm','rrr..cccccmc','rrr..ccccccc','rrr..aaaaaaa','rrr..aaaaaaa','.rr..aaaa.aa','.rr..aaa..aa','..r..cc...cc','.....YY...YY'], // 12u (audit B2): větší, svatozář, koruna se střepem, plášť
   kit:{move:'chase',moves:[{on:'beat',every:2,do:'fan',n:5,spread:.3},{on:'bar',every:4,at:1,do:'summon',e:'sunguard',n:2}],
    ph2:{at:.7,txt:_t('Koruna se roztříštila! Rozbij střepy.'),fast:.8,add:[{on:'bar',every:2,at:1,do:'ring',n:16,spd:42}]},own:'aurel'}},
+ // 13e chapter XI bosses
+ watchman:{name:_t('Noční hlídač'),...kitBoss(10,0,0),spd:20,r:17,pat:'kit',pal:{k:'#1a1430',c:'#3a4a8a',s:'#e8c8a0',e:'#1a1030',y:'#ffe58a',h:'#2a3a6a',b:'#2a1c3a'},rows:[
+  '......hhh','.....hhhh','....hhhhh','...hhhhhh','.....ssss','.....sess','.....ssss','...cccccc','..ccccccc','y.ccccccc','yyccccccc','y..cccccc','...cccccc','...cc..cc','...bb..bb'],
+  kit:{move:'keep',keep:[130,90],moves:[{on:'beat',every:2,do:'aimed',n:2,spd:60},{on:'bar',every:2,at:1,do:'ring',n:12,spd:40},{on:'bar',every:3,at:2,do:'summon',e:'dmoth',n:3}],
+   ph2:{at:.5,txt:_t('Hlídač rozsvítil lucernu!'),fast:.6,add:[{on:'bar',every:2,do:'fan',n:7,spread:.22}]},own:'watchman'}},
+ ramcount:{name:_t('Beran počtář'),...kitBoss(10,1,0),spd:22,r:18,pat:'kit',pal:{w:'#f4f0ff',g:'#c8b8ec',h:'#c8a070',k:'#2a1c3a',e:'#ff8ab0'},rows:[
+  '.hhh.....','h..h.....','h.hh.www.','hh..wwwww','...wwkkww','..wwwkekw','.wwwwkkkw','wwwwwwwww','wgwwwwwww','wwwwwgwww','.wwwwwwww','..k...k..','..k...k..'],
+  kit:{move:'dash',dash:3.4,moves:[{on:'bar',every:2,at:1,do:'ring',n:12,spd:40}],onDash:[{do:'ring',n:10,spd:46}],
+   ph2:{at:.5,txt:_t('Beran počítá rychleji!'),fast:.6,add:[{on:'beat',every:3,do:'aimed',n:3,spd:62}]},own:'ramcount'}},
+ pillowq:{name:_t('Polštářová královna'),...kitBoss(10,2,0),spd:19,r:18,pat:'kit',pal:{a:'#f0e8ff',b:'#b0a4cc',y:'#ffd040',k:'#2a1c4a',r:'#ff8ab0'},rows:[
+  '...y.y.y.','...yyyyyy','..aaaaaaa','.aaaaaaaa','aaaakkaaa','aaaakkaaa','aaaaaaaaa','aaraaaaaa','aaaaakkkk','aaaaaaaaa','baaaaaaaa','.bbbbbbbb','..b.....b'],
+  kit:{move:'chase',moves:[{on:'beat',every:3,do:'ring',n:12,spd:40},{on:'bar',every:3,at:1,do:'summon',e:'pillow',n:2}],
+   ph2:{at:.5,txt:_t('Polštářová bitva!'),fast:.6,add:[{on:'bar',every:2,do:'fan',n:6,spread:.25}]},own:'pillowq'}},
+ sleepwalk:{name:_t('Náměsíčník'),...kitBoss(10,3,0),spd:16,r:17,pat:'kit',pal:{h:'#ff8ab0',w:'#f0e8ff',s:'#e8d0c0',k:'#1a1030',c:'#8ad0e8',d:'#5a9ab8'},rows:[
+  '........w','......hhh','.....hhhh','....hhhhh','.....ssss','.....kkss','.....ssss','ss.cccccc','sscccdccc','...cccccd','...ccdccc','...cccccc','...cc..cc','...ss..ss'],
+  kit:{move:'chase',moves:[{on:'beat',every:2,do:'aimed',n:3,spd:56},{on:'bar',every:2,at:2,do:'ring',n:14,spd:38}],
+   ph2:{at:.5,txt:_t('Náměsíčník kráčí rychleji!'),fast:.8,add:[{on:'bar',every:3,at:1,do:'summon',e:'dozer',n:2}]},own:'sleepwalk'}},
+ sandman:{name:_t('Písečník'),...kitBoss(10,4,1),spd:20,r:20,pat:'kit',big:1,pal:{h:'#6a4a9a',H:'#4a3a7a',k:'#0a0818',e:'#ffe58a',s:'#e8c890',b:'#a07a4a',y:'#fff4c8'},rows:[
+  '.....hhhh','....hhhhh','...hhhhhh','..hhhkkkk','..hhkkeek','..hhkkkkk','..Hhhhkkk','.Hhhhhhhh','bbHhhhhhh','bbbHhhyhh','bbbHhhhhh','bsbHhhhhh','.s.Hhhhhh','.s..hhhhh','.y..hh.hh','....HH.HH'],
+  kit:{move:'keep',keep:[140,100],moves:[{on:'beat',every:2,do:'ring',n:14,spd:42},{on:'bar',every:2,do:'fan',n:5,spread:.3},{on:'bar',every:3,at:1,do:'strike',n:3,r:30},{on:'bar',every:4,at:2,do:'summon',e:'dozer',n:2}],
+   ph2:{at:.5,txt:_t('Písečník sype rychleji! Sen mrká častěji.'),fast:.6,mf:'ph2',add:[{on:'bar',every:2,at:1,do:'ring',n:18,spd:46}]},own:'sandman'}},
  sphinx:{name:_t('Sfinga, strážkyně brány'),hp:11500,spd:22,dmg:20,r:17,pat:'sphinx',big:1,pal:{a:'#e0b868',b:'#a8783a',u:'#2a4ab0',y:'#f6c744',f:'#d8a868',o:'#7affff'},
   rows:['.....yyyy','....yuuyu','...yuuyyy','...uyffff','...yufoff','...uyffff','...yuffff','....yyfff','.....yyyy','...aaaaaa','.aaaaaaaa','aaaaaaaaa','aabaaaaba','aabaaaaba','.abaaaaba','.aaa.aaa.','.bb...bb.']}
 };
@@ -461,6 +492,8 @@ const HEROES={
   '......','....aa','...aaa','..aaya','.aaaaa','.affff','.afpff','.ccccc','ccycca','.ccccc','..c..c']},
  reva:{name:_t('Réva'),desc:_t('Druidka z rozkvetlých luk: <b>každou sekundu si doplní 0,4 zdraví</b>.'),start:'vines',hp:0,armor:0,dmg:0,spd:0,cost:8000,need:'rozbresk',pal:{r:'#ff7aa8',l:'#5aa83a',s:'#f0c8a0',k:'#1a1008',g:'#3e7a2a',y:'#f6e27a',b:'#5a3e1a'},rows:[
   '....r.','...lll','..llll','..lsss','.llsks','.llsss','..gggg','.ggygg','g.gggg','.ggggg','..b..b']},
+ luna:{name:_t('Luna'),desc:_t('Snílka v pyžamu: <b>nepřítel, který padne v její bublině, vyfoukne novou bublinu</b> do nejbližšího nepřítele.'),start:'dreambub',hp:5,armor:0,dmg:0,spd:0,cost:0,need:'polstare',pal:{a:'#3a4aa0',y:'#ffe58a',c:'#9a8ae0',w:'#f0e8ff',n:'#5a3a6a'},rows:[
+  '.....y','....aa','...aaa','..aaaa','.aaaaa','.fffff','.fpfff','..ffff','.ccccc','ccwccw','.cwccc','.ccwcc','..c..c','..n..n']},
  paladin:{name:_t('Paladin'),desc:_t('Svatý rytíř slunce: <b>+15 zdraví</b> a <b>každých 8 taktů ho požehná štít</b>, který pohltí jeden zásah.'),start:'sunspear',hp:15,armor:0,dmg:0,spd:0,cost:0,win:'korunace',pal:{h:'#e0b030',w:'#f0e8d8',W:'#c8c0b0',k:'#1a1008',r:'#c8301a',y:'#ffd040',b:'#5a3a1a'},rows:[
   '....hh','..wwhh','.wwwww','.wkkkk','.wwwww','..WWww','.rryyy','rrwwyw','r.wwww','..wwww','..w..w','..b..b']}};
 const HERO_IDS=Object.keys(HEROES),HERO_LIVE=HERO_IDS.filter(h=>!HEROES[h].soon);
@@ -506,7 +539,7 @@ function chestArt(kind){const W=36,H=32;return artSprite(W,H,g=>{const R=(x,y,w,
     R(15,4,6,3,'#e8607a');R(12,3,4,3,'#e8607a');R(20,3,4,3,'#e8607a');R(12,3,4,1,'#ff9ab0');R(20,3,4,1,'#ff9ab0');R(17,4,2,2,'#b83a5a');
     const px=18,py=21;R(px-2,py,4,3,'#f4ecd8');R(px-3,py+1,6,1,'#f4ecd8');for(const [dx,dy] of [[-4,-2],[-2,-3],[1,-3],[3,-2]])R(px+dx,py+dy,1,2,'#f4ecd8');}
  });}
-const HERO_DAT={knight:_t('Rytíři'),mage:_t('Mágovi'),archer:_t('Střelci'),builder:_t('Staviteli'),bard:_t('Bardovi'),warlord:_t('Žoldákovi'),tamer:_t('Krotiteli'),nyx:_t('Nyx'),reva:_t('Révě'),paladin:_t('Paladinovi'),smith:_t('Kovářce'),shaman:_t('Vločce'),sailor:_t('Pirátce'),astro:_t('Astře')};
+const HERO_DAT={knight:_t('Rytíři'),mage:_t('Mágovi'),archer:_t('Střelci'),builder:_t('Staviteli'),bard:_t('Bardovi'),warlord:_t('Žoldákovi'),tamer:_t('Krotiteli'),nyx:_t('Nyx'),reva:_t('Révě'),paladin:_t('Paladinovi'),luna:_t('Luně'),smith:_t('Kovářce'),shaman:_t('Vločce'),sailor:_t('Pirátce'),astro:_t('Astře')};
 const SOON_CH={c3:'III',c4:'IV',c5:'V',c6:'VI'};
 
 /* ----- art: icons (8x8, not mirrored) ----- */
@@ -557,6 +590,8 @@ const ICONS={
  hammer:{pal:{s:'#8a8e9e',d:'#4e5262',o:'#f08a3c',y:'#ffd060',n:'#8a5a3a'},rows:['ssssss..','sssssdo.','ssssdoy.','.ddddo..','...nn...','...nn...','...nn...','...nn...']},
  icicle:{pal:{i:'#bfeaff',u:'#4aa3e8',w:'#ffffff'},rows:['uiiiiiu.','.uiwiu..','.uiwiu..','..iwi...','..uiu...','..uiu...','...i....','...u....']},
  anchor:{pal:{s:'#9aa0b4',d:'#4e5262',k:'#6a6e80'},rows:['...kk...','..k..k..','...ss...','.ssssss.','...ss...','s..ss..s','ss.ss.ss','.ssssss.']},
+ dreambub:{pal:{b:'#a0e4ff',p:'#ffb0d0',w:'#ffffff',y:'#fff4c8'},rows:['..bbbb..','.b....p.','b.ww...p','b.w....p','b......p','.b....p.','..bpbp..','........']},
+ dreamfire:{pal:{b:'#ffb0d0',o:'#f08a3c',y:'#ffd060',w:'#ffffff'},rows:['..bbbb..','.b.oo.b.','b.oyyo.b','b.oyyo.b','b..oo..b','.b....b.','..bbbb..','........']},
  voidorb:{pal:{k:'#05060a',r:'#2af0d0',v:'#9a5ad8',w:'#e8fff8'},rows:['..rrrr..','.rvvvvr.','rvkkkkvr','rvkwkkvr','rvkkkwvr','rvkkkkvr','.rvvvvr.','..rrrr..']},
  volcano:{pal:{s:'#8a8e9e',d:'#4e5262',o:'#f08a3c',y:'#ffd060',r:'#e8401a',n:'#8a5a3a'},rows:['....oo..','...oyyo.','..oyrro.','ssssssd.','sssssdo.','.dddd...','...nn...','...nn...']},
  glacier:{pal:{i:'#bfeaff',u:'#4aa3e8',w:'#ffffff'},rows:['u..i..u.','.uiwiu..','.uiwiu..','..iwi.i.','i.uiu.iw','.iui.iwi','..i..ii.','.iiwwii.']},
@@ -648,6 +683,12 @@ const C10_COLS=[0,1,2,3,4,5].map(k=>{const a=k/6*6.283;return[Math.round(Math.co
 // the seven shards' colours (chapters I–VII) and the trophy plinths of the Hall of Trophies (one per finale boss of I–VII)
 const SH7_COL=['#e8e4d4','#f0b050','#ff6a1a','#8ad8ff','#3a8ad8','#b8a8ff','#5af0d8'],TROPHY_IDS=['morvan','sphinx','titan','queen','kraken','eclipse','nothing'],
   C10_TR=TROPHY_IDS.map((_,i)=>{const a=-1.5708+i/7*6.283;return[Math.round(Math.cos(a)*250),Math.round(Math.sin(a)*250)];});
+// 13e chapter XI Mělký sen: pastel night dream, soft hills (kit.look v2)
+const C11G=['#7f6cae','#8d7aba','#9b88c6','#a996d0','#b6a4da'],C11P=['#6a5a86','#b4a2a0','#d6c6b4','#ecdfc8','#f8eedc'],C11CL=['#3a2858','#5a3f6e','#7a5488','#a06a98','#c888a8','#f0b8c0','#ffe0d8'],C11SK=['#2a2458','#34296a','#44357e','#5a4494'],
+  C11M=['#5aa89c','#6cbcaa','#80ceb8','#98dec8'],C11F=['#fff4c8','#ffb0d0','#ffffff'],C11B=[['#6a5a9a','#c8b8ec'],['#5a4a8a','#ffb0d0']],C11W=['#2a2050','#342a62','#3e3270','#4a3c80'];
+// doors (kit.mech doors + the door props at the same spots): [x1,y1,x2,y2] relative to the map centre, entering one leaves through the other
+const C11_DOORS={ovci:[[-300,-150,300,200],[260,-250,-280,250]],mesic:[[-330,-60,320,80]],ukolebavka:[[-190,-210,190,210],[210,-190,-210,190]]};
+const c11Doors=id=>C11_DOORS[id].flatMap(([a,b,c,d])=>[{k:'c11_door',x:a,y:b,light:{r:70,col:'#ffe9a8',a:.8,dy:20}},{k:'c11_door',x:c,y:d,light:{r:70,col:'#ffe9a8',a:.8,dy:20}}]);
 const MAPS={
  hrbitov:{name:_t('Zapomněný hřbitov'),desc:_t('Ze hrobů lezou slizy a kostlivci. Přežij 4 minuty a sejmi Krále slizů.'),dur:240,size:900,seed:11,style:'gk',grade:'#7c9cff',gradeA:.22,dark:.5,amb:'#070a18',ambient:'firefly',patch:['#33443a','#25312b','#3b4a3c'],pebble:['#4a5550','#6f7a74'],flower:['#c869e0','#e8e4d4','#f6c744'],
   c1:'#2d3b35',c2:'#2a3731',specks:['#3a4d42','#243029','#33463b'],tuft:'#46634a',wall:'#1b1f24',wallHi:'#2b3038',
@@ -1031,7 +1072,67 @@ const MAP_TIER={
   trofeje:[15.74,1.28,555,2.65],
   hkovarna:[55.38,1.3,570,3.15],
   vecnost:[126.36,1.3,585,3.96,1.4],
-  korunace:[123.5,1.3,720,3.91,2.1]}; // VII schod
+  korunace:[123.5,1.3,720,3.91,2.1],
+  polstare:[81,1.3,600,4.87],ovci:[99,1.3,615,5.26],loznice:[72,1.3,630,4],mesic:[108,1.3,645,5.73],ukolebavka:[110,1.3,720,4.5]}; // VII schod
+// 13e chapter XI Mělký sen (maps added here so MAP_TIER/kitTier and the loop below see them)
+Object.assign(MAPS,{
+ polstare:{name:_t('Polštářové kopce'),desc:_t('Mělký sen: pastelové kopce, polštáře a lampy, které nikomu nesvítí. Každé čtyři takty <b>sen mrkne</b>: takt předem uvidíš obrysy a nepřátelé pak skočí o kus blíž k tobě. Vydrž 5:30 a poraz Nočního hlídače.'),dur:330,size:1000,seed:1107,style:'kit',grade:'#ffc8e8',gradeA:.10,dark:.28,amb:'#2a2458',ambient:'mote',c1:'#8d7aba',
+  speedMul:1,base:1,boss:'watchman',pools:0,kit:{ground:C11G,path:C11P,accent:['#8f7cc0','#a590d4'],wall:C11W,layout:'paths',paths:4,pathW:26,plaza:62,pathTurn:.5,bits:C11B,spark:'#fff4c8',shadow:'#2a1c4a',
+   look:{rim:1,cobble:8,edge:1,cliff:C11CL,sky:C11SK,relief:{cells:150,thr:[.5,.66],face:9,flat:150},meadow:{pal:C11M,fl:C11F,cells:95,thr:.66}},
+   decor:[{d:'mosaic',r:50,rays:12,pal:['#6a5a86','#ffd878','#f8eedc','#ffe9a8']}],
+   set:[{k:'c11_bed',x:-235,y:-170,light:{r:90,col:'#9ac0f8',a:.6,dy:20}},{k:'c11_clock',x:250,y:-210,light:{r:60,col:'#ffe9a8',a:.5,dy:30}},{k:'c11_pot',x:230,y:240,light:{r:60,col:'#ffb0d0',a:.5}},{k:'c11_ward',x:-250,y:230,sh:.4}],
+   rows:[{k:'c11_lamp',along:'path',step:120,gap:8,skip:90,r:14,light:{r:54,col:'#ffe880',a:.85,dy:18}}],
+   camp:{k:'c11_lamp',light:{r:44,col:'#ffe880',a:.8,dy:18}},
+   props:[{k:['c11_tree1','c11_tree1','c11_tree2'],at:'grove',n:60,per:6,gr:44,out:190,tall:1,r:17,sh:.34,patch:'#6f5ca0'},{k:'c11_tree3',at:'grove',n:12,per:3,gr:30,out:260,tall:1,r:18,sh:.34,patch:'#6f5ca0'},
+     {k:'c11_bush',at:'grove',n:40,per:5,gr:30,out:150,r:12},{k:'c11_pillow',n:16,r:60}],
+   mech:[{id:'blink',every:4,from:30,hop:40,n:10,col:'#ffb0d0',tip:_t('Sen mrká! Obrysy ukazují, kam nepřátelé skočí.')}]},
+  spawns:[{e:'dmoth',from:0,w:4},{e:'pillow',from:0,w:2},{e:'sheep',from:0,w:3},{e:'dozer',from:1,w:2},{e:'shade',from:1,w:2},{e:'firefly',from:2,w:2}],
+  elites:[{t:60,e:'pillow'},{t:130,e:'sheep'},{t:200,e:'dozer'},{t:270,e:'pillow'}],
+  events:[{t:90,type:'ring',e:'dmoth',n:22},{t:170,type:'ring',e:'sheep',n:16},{t:250,type:'ring',e:'pillow',n:10}]},
+ ovci:{name:_t('Ovčí louka'),desc:_t('Louka, kde se počítají ovce, aby se dalo usnout. Stojí na ní <b>dveře, které nikam nevedou</b>: vejdeš jedněmi a vyjdeš druhými, a kdo projde, má dva takty <b>silnější rány</b>. Vydrž 5:30 a poraz Berana počtáře.'),dur:330,size:1000,seed:1113,style:'kit',grade:'#d8ffe8',gradeA:.10,dark:.26,amb:'#1a2a48',ambient:'mote',c1:'#6cbcaa',
+  speedMul:1,base:1,boss:'ramcount',pools:0,kit:{ground:['#4a8a84','#56968e','#62a298','#70aea2','#7cbaac'],path:C11P,accent:['#5a9a90','#68a69a'],wall:C11W,layout:'paths',paths:3,pathW:22,plaza:56,pathTurn:.6,bits:[['#3a7a74','#c8f0e0'],['#3a6a6a','#fff4c8']],spark:'#fff4c8',shadow:'#14283a',
+   look:{rim:1,cobble:7,edge:1,cliff:['#1a2a48','#2a3a5a','#3a5070','#4a6a84','#6a8aa0','#a0c4c8','#d8f0e8'],sky:C11SK,relief:{cells:190,thr:[.58,.74],face:8,flat:170},meadow:{pal:['#7cc0a0','#8ccca8','#a0dab4','#b8e8c4'],fl:C11F,cells:120,thr:.63}},
+   set:c11Doors('ovci'),
+   rows:[{k:'c11_fence',line:[-380,-330,-140,-330],step:22,r:10},{k:'c11_fence',line:[140,330,380,330],step:22,r:10},{k:'c11_fence',line:[-400,60,-400,300],step:22,r:10},{k:'c11_fence',line:[400,-300,400,-60],step:22,r:10},
+     {k:'c11_lamp',along:'path',step:140,gap:8,skip:90,r:14,light:{r:50,col:'#ffe880',a:.8,dy:18}}],
+   camp:{k:'c11_lamp',light:{r:44,col:'#ffe880',a:.8,dy:18}},
+   props:[{k:['c11_tree2','c11_tree2','c11_tree1'],at:'grove',n:42,per:7,gr:46,out:200,tall:1,r:17,sh:.34,patch:'#4a8478'},{k:'c11_bush',at:'grove',n:50,per:6,gr:34,out:150,r:12},{k:['c11_hay','c11_cloud'],n:18,r:60}],
+   mech:[{id:'doors',buff:.3,bars:2,r:16,col:'#ffe9a8',tip:_t('Dveře! Projdi a vyjdeš jinde se silnějšími ranami.')}]},
+  spawns:[{e:'sheep',from:0,w:5},{e:'dmoth',from:0,w:3},{e:'pillow',from:0,w:2},{e:'dozer',from:1,w:2},{e:'firefly',from:2,w:2}],
+  elites:[{t:60,e:'sheep'},{t:130,e:'pillow'},{t:200,e:'sheep'},{t:270,e:'dozer'}],
+  events:[{t:90,type:'ring',e:'sheep',n:22},{t:170,type:'ring',e:'dmoth',n:20},{t:250,type:'ring',e:'sheep',n:26}]},
+ loznice:{name:_t('Obří ložnice'),desc:_t('Dětský pokoj, ve kterém jsi malý jako myš. Mezi nohama postele a kostkami čekají polštářová vojska a jejich královna. Vydrž 5:30 a poraz Polštářovou královnu.'),dur:330,size:1000,seed:1119,style:'kit',grade:'#ffe0c8',gradeA:.12,dark:.3,amb:'#2a1a30',ambient:'mote',c1:'#8a6a58',
+  speedMul:1,base:1,boss:'pillowq',pools:0,kit:{ground:['#5a4048','#634850','#6c5058','#755860','#7e6068'],tile:['#7a5a3e','#86644a','#926e52','#9e785a','#aa8262'],tileS:26,wall:['#3a2a48','#4a3458','#5a4068','#6a4c78'],layout:'plaza',R:440,bits:[['#6a4a32','#c8a080'],['#6a4a32','#ffb0d0']],spark:'#fff4c8',shadow:'#1a1020',
+   decor:[{d:'rug',x:0,y:20,w:300,h:220,pal:['#3a2a6e','#6a4ab0','#ffd878'],step:20},{d:'rug',x:0,y:20,w:250,h:170,pal:['#6a4ab0','#8a6ac8','#ffb0d0'],step:24},{d:'mosaic',x:0,y:20,r:54,rays:12,pal:['#3a2a6e','#ffd878','#ffb0d0','#fff4c8']},{d:'rug',x:-300,y:-40,w:90,h:60,pal:['#2a6a6a','#52a8a0','#fff4c8'],step:14},{d:'trim',pal:['#4a3020','#ffd878']}],
+   set:[{k:'c11_bedXL',x:0,y:-260,light:{r:140,col:'#9ac0f8',a:.5,dy:60}},{k:'c11_wardXL',x:-350,y:-270,sh:.4},{k:'c11_wardXL',x:350,y:-270,sh:.4},{k:'c11_blocksXL',x:-330,y:320},{k:'c11_booksXL',x:330,y:330},{k:'c11_booksXL',x:-380,y:110},{k:'c11_clockXL',x:360,y:110,light:{r:70,col:'#ffe9a8',a:.5,dy:60}},{k:'c11_potL',x:-160,y:360,light:{r:60,col:'#ffb0d0',a:.4}},{k:'c11_toyL',x:170,y:350}],
+   rows:[{k:'c11_lamp',arc:{r:200,n:8,a0:.4,y:20},r:14,light:{r:50,col:'#ffe880',a:.8,dy:18}},{k:['c11_toy','c11_pillow','c11_blocks','c11_toy'],fill:{step:96,jit:20,out:250,p:.45},r:30}],
+   camp:{k:'c11_lamp',light:{r:44,col:'#ffe880',a:.8,dy:18}}},
+  spawns:[{e:'pillow',from:0,w:4},{e:'dmoth',from:0,w:3},{e:'dozer',from:0,w:2},{e:'sheep',from:1,w:2},{e:'shade',from:1,w:2},{e:'golem',from:3,w:1}],
+  elites:[{t:60,e:'pillow'},{t:130,e:'dozer'},{t:200,e:'golem'},{t:270,e:'pillow'}],
+  events:[{t:90,type:'ring',e:'pillow',n:12},{t:170,type:'ring',e:'dmoth',n:22},{t:250,type:'ring',e:'dozer',n:12}]},
+ mesic:{name:_t('Měsíční most'),desc:_t('Cesta po bledém kameni nad noční oblohou. <b>Sen mrká</b> a nepřátelé skáčou blíž, <b>dveře</b> tě přenesou na druhý konec mostu. Vydrž 5:30 a poraz Náměsíčníka.'),dur:330,size:1000,seed:1123,style:'kit',grade:'#c8d8ff',gradeA:.12,dark:.34,amb:'#141a40',ambient:'mote',c1:'#8a90b0',
+  speedMul:1,base:1,boss:'sleepwalk',pools:0,kit:{ground:['#7a7e9a','#8488a4','#8e92ae','#989cb8','#a2a6c2'],path:['#5a5a7a','#a8a4b8','#c4c0d0','#dcd8e4','#eeeaf2'],accent:['#6a6e8a','#74789a'],wall:C11W,layout:'paths',paths:2,pathW:34,plaza:70,pathTurn:.3,bits:[['#5a5e7a','#e8e8ff'],['#5a5e7a','#a0e4ff']],spark:'#ffffff',shadow:'#141432',
+   look:{rim:1,cobble:9,edge:1,cliff:['#141432','#22224a','#32325e','#4a4a74','#6a6a8e','#9a9ab4','#d0d0e4'],sky:['#0e1030','#141844','#1c2058','#24286a'],relief:{cells:130,thr:[.48,.62],face:10,flat:150}},
+   decor:[{d:'mosaic',r:56,rays:16,pal:['#3a3a5a','#a0e4ff','#eeeaf2','#ffe9a8']},{d:'crater',n:18,r:20,pal:['#5a5e7a','#70748e','#c8cce0']},{d:'scatter',n:300,pal:['#c8c8e8','#e8e8ff'],sz:1}],
+   set:c11Doors('mesic').concat([{k:'c11_moonXL',x:0,y:-300,light:{r:120,col:'#e8f0ff',a:.7,dy:30}}]),
+   rows:[{k:'c11_lamp',along:'path',step:100,gap:6,skip:90,r:14,light:{r:56,col:'#c8e8ff',a:.85,dy:18}}],
+   camp:{k:'c11_lamp',light:{r:44,col:'#c8e8ff',a:.8,dy:18}},
+   props:[{k:['c11_rock','c11_rock','c11_crys'],at:'grove',n:50,per:5,gr:40,out:180,r:14,patch:'#6e7290'},{k:'c11_cloud',n:22,r:70}],
+   mech:[{id:'blink',every:4,from:20,hop:55,n:12,col:'#a0e4ff',tip:_t('Sen mrká! Obrysy ukazují, kam nepřátelé skočí.')},{id:'doors',buff:.3,bars:2,r:16,col:'#ffe9a8',tip:_t('Dveře! Projdi a vyjdeš jinde se silnějšími ranami.')}]},
+  spawns:[{e:'dmoth',from:0,w:4},{e:'dozer',from:0,w:3},{e:'pillow',from:0,w:2},{e:'sheep',from:1,w:2},{e:'shade',from:1,w:2},{e:'golem',from:3,w:1}],
+  elites:[{t:60,e:'dozer'},{t:130,e:'pillow'},{t:200,e:'golem'},{t:270,e:'dmoth'}],
+  events:[{t:90,type:'ring',e:'dmoth',n:24},{t:170,type:'ring',e:'dozer',n:12},{t:250,type:'ring',e:'sheep',n:24}]},
+ ukolebavka:{name:_t('Ukolébavka'),desc:_t('Finále kapitoly. Na oblaku uprostřed snu sedí Písečník a sype ospalý písek do celého světa. <b>Sen mrká</b>, <b>dveře</b> vedou napříč arénou a ve druhé fázi Písečník rozmrká sen dvakrát rychleji. Vydrž 7 minut.'),dur:420,size:940,seed:1129,style:'kit',grade:'#ffd8f0',gradeA:.14,dark:.3,amb:'#22184a',ambient:'mote',c1:'#c8a8d8',finale:1,
+  speedMul:1,base:1,boss:'sandman',pools:0,kit:{ground:['#c8b8d8','#d0c0e0','#d8c8e6','#e0d2ec','#e8dcf2'],tile:['#6a5aa0','#7a6ab0','#8a7abc','#9a8ac8','#aa9ad2'],tileS:22,layout:'arena',R:300,accent:['#d8c8e8','#e4d6f0'],wall:C11W,bits:[['#a898c0','#ffffff'],['#a898c0','#ffd0e8']],spark:'#fff4c8',shadow:'#2a1c4a',
+   look:{edge:1,cliff:C11CL,sky:C11SK},
+   decor:[{d:'stars',n:140,r0:130,r:292,pal:['#ffd878','#fff4c8','#ffb0d0','#a0e4ff']},{d:'mosaic',r:120,rays:24,pal:['#4a3a7a','#ffd878','#f8eedc','#fff4c8']},{d:'trim',pal:['#4a3a7a','#ffd878']}],
+   set:c11Doors('ukolebavka').concat([{k:'c11_hourglass',x:0,y:-330,light:{r:90,col:'#ffe9a8',a:.7,dy:30}}]),
+   rows:[{k:'c11_lamp',arc:{r:322,n:12,a0:.26},r:14,light:{r:50,col:'#ffe880',a:.85,dy:18}},{k:['c11_cloud','c11_cloud','c11_tree1','c11_tree3'],fill:{step:88,jit:16,out:360},r:30}],
+   props:[{k:['c11_pillow','c11_bush'],n:30,at:'edge',r:24}],
+   mech:[{id:'blink',every:4,from:40,hop:50,n:12,col:'#ffd878',tip:_t('Sen mrká! Obrysy ukazují, kam nepřátelé skočí.')},{id:'doors',buff:.3,bars:2,r:16,col:'#ffe9a8',tip:_t('Dveře! Projdi a vyjdeš jinde se silnějšími ranami.')},{id:'strike',from:99999,col:'#ffd878'}]},
+  spawns:[{e:'dmoth',from:0,w:4},{e:'pillow',from:0,w:3},{e:'sheep',from:0,w:3},{e:'dozer',from:1,w:2},{e:'shade',from:1,w:2},{e:'golem',from:3,w:1}],
+  elites:[{t:50,e:'pillow'},{t:110,e:'sheep'},{t:170,e:'dozer'},{t:230,e:'golem'},{t:290,e:'pillow'},{t:350,e:'sheep'},{t:400,e:'golem'}],
+  events:[{t:80,type:'ring',e:'dmoth',n:24},{t:150,type:'ring',e:'sheep',n:24},{t:220,type:'ring',e:'pillow',n:12},{t:300,type:'ring',e:'dozer',n:14},{t:380,type:'ring',e:'dmoth',n:28}]}});
 // 11r: optional 5th number = boss health multiplier (bhm) for maps where the boss, not the waves, decides the run
 for(const id in MAPS){const T=MAP_TIER[id]||[1,0,0];MAPS[id].hpm=T[0];MAPS[id].spx=T[1];MAPS[id].gb=T[2];MAPS[id].dmm=T[3]||1;MAPS[id].bhm=T[4]||1;}
 // campaign: a chapter = one theme, five maps and one material; its last map is the finale with a special boss
@@ -1045,7 +1146,8 @@ const CHAPTERS=[
  {id:'c7',name:_t('Prázdnota'),mat:'shard',col:'#5af0d8',maps:['okraj','trosky','ozveny','svetlo','nicota']},
  {id:'c8',name:_t('Úsvit'),mat:'shard',col:'#f6c744',maps:['rozbresk','pole','hodiny','zahrada','kolebka']},
  {id:'c9',name:_t('Zlatá říše'),mat:'shard',col:'#e0b030',maps:['predmesti','mincovna','sochy','pokladnice','dvur']},
- {id:'c10',name:_t('Korunované slunce'),mat:'shard',col:'#fff2b0',maps:['schody','trofeje','hkovarna','vecnost','korunace']}];
+ {id:'c10',name:_t('Korunované slunce'),mat:'shard',col:'#fff2b0',maps:['schody','trofeje','hkovarna','vecnost','korunace']},
+ {id:'c11',name:_t('Mělký sen'),mat:'shard',col:'#ffb0d0',maps:['polstare','ovci','loznice','mesic','ukolebavka']}];
 const MAP_IDS=CHAPTERS.flatMap(c=>c.maps),CH_OF={};CHAPTERS.forEach((c,i)=>{c.i=i;for(const m of c.maps)CH_OF[m]=c;});
 // 11z4 shorter runs (players: 7 min to the boss was too long): the boss comes by DUR_CAP (finale DUR_FIN). The run is not
 // thinned, it is squeezed: map.ts = old length / new length speeds up the spawn director, elites and events, and the
@@ -2816,12 +2918,14 @@ const WEAPONS={
   lv:[{n:3,dmg:15,cd:2,pin:.7},{n:3,dmg:19,cd:2,pin:.7},{n:4,dmg:22,cd:2,pin:.8},{n:4,dmg:28,cd:2,pin:.9},{n:5,dmg:32,cd:2,pin:1},{n:6,dmg:38,cd:2,pin:1.1}]},
  voidorb:{name:_t('Černá díra'),desc:_t('Na první dobu taktu otevře u největší skupiny nepřátel černou díru. Ta je vtahuje a drtí a na konci taktu se zhroutí výbuchem.'),labels:{n:_t('Děr'),dmg:_t('Poškození'),rad:_t('Dosah')},
   lv:[{n:1,dmg:4,rad:30,cd:2,boom:16},{n:1,dmg:5,rad:32,cd:2,boom:20},{n:1,dmg:6,rad:36,cd:2,boom:26},{n:2,dmg:6,rad:36,cd:2,boom:30},{n:2,dmg:8,rad:40,cd:2,boom:38},{n:2,dmg:10,rad:46,cd:2,boom:48}]},
+ dreambub:{name:_t('Snové bubliny'),desc:_t('Na první dobu taktu vyfoukne bubliny, které zavřou nepřátele do spánku. Kdo spí, nehýbe se a neútočí. Zásah čímkoli bublinu praskne a výbuch zraní okolí, další bubliny v dosahu praskají s ní.'),labels:{n:_t('Bublin'),dmg:_t('Prasknutí'),rad:_t('Výbuch')},
+  lv:[{n:2,dmg:14,rad:28,cd:2},{n:2,dmg:18,rad:30,cd:2},{n:3,dmg:20,rad:32,cd:2},{n:3,dmg:26,rad:34,cd:2},{n:4,dmg:30,rad:36,cd:2},{n:5,dmg:36,rad:40,cd:2}]},
  sunspear:{name:_t('Světelné kopí'),desc:_t('Na takt bodne paprskem světla do nejbližších nepřátel. Paprsek projde celou řadou a zraní všechny, kterými proletí.'),labels:{n:_t('Kopí'),dmg:_t('Poškození'),len:_t('Délka')},
   lv:[{n:1,dmg:16,len:90,cd:1.4},{n:1,dmg:20,len:96,cd:1.3},{n:2,dmg:22,len:100,cd:1.3},{n:2,dmg:27,len:106,cd:1.2},{n:3,dmg:31,len:112,cd:1.1},{n:3,dmg:37,len:120,cd:1}]},
  whip:{name:_t('Bič'),desc:_t('Šlehne do dálky přes celou řadu nepřátel a označí je. Mazlíčci útočí na označené o 30 % silněji.'),labels:{n:_t('Šlehů'),dmg:_t('Poškození'),len:_t('Délka')},
   lv:[{n:1,dmg:12,len:78,cd:1.2},{n:1,dmg:15,len:82,cd:1.1},{n:2,dmg:15,len:86,cd:1.1},{n:2,dmg:19,len:90,cd:1.0},{n:2,dmg:23,len:96,cd:.9},{n:3,dmg:28,len:104,cd:.8}]}
 };
-const W_HERO={sunspear:'paladin',vines:'reva',hammer:'smith',icicle:'shaman',anchor:'sailor',stars:'astro',halberd:'warlord',whip:'tamer',voidorb:'nyx'},W_UNL_LV=8;
+const W_HERO={dreambub:'luna',sunspear:'paladin',vines:'reva',hammer:'smith',icicle:'shaman',anchor:'sailor',stars:'astro',halberd:'warlord',whip:'tamer',voidorb:'nyx'},W_UNL_LV=8;
 // a hero weapon joins the common pool once its hero is level 8 (or for that hero himself)
 const wOpen=id=>!W_HERO[id]||(run&&run.heroId===W_HERO[id])||(heroOwned(W_HERO[id])&&heroLv(W_HERO[id])>=W_UNL_LV);
 const W_IDS=Object.keys(WEAPONS);
@@ -2866,6 +2970,8 @@ Object.assign(ULTS,{ // 11m: every hero weapon now has a fusion too (with a base
   lv:[{n:8,dmg:60,len:130,cd:1,rad:46,adm:12},{n:10,dmg:72,len:140,cd:1,rad:50,adm:15},{n:12,dmg:86,len:150,cd:1,rad:54,adm:18}]},
  bramble:{ult:1,from:['vines','aura'],name:_t('Trnová koruna'),desc:_t('Kolem tebe roste kruh trní, který pořád píchá, a na první dobu taktu vyrazí šlahouny pod všemi nepřáteli v něm.'),labels:{n:_t('Šlahounů'),dmg:_t('Poškození'),rad:_t('Dosah'),adm:_t('Trní')},
   lv:[{n:8,dmg:50,cd:2,pin:1.2,rad:78,adm:10},{n:9,dmg:60,cd:2,pin:1.3,rad:84,adm:13},{n:11,dmg:72,cd:2,pin:1.4,rad:90,adm:16}]},
+ dreamfire:{ult:1,from:['dreambub','fireball'],name:_t('Zápalné sny'),desc:_t('Bubliny jsou plné ohně: prasknou ohnivým výbuchem a nechají na zemi plameny. Nepřátelé v nich spí, dokud je nic nepraskne.'),labels:{n:_t('Bublin'),dmg:_t('Prasknutí'),rad:_t('Výbuch')},
+  lv:[{n:5,dmg:60,rad:46,cd:2,burn:8},{n:6,dmg:72,rad:50,cd:2,burn:10},{n:7,dmg:86,rad:56,cd:2,burn:12}]},
  singul:{ult:1,from:['voidorb','bolt'],name:_t('Horizont událostí'),desc:_t('Černé díry jsou obří a nepřátelé v nich dostávají víc poškození. Na konci taktu se zhroutí ničivým výbuchem.'),labels:{n:_t('Děr'),dmg:_t('Poškození'),rad:_t('Dosah')},
   lv:[{n:2,dmg:16,rad:52,cd:2,boom:100},{n:2,dmg:19,rad:56,cd:2,boom:120},{n:3,dmg:22,rad:60,cd:2,boom:140}]},
  lash:{ult:1,from:['whip','axe'],name:_t('Řetězový bič'),desc:_t('Šlehne do všech stran naráz a označí každého, koho trefí. Mazlíčci útočí na označené o 30 % silněji.'),labels:{n:_t('Šlehů'),dmg:_t('Poškození'),len:_t('Délka')},
@@ -2946,17 +3052,17 @@ function audioWatch(){if(!ac||document.hidden)return;const t0=ac.currentTime;cle
    out, plus a "phone bass" path: the lows are saturated into harmonics around 200–600 Hz, which an iPhone speaker can play. */
 // 10h: every song is a 'bang' song unless it says bang:false; the denser arrangement is louder, BANG_TRIM brings each style back to the run level (zvuk.js ~-31 dB)
 const isBang=S=>!!S&&S.bang!==false;
-const BANG_TRIM={grave:-3.6,desert:-3.6,forge:-1.7,frost:-4.4,sea:-2,star:-2.7,void:-2.7,dawn:-2.7,gold:-2.7,crown:-2.7,title:-.8};
-const STYLE_TRIM={desert:1,forge:-3.6,frost:.9,sea:-1.4,star:-1,void:-1,dawn:-1,gold:-1,crown:-1,title:0};
+const BANG_TRIM={grave:-3.6,desert:-3.6,forge:-1.7,frost:-4.4,sea:-2,star:-2.7,void:-2.7,dawn:-2.7,gold:-2.7,crown:-2.7,dream:-2.7,title:-.8};
+const STYLE_TRIM={desert:1,forge:-3.6,frost:.9,sea:-1.4,star:-1,void:-1,dawn:-1,gold:-1,crown:-1,dream:-1,title:0};
 // 09z10: hlasitost nástrojů (dB) podle stylu – změřeno sólo (tests/tools/poslech-offline.js, rolecal): melodie, arpeggio a akordy
 // byly o 15–40 dB pod bicími, mix byl z 95 % basy 100–300 Hz → mono, tmavý, z telefonu skoro neslyšný.
 // Cíl vůči bicím: basa −3, melodie −4, arpeggio −9, akordy −10. Bicí všude −8 dB kvůli rezervě.
 const ROLE_DB={drums:-8,bass:-8,lead:-8,arp:-8,pad:-8,fx:0};
 const STYLE_ROLE={grave:{bass:0,lead:19.3,arp:20,pad:9},desert:{bass:4.8,lead:21.9,arp:19.7,pad:10.5},forge:{bass:8,lead:22,arp:22,pad:20.9},
-  frost:{bass:1.5,lead:16.4,arp:19.4,pad:16},sea:{bass:6.4,lead:19.4,arp:22,pad:16.7},star:{bass:.3,lead:17.5,arp:22.8,pad:18.7},void:{bass:2.3,lead:16.4,arp:24.2,pad:15.3},dawn:{bass:2.9,lead:21.5,arp:23.5,pad:18.2},gold:{bass:2,lead:15.9,arp:27.9,pad:17.7},crown:{bass:2.3,lead:17,arp:26.6,pad:13},title:{bass:6.2,lead:20,arp:24,pad:23}};
+  frost:{bass:1.5,lead:16.4,arp:19.4,pad:16},sea:{bass:6.4,lead:19.4,arp:22,pad:16.7},star:{bass:.3,lead:17.5,arp:22.8,pad:18.7},void:{bass:2.3,lead:16.4,arp:24.2,pad:15.3},dawn:{bass:2.9,lead:21.5,arp:23.5,pad:18.2},dream:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},gold:{bass:2,lead:15.9,arp:27.9,pad:17.7},crown:{bass:2.3,lead:17,arp:26.6,pad:13},title:{bass:6.2,lead:20,arp:24,pad:23}};
 const MUSIC_LVL=1.9;                        // music level inside the mix
 const MASTER_PRE=.55;                       // music + effects into the master; the old soft-knee compressor took ~10 dB, this keeps the overall loudness                 // dB, measured so all chapters sit at the same loudness
-const STYLE_REV={grave:.22,desert:.16,forge:.1,frost:.28,sea:.15,star:.3,void:.3,dawn:.26,gold:.22,crown:.3,title:.3}; // reverb return per style
+const STYLE_REV={grave:.22,desert:.16,forge:.1,frost:.28,sea:.15,star:.3,void:.3,dawn:.26,gold:.22,crown:.3,dream:.34,title:.3}; // reverb return per style
 const ENERGY_GAIN=[.82,.92,1,1.3];           // M.int 0 calm intro, 1 run, 2 late run, 3 boss (≈ -1.7 / -0.7 / 0 / +2.3 dB; 10b: boss was only +1–2 dB over the run)
 // master: gentle glue compressor (hard knee, so quiet parts keep their dynamics and the boss is really louder) + a safety limiter.
 // The old one had the default 30 dB soft knee and squashed everything above ~-29 dB, which flattened calm vs boss.
@@ -3489,6 +3595,7 @@ function sfx(k,arg){
    case'hit':{const t=qTime(.5);osc('square',NOTE(chordNote(rndi(0,2),2)),t,.03,.045,B,null,2800);noiz(t,.025,.06,B,'highpass',3000);break;}
    case'kill':{const t=qTime(.5),i=Math.min(run?run.combo:0,11),n=chordNote(i,1);osc('square',NOTE(n),t,.09,.075,B,null,4200);osc('triangle',NOTE(n-12),t,.12,.09,B);break;}
    case'shoot':{const t=Math.max(T,M.lastAudio),f=NOTE(chordNote(arg|0,2));osc('square',f,t,.05,.03,B,f*.55,2600);break;}
+   case'pop':osc('sine',NOTE(84),T,.05,.07,B,NOTE(96));osc('triangle',NOTE(91),T+.03,.04,.05,B);break;
    case'gem':{const t=qTime(.5),i=run?run.gemChain||0:0;osc('square',NOTE(chordNote(i,2)),t,.06,.035,B,null,5200);osc('sine',NOTE(chordNote(i,3)),t+.012,.05,.02,B);break;}
    case'coin':{const t=qTime(.5);osc('square',NOTE(chordNote(3,2)),t,.06,.045,B,null,5200);osc('square',NOTE(chordNote(5,2)),t+sd*.5,.09,.045,B,null,5200);break;}
    case'hurt':osc('sawtooth',170,T,.2,.12,B,55,1800);noiz(T,.1,.1,B,'lowpass',900);break;
@@ -3594,7 +3701,7 @@ function fitApp(){try{const sa=window.navigator.standalone===true||matchMedia('(
   let h=Math.max(window.innerHeight||0,document.documentElement.clientHeight||0);
   if(sa&&(/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))){const land=(window.innerWidth||0)>(window.innerHeight||0);h=Math.max(h,land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height));}
   document.documentElement.style.setProperty('--appH',h+'px');document.documentElement.style.setProperty('--kw',Math.min(360,Math.floor(((window.innerWidth||360)-16)/2)*2)+'px');fitApp.info={sa,h,ih:window.innerHeight,ch:document.documentElement.clientHeight,sh:screen.height,sw:screen.width};}catch(_){}}
-const GAME_VER='2026-11-13d';
+const GAME_VER='2026-11-13e';
 fitApp();addEventListener('resize',()=>{fitApp();resize();try{if(state==='menu')fitMenuCur();}catch(_){}});addEventListener('orientationchange',()=>setTimeout(()=>{fitApp();resize();},250));
 
 /* ============ state ============ */
@@ -3808,7 +3915,8 @@ const BOSS_INTRO={
  griffin:{line:_t('Půl orel, půl lev, celý problém.'),acc:'#e8e8ff'},orion:{line:_t('Lovím od pravěku. Ty jsi jen další souhvězdí.'),acc:'#ffe58a'},eclipse:{line:_t('Šestý střep? Nejdřív ti zhasnu.'),acc:'#b07aff'},
  maw:{line:_t('Mám hlad. A ty vypadáš jako předkrm.'),acc:'#2af0d0'},hoarder:{line:_t('Každá troska má svůj příběh. Tvoje bude příští.'),acc:'#f0b050'},mirror:{line:_t('Uhýbáš stejně jako já. Jenom hůř.'),acc:'#5af0d8'},moth:{line:_t('Světlo? To si vezmu.'),acc:'#ffe9a8'},
  thornmom:{line:_t('Objímá ráda. Trny taky.'),acc:'#ff9ab8'},reaper:{line:_t('Sklízí pole. Dneska tebe.'),acc:'#f6c744'},gnomon:{line:_t('Přesný čas? Tvůj poslední.'),acc:'#fff6c8'},honeyq:{line:_t('Med je sladký. Žihadla ne.'),acc:'#f6c744'},phoenix:{line:_t('Hlídám kolébku. Umřu? Klidně. Zase.'),acc:'#ff9a1a'},
- usurer:{line:_t('Půjčím ti život. S úrokem.'),acc:'#ffd040'},mintmaster:{line:_t('Razím mince. A hlavy.'),acc:'#ffd040'},gknight:{line:_t('Zlaté brnění, zlaté srdce. Obojí z kovu.'),acc:'#ff6a3a'},dragon:{line:_t('Moje. Moje. Všechno moje. I ty.'),acc:'#ff3a1a'},herald:{line:_t('Střep jde vzít jen poraženému. Díky za špinavou práci.'),acc:'#ffe27a'},stairward:{line:_t('Nahoru vede jen jedna cesta. A ta se hroutí.'),acc:'#fff2c8'},curator:{line:_t('Pěkná sbírka, že? Všechny jsi mi je přinesl ty.'),acc:'#ffd040'},sunsmith:{line:_t('Ukoval jsem slunce. Tebe ukovu taky.'),acc:'#ff9a3a'},den:{line:_t('Jeden svítí, druhá zhasíná. Padneme jen spolu.'),acc:'#ffe27a'},aurel:{line:_t('Sedm střepů. Sedm děkuji. Teď poklekni.'),acc:'#fff2b0'},nothing:{line:_t('Poslední střep. A za ním už nic.'),acc:'#9a5ad8'},
+ usurer:{line:_t('Půjčím ti život. S úrokem.'),acc:'#ffd040'},mintmaster:{line:_t('Razím mince. A hlavy.'),acc:'#ffd040'},gknight:{line:_t('Zlaté brnění, zlaté srdce. Obojí z kovu.'),acc:'#ff6a3a'},dragon:{line:_t('Moje. Moje. Všechno moje. I ty.'),acc:'#ff3a1a'},herald:{line:_t('Střep jde vzít jen poraženému. Díky za špinavou práci.'),acc:'#ffe27a'},stairward:{line:_t('Nahoru vede jen jedna cesta. A ta se hroutí.'),acc:'#fff2c8'},curator:{line:_t('Pěkná sbírka, že? Všechny jsi mi je přinesl ty.'),acc:'#ffd040'},sunsmith:{line:_t('Ukoval jsem slunce. Tebe ukovu taky.'),acc:'#ff9a3a'},den:{line:_t('Jeden svítí, druhá zhasíná. Padneme jen spolu.'),acc:'#ffe27a'},aurel:{line:_t('Sedm střepů. Sedm děkuji. Teď poklekni.'),acc:'#fff2b0'},
+ watchman:{line:_t('Večerka byla v osm. Kdo nespí, dostane lucernou.'),acc:'#ffe58a'},ramcount:{line:_t('Jedna ovce, dvě ovce… ty jsi ovce číslo tři.'),acc:'#ff8ab0'},pillowq:{line:_t('Polštářová bitva! A já mám všechny polštáře.'),acc:'#ffd040'},sleepwalk:{line:_t('Chrrr… chrrr… (jde přímo po tobě)'),acc:'#8ad0e8'},sandman:{line:_t('Kdo usne tady, ke Spáči už nedojde.'),acc:'#ffe58a'},nothing:{line:_t('Poslední střep. A za ním už nic.'),acc:'#9a5ad8'},
 };
 // card colours by chapter (dark, mid, light); slime king keeps his swampy green
 const CH_BG=[['#12081c','#2a1640','#4a2a6a'],['#2a1408','#6a3a14','#a8682a'],['#1a0808','#5a1a10','#9a3a14'],['#081428','#1a3a5a','#3a6a9a'],['#0c1a2e','#1a3a5a','#2a6a8a'],['#0a0a1c','#2a2a5a','#4a4a8a'],['#020608','#0c2a2a','#1a5a58'],['#2a1c06','#7a5a14','#d8a83a'],['#1a0606','#5a1410','#c8962a']];
@@ -3931,6 +4039,7 @@ function updateEnemies(dt){
   for(const e of run.enemies){
     if(e.dead)continue;
     e.flash=Math.max(0,e.flash-dt);e.slowT=Math.max(0,e.slowT-dt);if(e.frz>0)e.frz-=dt;
+    if(e.slp>run.t&&!e.boss){e.kx*=.9;e.ky*=.9;e.x+=e.kx*dt;e.y+=e.ky*dt;continue;}
     // target: the player when close (or always for bosses), otherwise the crystal if the map has one
     const tp=run.pls?nearPl(e.x,e.y):p,pdx=tp.x-e.x,pdy=tp.y-e.y,pd=Math.hypot(pdx,pdy)||1;
     let dx=pdx,dy=pdy,dist=pd;
@@ -4001,6 +4110,7 @@ function smokePuff(x,y,n,col,size){for(let i=0;i<n;i++)addP({k:'smoke',x:x+rnd(-
 function hurtEnemy(e,dmg,kx,ky){
   if(e.dead||e.bur||isGuest())return;
   if(e.inv||e.fallen||(e.ls===2&&(M.step%16)>=4))return;
+  if(e.bub)dreamPop(e);
   if(e.shield){e.flash=.05;if(Math.random()<.3)sparks(e.x,e.y-4,2,'#b07aff',kx,ky,90);if(!e.shT||run.t-e.shT>2.5){e.shT=run.t;toast(e.shield,1600);}return;}
   let d=dmg*st.dmg*(mfCall('dmgMul',e)||1)*(st.af&&st.af.hunter&&(e.boss||e.elite)?1+st.af.hunter:1),crit=false;if(e.mk>run.t)d*=e.mkm||1.2;if(e.elite&&run.thm==='hunt')d*=1.2;if(st.lg&&st.lg.skyW&&(e.boss||e.elite))d*=1.15;if(st.tr&&st.tr.a5)d*=1+Math.min(.025*st.tr.a5,run.combo/1000);if(Math.random()<(st.crit||.1)+(st.tr&&st.tr.a1&&(M.step%16)<4?.03*st.tr.a1:0)+(st.af&&st.af.rhythm&&(M.step%16)<4?st.af.rhythm:0)+(st.ms&&st.ms.beat&&(M.step%16)<4?st.ms.beat:0)){d*=st.tal&&st.tal.a20?2:1.6;crit=true;}if(st.lg&&st.lg.metro&&(M.step%16)>=12)d*=2;d=Math.max(1,Math.round(d));
   if(crit&&st.lg&&st.lg.storm&&run.t-(run.sgT||-9)>.5){run.sgT=run.t;explode(e.x,e.y,26,10+run.level*1.5);}
@@ -4013,7 +4123,7 @@ function hurtEnemy(e,dmg,kx,ky){
   sfx('hit');if(e.hp<=0){if(e.d.egg&&!e.egged&&!run.over)phoenixEgg(e);else if(e.d.twin&&!run.over&&twinFall(e)){}else if(e.d.aurel&&!run.over&&aurelHold(e)){}else killEnemy(e);}
 }
 function killEnemy(e){
-  e.dead=true;if(e.shardOf)aurShardBroken(e);if(!isGuest()){mfCall('kill',e);if(e.gild&&Math.random()<.15)run.items.push({x:e.x,y:e.y,k:'coin'});if(e.stolen)for(let i=0;i<Math.min(e.stolen,30);i+=3)run.items.push({x:e.x+rnd(-10,10),y:e.y+rnd(-8,8),k:'coin'});
+  e.dead=true;if(e.shardOf)aurShardBroken(e);if(e.bubDie===run.t&&st&&st.lg&&st.lg.dchain&&!isGuest())dreamBlow(e.x,e.y-4,1+(st.lg.dchain2?1:0),20+run.level*2,30,0,1);if(!isGuest()){mfCall('kill',e);if(e.gild&&Math.random()<.15)run.items.push({x:e.x,y:e.y,k:'coin'});if(e.stolen)for(let i=0;i<Math.min(e.stolen,30);i+=3)run.items.push({x:e.x+rnd(-10,10),y:e.y+rnd(-8,8),k:'coin'});
     if(st&&st.lg&&st.lg.midas&&!e.boss&&(run.mdK=(run.mdK||0)+1)%12===0){explode(e.x,e.y,50,30+run.level*4);run.fx.push({k:'shock',x:e.x,y:e.y,r:4,t:0,life:.45,max:56,col:'#ffd040',big:1});for(let i=0;i<10;i++)addP({x:e.x,y:e.y-4,vx:rnd(-60,60),vy:rnd(-80,-20),life:.6,col:pick(['#ffe27a','#ffd040']),sz:1,g:160});}}if(run.pls){(CO.kills||(CO.kills=[])).push(e.nid||0);if(!CO.bondHit)coKill(run.p===run.pls[0].p?0:1,e);}run.kills++;
   if(st&&st.af&&!e.d.noHit){if(st.af.vamp&&!run.p.down)run.p.hp=Math.min(run.p.max,run.p.hp+st.af.vamp);if(st.af.gold&&e.elite)run.coins+=Math.round(st.af.gold);}run.combo++;run.comboT=(st&&st.tal&&st.tal.d5?2.4:1.6)+(run.thm==='rhythm'?1:0);sfx('kill');
   const Q=run.qc;if(Q){Q.k[e.id]=(Q.k[e.id]||0)+1;if(e.elite)Q.el++;if(e.boss)Q.boss++;if(run.combo>Q.combo)Q.combo=run.combo;
@@ -4045,6 +4155,7 @@ function killEnemy(e){
     else if(r<.106)run.items.push({x:e.x,y:e.y,k:'heart'});
     else if(r<.11)run.items.push({x:e.x,y:e.y,k:'magnet'});}
   if(e.d.die==='puddle')run.fx.push({k:'puddle',x:e.x,y:e.y+2,r:11,life:5,max:5,seed:Math.random()*9});
+  else if(e.d.die==='feather'){for(const p of players())if(!p.down&&Math.hypot(p.x-e.x,p.y-e.y)<34)p.slw=Math.max(p.slw||0,.8);for(let i=0;i<12;i++)addP({x:e.x+rnd(-6,6),y:e.y-4,vx:rnd(-40,40),vy:rnd(-50,-10),life:rnd(.6,1),col:pick(['#ffffff','#f0e8ff','#ffd0e8']),sz:2,g:30,drag:2});}
   else if(e.d.die==='magma')run.fx.push({k:'magma',x:e.x,y:e.y+2,r:9,life:3,max:3,seed:Math.random()*9});
   else if(e.d.die==='split')voidSplit(e);
   else if(e.d.die==='burst'){if(!isGuest())ring(e.x,e.y-3,e.elite?8:5,46,5*(1+runMin()*.08)*(run.map.dmm||1),Math.random()*6,srcOf(e));for(let i=0;i<8;i++)addP({k:'ember',x:e.x,y:e.y-4,vx:rnd(-60,60),vy:rnd(-70,-10),life:rnd(.3,.5),col:pick(['#ffe27a','#ff9a1a','#ffffff']),sz:1,g:120});}
@@ -4060,6 +4171,8 @@ function hurtPlayer(d,src){
   if(run.tut)d*=run.bossSpawned?TUT_DMG_BOSS:TUT_DMG;
   if(window.__krypta&&window.__krypta.god)return;
   if(p.sh){p.sh=0;p.shT=0;p.inv=.6;run.fx.push({k:'shock',x:p.x,y:p.y-4,r:3,t:0,life:.35,max:22,col:'#e4dfcc'});sparks(p.x,p.y-4,8,'#e4dfcc');sfx('hit');return;}
+  if(st&&st.lg&&st.lg.awk_knight)run.awkT=run.t+M.stepDur*16;
+  if(st&&st.lg&&st.lg.r_ncap&&run.t>(run.relNc||0)){run.relNc=run.t+M.stepDur*128;for(const e of run.enemies)if(!e.dead&&!e.boss&&Math.hypot(e.x-p.x,e.y-p.y)<80)sleepEnemy(e,M.stepDur*16);run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.5,max:80,col:'#9a8ae0'});}
   if(st.dodge&&Math.random()<st.dodge){p.inv=.3;run.nums.push({x:p.x,y:p.y-10,txt:_t('Úhyb'),life:.7,col:'#bfeaff'});sfx('ui');return;}
   const amt=Math.max(1,Math.round(d-st.armor));tmHit(src,amt);
   if(st.lg&&st.lg.mheart&&run.t-(run.mhT||-9)>2){run.mhT=run.t;explode(p.x,p.y,40,24+run.level*2);}
@@ -4098,15 +4211,16 @@ function nearest(n,maxD){
 function inView(e,m){const c=run.cam;return e.x>c.x-m&&e.x<c.x+VW+m&&e.y>c.y-m&&e.y<c.y+VH+m;}
 function fire(s){s.hit=new Map();s.rehit=s.rehit||Infinity;s.rot=0;run.shots.push(s);}
 // discrete weapons fire on 16th-note steps; offsets interleave them so the volley sounds like a groove
-const W_OFF={sunspear:0,vines:0,voidorb:0,bolt:0,arrows:2,lightning:0,fireball:8,axe:6,frost:0,aura:2,vortex:2,storm:0,meteor:8,blizzard:2,note:4,rang:10,echo:0,steam:8,halberd:0,whip:4,thunder:6,frostblade:0,arcane:2,flamering:4};
+const W_OFF={dreambub:0,dreamfire:0,sunspear:0,vines:0,voidorb:0,bolt:0,arrows:2,lightning:0,fireball:8,axe:6,frost:0,aura:2,vortex:2,storm:0,meteor:8,blizzard:2,note:4,rang:10,echo:0,steam:8,halberd:0,whip:4,thunder:6,frostblade:0,arcane:2,flamering:4};
+const bladeAwk=()=>!!(st&&st.lg&&st.lg.awk_knight&&run.awkT>run.t);
 const LOGIC={
  bolt:{fire(w,P){const ts=nearest(P.n,180);if(!ts.length)return;sfx('shoot',0);const p=run.p;
   for(let i=0;i<P.n;i++){const t=ts[i%ts.length];let a=Math.atan2(t.y-p.y,t.x-p.x);if(i>=ts.length)a+=(((i-ts.length)>>1)+1)*.2*(i%2?1:-1);
-   fire({x:p.x,y:p.y,vx:Math.cos(a)*150,vy:Math.sin(a)*150,dmg:P.dmg,r:3,pierce:P.pierce,life:1.4,kind:'bolt',kb:40});}}},
- blade:{cont(w,P,dt){const p=run.p,bpr=Math.max(1,Math.round((6.283/P.spin)/(M.stepDur*4)));w.ang=(M.beatPos/bpr)*6.283;
-  for(let i=0;i<P.n;i++){const a=w.ang+i*6.283/P.n,bx=p.x+Math.cos(a)*P.rad,by=p.y+Math.sin(a)*P.rad;
+   const sp=st.lg&&st.lg.awk_mage&&run.stepNow%16===0;fire({x:p.x,y:p.y,vx:Math.cos(a)*150,vy:Math.sin(a)*150,dmg:P.dmg,r:sp?4:3,pierce:P.pierce,life:1.4,kind:'bolt',kb:40,split:sp?3:0,sdm:P.dmg*.5});}}},
+ blade:{cont(w,P,dt){const p=run.p,bpr=Math.max(1,Math.round((6.283/P.spin)/(M.stepDur*4)));w.ang=(M.beatPos/bpr)*6.283;const aw=bladeAwk(),R=P.rad*(aw?1.6:1);
+  for(let i=0;i<P.n;i++){const a=w.ang+i*6.283/P.n,bx=p.x+Math.cos(a)*R,by=p.y+Math.sin(a)*R;
    for(const e of run.enemies){if(e.dead)continue;if(Math.abs(e.x-bx)>e.r+6||Math.abs(e.y-by)>e.r+6)continue;
-    if(Math.hypot(e.x-bx,e.y-by)<e.r+5&&run.t-(e.hc.blade||-9)>.35){e.hc.blade=run.t;hurtEnemy(e,P.dmg,Math.cos(a+1.57)*90,Math.sin(a+1.57)*90);}}}}},
+    if(Math.hypot(e.x-bx,e.y-by)<e.r+5&&run.t-(e.hc.blade||-9)>.35){e.hc.blade=run.t;hurtEnemy(e,P.dmg*(aw?2:1),Math.cos(a+1.57)*90,Math.sin(a+1.57)*90);}}}}},
  lightning:{fire(w,P){const vis=run.enemies.filter(e=>!e.dead&&inView(e,-6));if(!vis.length)return;sfx('zap');run.flashScr=Math.max(run.flashScr,.07);
   for(let i=0;i<P.n;i++){const t=pick(vis);run.fx.push({k:'bolt',x:t.x,y:t.y,life:.18,seed:Math.random()*99});
    for(const e of run.enemies){if(!e.dead&&Math.hypot(e.x-t.x,e.y-t.y)<e.r+10)hurtEnemy(e,P.dmg,0,0);}}}},
@@ -4140,6 +4254,9 @@ const LOGIC={
    S.push(f);run.fx.push(f);while(S.length>P.n)S.shift().life=.25;sfx('coin');}},
  vines:{fire(w,P){const ts=nearest(P.n,160);if(!ts.length)return;for(let i=0;i<P.n;i++){const t=ts[i%ts.length],x=t.x+(i>=ts.length?rnd(-16,16):0),y=t.y+(i>=ts.length?rnd(-12,12):0);
    run.fx.push({k:'vine',x,y,t:-i*.05,life:.8,max:.8,dly:.12,dmg:P.dmg,pin:P.pin,sd:Math.random()*9});}sfx('shoot',2);}},
+ // 13e Luna: dream bubbles fly to enemies and put them to sleep; any hit pops the bubble (area damage, chains through other bubbles)
+ dreambub:{fire(w,P){dreamBlow(run.p.x,run.p.y-6,P.n,P.dmg*(w.mul||1),P.rad,0);}},
+ dreamfire:{fire(w,P){dreamBlow(run.p.x,run.p.y-6,P.n,P.dmg*(w.mul||1),P.rad,P.burn||8);}},
  voidorb:{fire(w,P){const p=run.p,C=run.enemies.filter(e=>!e.dead&&!e.bur&&!e.d.noHit&&Math.hypot(e.x-p.x,e.y-p.y)<170);if(!C.length)return;const used=[],bar=M.stepDur*16;
    for(let k=0;k<P.n;k++){let best=null,bs=-1;for(const e of C.slice(0,40)){if(used.some(u=>Math.hypot(u.x-e.x,u.y-e.y)<P.rad*1.5))continue;let n=0;for(const q of C)if(Math.hypot(q.x-e.x,q.y-e.y)<P.rad*1.4)n++;if(n>bs){bs=n;best=e;}}
      if(!best)break;used.push(best);run.fx.push({k:'bhole',x:best.x,y:best.y,r:P.rad,life:bar,max:bar,tick:.1,dmg:P.dmg,boom:P.boom});}
@@ -4292,7 +4409,7 @@ function constellation(){const sid=run.W.stars?'stars':'skysong',W=run.W[sid],S=
 function spearHit(x,y,a,L,dmg,boom){const ca=Math.cos(a),sa=Math.sin(a);run.fx.push({k:'sspear',x,y,a,len:L,life:.26,max:.26}); // 12u: kopí dřív nekreslilo nic
  for(const e of run.enemies){if(e.dead||e.bur||e.d.noHit)continue;const dx=e.x-x,dy=e.y-3-y,al=dx*ca+dy*sa;if(al<-4||al>L)continue;if(Math.abs(-dx*sa+dy*ca)<e.r+4)hurtEnemy(e,dmg,ca*40,sa*40);}
   const tx=x+ca*L,ty=y+sa*L;run.fx.push({k:'ray',x,y,x2:tx,y2:ty,w:3,life:.16,max:.16});run.fx.push({k:'pop',x:tx,y:ty,r:2,max:7,life:.14,t:0,col:'#fff2b0'});if(boom)explode(tx,ty,22,dmg*.6);}
-function fireAll(s){runeBeat(s);
+function fireAll(s){runeBeat(s);relBeat(s);
   if(st.lg&&st.lg.bless&&s%(st.tal&&st.tal.l15?64:128)===0&&run.t>1&&!run.p.down&&!run.p.sh){const p=run.p;p.sh=1;run.fx.push({k:'shock',x:p.x,y:p.y-4,r:3,t:0,life:.45,max:26,col:'#fff2b0',big:1});for(let i=0;i<8;i++)addP({x:p.x+rnd(-6,6),y:p.y-14,vx:rnd(-12,12),vy:rnd(10,30),life:.5,col:pick(['#fff2b0','#ffd040']),sz:1,g:0});}
   if(st.lg&&st.lg.sc4&&s%32===0&&run.t>1){const p=run.p,o=(s/32)*.45;for(let i=0;i<7;i++){const a=o+i/7*6.283,ca=Math.cos(a),sa=Math.sin(a),L=92;for(const e of run.enemies){if(e.dead||e.bur||e.d.noHit)continue;const dx=e.x-p.x,dy=e.y-3-(p.y-4),al=dx*ca+dy*sa;if(al<0||al>L||Math.abs(-dx*sa+dy*ca)>e.r+4)continue;hurtEnemy(e,18+run.level*3,0,0);}
       run.fx.push({k:'shock',x:p.x+ca*L,y:p.y-4+sa*L,r:2,t:0,life:.3,max:10,col:SH7_COL[i]});run.fx.push({k:'ray',x:p.x,y:p.y-4,x2:p.x+ca*L,y2:p.y-4+sa*L,w:1,life:.18,max:.18});}sfx('zap');}
@@ -4309,6 +4426,8 @@ function fireAll(s){runeBeat(s);
   if(st.lg&&st.lg.sf4&&s%32===0&&run.t>1)anvilStrike();
   if(st.lg&&st.lg.sv4&&s%32===24&&run.t>1){const p=run.p;let e=null,bd=170;for(const q of run.enemies){if(q.dead||q.bur||q.d.noHit)continue;const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;e=q;}}
     if(e){const bar=M.stepDur*16;run.fx.push({k:'bhole',x:e.x,y:e.y,r:40,life:bar*.75,max:bar*.75,tick:.1,dmg:5+run.level*.5,boom:20+run.level*3});}}
+  if(st.lg&&st.lg.sdr4&&s%64===0&&run.t>1){const p=run.p;let n=0;for(const e of run.enemies)if(!e.dead&&!e.boss&&Math.hypot(e.x-p.x,e.y-p.y)<80){sleepEnemy(e,M.stepDur*16);n++;}if(n){run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.5,max:80,col:'#ffb0d0'});sfx('pop');}}
+  if(st.lg&&st.lg.sbag&&s%128===64&&run.t>1){const p=run.p;let n=0;for(const e of run.enemies)if(!e.dead&&!e.boss&&Math.hypot(e.x-p.x,e.y-p.y)<140){sleepEnemy(e,M.stepDur*24);n++;}if(n){run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.6,max:140,col:'#e8c890',big:1});for(let i=0;i<24;i++){const a=Math.random()*6.283;addP({x:p.x,y:p.y-4,vx:Math.cos(a)*rnd(60,140),vy:Math.sin(a)*rnd(60,140),life:rnd(.4,.8),col:pick(['#e8c890','#fff4c8']),sz:1,g:0,drag:2});}sfx('pop');}}
   if(st.lg&&st.lg.sg4&&s%32===0&&run.t>1){const ts=nearest(4,150);for(const e of ts){explode(e.x,e.y,18,16+run.level*3);run.fx.push({k:'shock',x:e.x,y:e.y,r:3,t:0,life:.3,max:20,col:'#ffd040'});for(let i=0;i<4;i++)addP({x:e.x+rnd(-6,6),y:e.y-30,vx:0,vy:120,life:.25,col:'#ffe27a',sz:1,g:0});}}
   if(st.lg&&st.lg.sd4&&s%32===0&&run.t>1){const p=run.p;explode(p.x,p.y,46,20+run.level*3);run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.45,max:52,col:'#ff9ac8',big:1});const h=Math.max(1,Math.round(p.max*.02));if(p.hp<p.max)p.hp=Math.min(p.max,p.hp+h);}
   if(st.lg&&st.lg.vheart&&s%32===4&&run.t>1){const p=run.p,bar=M.stepDur*16;run.fx.push({k:'tech',x:p.x,y:p.y,r:40,dmg:30+run.level*4,life:bar,max:bar,rep:0});}
@@ -4325,7 +4444,7 @@ function fireAll(s){runeBeat(s);
   if(s%64===48&&run.t>2&&!isGuest()&&Object.keys(run.W).some(id=>ULT_DROP[id]))ultRiser();
   let dropN=0;if(s%64===0&&run.t>2)for(const id in run.W){const D=ULT_DROP[id];if(D){const w=run.W[id];D(w,wP(id,w));ultDropSfx(id,!dropN++&&run.dropAt!==s);run.flashScr=Math.max(run.flashScr,.22);run.flashCol=ULT_COL[id];run.hitstop=Math.max(run.hitstop||0,.09);run.shake=Math.max(run.shake,3.5);const p=run.p;run.fx.push({k:'shock',x:p.x,y:p.y,r:4,max:150,life:.45,t:0,col:ULT_COL[id]||'#ffffff',big:1});}}
   if(dropN)run.dropAt=s;
-  for(const id in run.W){const L=LOGIC[id];if(!L.fire)continue;const w=run.W[id],P=wP(id,w);
+  run.stepNow=s;for(const id in run.W){const L=LOGIC[id];if(!L.fire)continue;const w=run.W[id],P=wP(id,w);
     if((s+(W_OFF[id]||0))%qsteps((P.cd||P.tick)*st.cdMul)===0)L.fire(w,P);}
 }
 function gameStep(s){
@@ -4336,6 +4455,15 @@ function gameStep(s){
   for(const t of run.towers){if(t.dead)continue;const D=TOWERS[t.k];t.aura=L4.some(m=>m!==t&&Math.hypot(m.x-t.x,m.y-t.y)<towerRange(m))?1:0;
     if((s+t.off)%qsteps(D.cd*(1-.12*(t.lv-1))*(t.ts?t.ts.cdm:1)*st.cdMul)===0)towerFire(t);else if(t.lv>=4&&s%16===0){towerFire(t);t.flash=.12;}}
 }
+// 13e: sleep + dream bubbles (Luna, music box tower, dream set). Sleeping = e.slp>run.t: no movement, no attacks, no touch damage (bosses never sleep)
+function sleepEnemy(e,dur){if(!e||e.dead||e.boss||e.d.noHit)return;e.slp=Math.max(e.slp||0,run.t+dur);}
+function dreamBlow(x,y,n,dmg,rad,burn,from){if(isGuest())return 0;const C=run.enemies.filter(e=>!e.dead&&!e.bur&&!e.d.noHit&&!e.bub&&!e.bubT&&Math.hypot(e.x-x,e.y-y)<(from?150:175)).sort((a,b)=>(a.boss?1:0)-(b.boss?1:0)||Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y));
+  let k=0;for(const e of C){if(k>=n)break;e.bubT=1;run.fx.push({k:'dbub',x,y,tg:e,dmg,rad,burn,ph:0,t:0,life:9,max:9});k++;}if(k)sfx('shoot',3);return k;}
+function dreamPop(e,self){const b=e.bub;if(!b)return;e.bub=null;e.bubT=0;e.slp=0;e.bubDie=run.t;b.dead=true;const R=b.rad,dm=self?b.dmg*.5:b.dmg;
+  run.fx.push({k:'shock',x:e.x,y:e.y-4,r:3,t:0,life:.3,max:R,col:b.burn?'#ffb060':'#ffd0f0'});run.fx.push({k:'pop',x:e.x,y:e.y-4,r:2,max:R*.6,life:.16,t:0,col:'#ffffff'});
+  for(let i=0;i<10;i++){const a=i/10*6.283;addP({x:e.x+Math.cos(a)*7,y:e.y-4+Math.sin(a)*7,vx:Math.cos(a)*rnd(40,80),vy:Math.sin(a)*rnd(40,80)-20,life:rnd(.25,.45),col:pick(b.burn?['#ffd060','#f08a3c','#ffffff']:['#a0e4ff','#ffb0d0','#ffffff']),sz:1,g:60});}
+  if(b.burn)run.fx.push({k:'burn',x:e.x,y:e.y,r:R*.6,life:2.4,max:2.4,tick:0,dmg:b.burn});
+  sfx('pop');for(const q of run.enemies.slice())if(!q.dead&&!q.bur&&Math.hypot(q.x-e.x,q.y-e.y)<R+q.r)hurtEnemy(q,dm,(q.x-e.x)*.5,(q.y-e.y)*.5);}
 function explode(x,y,rad,dmg,v){if(isGuest())return; // v=1: výbuch prázdnoty (černá díra) ve fialové, 12u
   if(!v)run.fx.push({k:'scorch',x,y,r:rad*.75,life:3,max:3,seed:Math.random()*99});
   run.fx.push({k:'boom',x,y,r:3,max:rad,life:.34,t:0,seed:Math.random()*99,v:v?1:0});run.fx.push({k:'shock',x,y,r:3,max:rad*1.5,life:.22,t:0,col:v?'#b48aff':'#ffd27a'});
@@ -4432,6 +4560,11 @@ function updateFx(dt){
       else if(f.t>=f.dur){f.dead=true;explode(f.x,f.y,f.rad,f.dmg);run.shake=Math.max(run.shake,2.5);run.fx.push({k:'scorch',x:f.x,y:f.y+1,r:f.rad*.9,life:2.6,max:2.6,seed:Math.random()*9});
         for(let i=0;i<7;i++)addP({x:f.x,y:f.y-2,vx:rnd(-70,70),vy:rnd(-110,-50),life:rnd(.5,.8),col:pick(['#3a1e14','#6a3a24','#9a6a44']),sz:2,gy:f.y+rnd(-4,6)});
         for(let i=0;i<8;i++)addP({k:'ember',x:f.x+rnd(-4,4),y:f.y-2,vx:rnd(-40,40),vy:rnd(-70,-20),life:rnd(.6,1.2),col:pick(['#f6c744','#f08a3c']),sz:1,drag:1.5});run.fx.push({k:'burn',x:f.x,y:f.y,r:f.rad*.7,life:2.4,max:2.4,tick:0,dmg:f.burn});}}
+    else if(f.k==='dbub'){f.t+=dt;const e=f.tg;
+      if(f.ph===0){if(!e||e.dead){f.dead=true;if(e)e.bubT=0;}else{const dx=e.x-f.x,dy=e.y-4-f.y,d=Math.hypot(dx,dy)||1,v=170*dt;if(d<=v+4){f.ph=1;f.t=0;e.bubT=0;
+          if(e.boss){f.dead=true;e.bub=f;f.until=0;dreamPop(e);}else{e.bub=f;f.until=run.t+M.stepDur*32;sleepEnemy(e,M.stepDur*32);}}else{f.x+=dx/d*v+Math.sin(f.t*9)*.6;f.y+=dy/d*v;}}}
+      else{if(!e||e.dead||e.bub!==f)f.dead=true;else{f.x=e.x;f.y=e.y-4;if(run.t>=f.until)dreamPop(e,1);}}
+      if(f.life-=dt,f.life<=0){f.dead=true;if(e&&e.bub===f){e.bub=null;e.slp=0;}}}
     else if(f.k==='bhole'){f.life-=dt;f.tick-=dt;const R=f.r;
       if(!isGuest()){for(const e of run.enemies){if(e.dead||e.bur||e.boss)continue;const dx=f.x-e.x,dy=f.y-e.y,d=Math.hypot(dx,dy)||1;if(d<R*1.5&&d>4){const m=Math.min(d-3,70*dt*(1.6-d/(R*1.5)));e.x+=dx/d*m;e.y+=dy/d*m;}}
         if(f.tick<=0){f.tick=.25;for(const e of run.enemies)if(!e.dead&&!e.bur&&Math.hypot(e.x-f.x,e.y-f.y)<R+e.r){if(f.mark){e.mk=Math.max(e.mk||0,run.t+1);e.mkm=Math.max(e.mkm||1.2,1.2);}hurtEnemy(e,f.dmg,0,0);}}}
@@ -4513,12 +4646,16 @@ const TOWERS={
   rows:['........','........','....kkkk','....k..k','....k.kk','....k..k','.....sss','.....sss','......ss','......ss','....yyyy','....yyyy','..aaaaaa','.acaaaca','aaaaaaaa','dddddddd']},
  anvil:{name:_t('Kovadlina'),cost:45,range:96,dmg:16,cd:1.6,hp:110,ch:'c10',pal:{k:'#3a3a44',h:'#9a9aa8',y:'#ffd040',o:'#ff7a1a',a:'#8a6a3a',c:'#a8844c',d:'#4a3018'},
   rows:['........','........','........','........','........','....hhhh','.......k','.......k','....kkkk','..kkkhhh','.....kkk','....oyyy','..aaaaaa','.acaaaca','aaaaaaaa','dddddddd']},
+ musicbox:{name:_t('Hrací skříňka'),cost:40,range:76,dmg:4,cd:2,hp:110,ch:'c11',pal:{p:'#ff9ac0',k:'#8a2a5a',y:'#ffd040',w:'#ffffff',a:'#6a5a8a',c:'#8a7aa8',d:'#3a2a4a'},
+  rows:['........','.......y','......yy','.......w','......ww','.......w','....kkkk','...kpppp','...kpypp','...kpppp','...kpppp','....kkkk','..aaaaaa','.acaaaca','aaaaaaaa','dddddddd']},
+ dreamcatcher:{name:_t('Lapač snů'),cost:45,range:84,dmg:10,cd:.5,hp:90,ch:'c11',pal:{h:'#c8a070',w:'#f0e8ff',f:'#ffb0d0',k:'#5a3a2a',a:'#6a5a8a',c:'#8a7aa8',d:'#3a2a4a'},
+  rows:['........','.....hhh','....h...','...h..w.','...h.w..','...h..w.','....h...','.....hhh','......f.','.....ff.','......f.','.......k','..aaaaaa','.acaaaca','aaaaaaaa','dddddddd']},
  sanctum:{name:_t('Svatyně'),cost:40,range:70,dmg:8,cd:1,hp:120,ch:'c10',shade:46,pal:{w:'#f0e8d8',W:'#c8c0b0',y:'#ffd040',Y:'#fff6c8',k:'#3a2a20',a:'#a8988a',c:'#c4b496',d:'#5a4a38'},
   rows:['........','......yy','.....yYY','......yy','.......w','....wwww','...wWWWW','...wWkkk','...wWkYY','...wWkYY','...wWWWW','..wwwwww','..aaaaaa','.acaaaca','aaaaaaaa','dddddddd']}
 };
 const T_IDS=Object.keys(TOWERS),T_BASE=['arrow','fire','frost','tesla'];
 // Arsenal: towers you take into a run (4, the Builder 5), each with a menu level 1–5 (gold + material); levels 3 and 5 add a perk
-const TW_UNL={crypt:'bazina',bell:'zvonice',obelisk:'kanon',sandpit:'hrobka',oasis:'brana',forge:'kovarna',ram:'krystaly',hearth:'pevnost',icelance:'soutezka',cannon:'pristav',harpoon:'vir',scope:'mlhovina',gwell:'souhvezdi',espire:'ozveny',lantern:'svetlo',prism:'hodiny',hive:'zahrada',gmirror:'predmesti',mint:'mincovna',anvil:'hkovarna',sanctum:'vecnost'},TW_SOON=[];
+const TW_UNL={crypt:'bazina',bell:'zvonice',obelisk:'kanon',sandpit:'hrobka',oasis:'brana',forge:'kovarna',ram:'krystaly',hearth:'pevnost',icelance:'soutezka',cannon:'pristav',harpoon:'vir',scope:'mlhovina',gwell:'souhvezdi',espire:'ozveny',lantern:'svetlo',prism:'hodiny',hive:'zahrada',gmirror:'predmesti',mint:'mincovna',anvil:'hkovarna',sanctum:'vecnost',musicbox:'ovci',dreamcatcher:'mesic'},TW_SOON=[];
 const TW_INFO={arrow:[_t('Rychle střílí šípy na jednoho nepřítele.'),_t('Dva šípy naráz.'),_t('Každý šíp prorazí o jednoho nepřítele víc.')],
  fire:[_t('Hází ohnivé koule, které vybuchnou.'),_t('Výbuch o 30 % větší.'),_t('Dvě koule naráz.')],
  frost:[_t('Mrazivá vlna zraní a zpomalí nepřátele kolem.'),_t('Vlna dosáhne o 15 % dál.'),_t('Vlna nepřátele na chvíli zmrazí.')],
@@ -4539,6 +4676,8 @@ const TW_INFO={arrow:[_t('Rychle střílí šípy na jednoho nepřítele.'),_t('
  gmirror:[_t('Odráží světlo na nejbližšího nepřítele. Když je oko slunce v jeho dosahu, paprsek zasáhne tři nepřátele a dvakrát silněji.'),_t('Paprsek zasáhne o jednoho nepřítele víc.'),_t('Zasažení nepřátelé zezlátnou: víc zkušeností, ale víc zdraví.')],
  mint:[_t('Pomalu, ale tvrdě dupne a rozdrtí všechny nepřátele kolem sebe.'),_t('Dosah o 25 % větší.'),_t('Rozdrcení nepřátelé zůstanou chvíli stát.')],
  anvil:[_t('Udeří kladivem a vystřelí spršku jisker do tří nejbližších nepřátel.'),_t('Jisker o dvě víc.'),_t('Jiskry po dopadu vybuchnou.')],
+ musicbox:[_t('Jednou za takt zahraje ukolébavku: nepřátelé kolem usnou na takt (bossové ne). Spícího probudí až rána.'),_t('Spánek trvá o půl taktu déle.'),_t('Melodie spící nepřátele i zraní.')],
+ dreamcatcher:[_t('Chytá nepřátelské střely v dosahu a mění je na zkušenosti.'),_t('Dosah o 25 % větší.'),_t('Každá chycená střela vrátí ránu nejbližšímu nepříteli.')],
  sanctum:[_t('Pálí světlem nepřátele kolem sebe a vrhá velký stín. Ve finále aktu tě ten stín schová před výšlehem slunce.'),_t('Stín je o třetinu větší.'),_t('Hrdinu ve stínu svatyně pomalu léčí.')],
  hive:[_t('Vypustí včely na tři nejbližší nepřátele.'),_t('Pět včel naráz.'),_t('Včely nepřátele zpomalí.')],
  prism:[_t('Paprsek slunce projde všemi nepřáteli v řadě až na kraj dosahu.'),_t('Paprsek je dvakrát širší.'),_t('Zasažení nepřátelé dostávají o 15 % víc poškození.')],
@@ -4730,6 +4869,11 @@ function towerFire(t){
     case'anvil':{const c=enemiesNear(t.x,t.y,range);if(!c.length)return;c.sort((a,b)=>((a.x-t.x)**2+(a.y-t.y)**2)-((b.x-t.x)**2+(b.y-t.y)**2));const ty=t.y-t.spr.h/2+6;t.kick=1;
       for(const e of c.slice(0,p3?5:3)){hurtEnemy(e,dmg,0,0);if(p5)explode(e.x,e.y,16,dmg*.6);run.fx.push({k:'ray',x:t.x,y:ty,x2:e.x,y2:e.y-3,w:1,life:.12,max:.12});if(run.parts.length<380)for(let i=0;i<3;i++)addP({k:'ember',x:e.x,y:e.y-4,vx:rnd(-50,50),vy:rnd(-70,-20),life:rnd(.2,.4),col:pick(['#ffd040','#ff7a1a']),sz:1,g:160});}
       run.fx.push({k:'pop',x:t.x,y:ty,r:2,max:8,life:.14,t:0,col:'#ffd040'});sfx('boom');break;}
+    case'musicbox':{const c=enemiesNear(t.x,t.y,range);if(!c.length)return;t.kick=1;let n=0;for(const e of c){if(e.boss)continue;sleepEnemy(e,M.stepDur*(p3?24:16));if(p5)hurtEnemy(e,dmg,0,0);n++;}
+      run.fx.push({k:'shock',x:t.x,y:t.y-6,r:4,t:0,life:.45,max:range,col:'#ff9ac0'});for(let i=0;i<3;i++)addP({k:'zz',x:t.x+rnd(-6,6),y:t.y-16,vx:rnd(-8,8),vy:-16,life:1,col:'#ffd0e8',sz:1,g:0});if(n)sfx('pop');break;}
+    case'dreamcatcher':{const R=range*(p3?1.25:1);let n=0;for(const b of run.eshots){if(b.dead||Math.hypot(b.x-t.x,b.y-t.y)>R)continue;b.life=0;b.dead=true;n++;run.gems.push({x:b.x,y:b.y,v:1});run.fx.push({k:'pop',x:b.x,y:b.y,r:1,max:6,life:.14,t:0,col:'#ffb0d0'});
+        if(p5){const q=enemiesNear(t.x,t.y,R*1.4)[0];if(q){hurtEnemy(q,dmg,0,0);run.fx.push({k:'ray',x:t.x,y:t.y-14,x2:q.x,y2:q.y-3,w:2,life:.12,max:.12});}}}
+      if(n){t.kick=1;sfx('pop');}break;}
     case'sanctum':{const c=enemiesNear(t.x,t.y,range);for(const e of c)hurtEnemy(e,dmg,0,0);if(c.length){t.kick=1;run.fx.push({k:'shock',x:t.x,y:t.y-6,r:4,t:0,life:.35,max:range,col:'#fff6c8'});}
       if(p5)for(const p of players())if(!p.down&&p.hp<p.max&&Math.hypot(p.x-t.x,p.y-t.y)<aurTowerShade(t))p.hp=Math.min(p.max,p.hp+1);break;}
     case'hive':{const c=enemiesNear(t.x,t.y,range);if(!c.length)return;c.sort((a,b)=>((a.x-t.x)**2+(a.y-t.y)**2)-((b.x-t.x)**2+(b.y-t.y)**2));const ty=t.y-t.spr.h/2;t.kick=1;
@@ -4946,7 +5090,7 @@ function plEffects(p,dt){
 function hurtTick(amt,src,col){const p=run.p;if(run.over||p.down||isGuest())return;if(window.__krypta&&window.__krypta.god)return;
   amt=Math.max(1,amt);tmHit(src,amt);p.hp-=amt;p.flash=.1;run.nums.push({x:p.x+rnd(-3,3),y:p.y-8,txt:String(amt),life:.5,col:col||'#ff9a3c'});
   if(p.hp<=0){p.hp=1;p.inv=0;hurtPlayer(99,src);}}
-const plSpdMul=p=>(p.slw>0?.62:1)*(mfCall('psp',p)||1)*(st&&st.af&&st.af.swift&&run.combo>=25?1+st.af.swift:1);
+const plSpdMul=p=>(p.slw>0?.62:1)*(st&&st.lg&&st.lg.r_bell&&run.relSp>run.t?1.25:1)*(mfCall('psp',p)||1)*(st&&st.af&&st.af.swift&&run.combo>=25?1+st.af.swift:1);
 // Morvan's skull (legendary helm): a skeleton rises after an elite falls and fights for 12 s
 function allySpawn(x,y){(run.allies||(run.allies=[])).push({isAlly:true,x,y,t:12,hitT:0,face:1,born:run.t});dirtPuff(x,y,'#8affa0');run.fx.push({k:'pop',x,y,r:2,max:12,life:.2,t:0,col:'#8affa0'});}
 function allyUpdate(dt){const A=run.allies;if(!A||!A.length)return;
@@ -5098,9 +5242,40 @@ function hurtPlayerHaz(){const p=run.p;if(run.over||run.dying||p.down)return;if(
 const KIT_PROPS={},kitSpr={};
 // 13e look v2: painted props. KIT_ART[k]={W,H,seed,parts:[{b:[[cx,cy,rx,ry],…],pal:[dark…light]} | {r:[[x,y,w,h,col],…]}]} (art pixels, drawn in order)
 const KIT_ART={};
-function kitArt(k){const A=KIT_ART[k];return artSprite(A.W,A.H,g=>{for(const P of A.parts){if(P.b){const m=new Uint8Array(A.W*A.H);for(const [cx,cy,rx,ry] of P.b)for(let y=Math.max(0,Math.floor(cy-ry));y<=Math.min(A.H-1,cy+ry);y++)for(let x=Math.max(0,Math.floor(cx-rx));x<=Math.min(A.W-1,cx+rx);x++){const dx=(x-cx)/rx,dy=(y-cy)/ry;if(dx*dx+dy*dy<=1)m[y*A.W+x]=1;}
+// 13e chapter XI props (painted, kitArt): shaded blobs b:[[cx,cy,rx,ry]] with a palette dark→light, flat rects r:[[x,y,w,h,col]]
+(()=>{const A=KIT_ART,T=(k,pal,seed)=>{A[k]={W:56,H:74,seed,parts:[{r:[[24,40,8,32,'#5a3f6e'],[25,40,3,32,'#8a64a0'],[20,70,16,3,'#5a3f6e']]},{b:[[28,22,22,16],[13,31,12,10],[43,31,12,10],[28,36,17,10]],pal}]};};
+ T('c11_tree1',['#9a4a8a','#c060a0','#e884b8','#ffb0d0','#ffdcea'],1);T('c11_tree2',['#3a8a8a','#52a8a0','#74c8b4','#a0e4cc','#d8fff0'],2);T('c11_tree3',['#b07a3a','#d89a4a','#f0bc64','#ffdc8c','#fff4c8'],3);
+ A.c11_pillow={W:40,H:26,seed:4,parts:[{b:[[20,15,18,9]],pal:['#8a7aa8','#b0a4cc','#d8d0ec','#f4f0ff','#ffffff']},{r:[[3,14,2,2,'#e884b8'],[35,14,2,2,'#e884b8'],[19,10,2,9,'#e8e0f8']]}]};
+ A.c11_bush={W:30,H:22,seed:5,parts:[{b:[[10,13,9,7],[20,12,9,8]],pal:['#3a8a8a','#52a8a0','#74c8b4','#a0e4cc']},{r:[[8,9,2,2,'#fff4c8'],[20,7,2,2,'#ffb0d0'],[24,13,2,2,'#fff4c8']]}]};
+ A.c11_lamp={W:22,H:50,seed:6,parts:[{r:[[10,18,3,30,'#4a3a6a'],[11,18,1,30,'#7a64a0'],[7,47,9,3,'#4a3a6a'],[8,17,7,2,'#4a3a6a']]},{b:[[11,10,8,8]],pal:['#e0a030','#ffd040','#ffe880','#fffbe0']}]};
+ A.c11_bed={W:124,H:100,seed:7,parts:[
+   {r:[[6,10,8,84,'#4a2f5e'],[110,10,8,84,'#4a2f5e'],[8,10,3,84,'#7a5488'],[112,10,3,84,'#7a5488'],[6,6,112,8,'#5a3f6e'],[6,6,112,2,'#a06a98'],[14,14,96,36,'#6a4a80'],[18,18,88,28,'#8f66a8'],[18,18,88,3,'#c888a8'],[40,22,44,20,'#7a5488'],[58,26,8,12,'#ffd878'],[10,52,104,40,'#4a2f5e']]},
+   {b:[[62,70,50,20]],pal:['#3a5aa0','#4a78c0','#6a9ae0','#9ac0f8','#d0e4ff'],cap:9},{b:[[36,54,16,8],[84,54,16,8]],pal:['#b0a4cc','#d8d0ec','#f4f0ff','#ffffff']},
+   {r:[[30,72,3,3,'#fff4c8'],[60,80,3,3,'#fff4c8'],[88,70,3,3,'#fff4c8'],[46,64,2,2,'#fff4c8'],[76,84,2,2,'#fff4c8'],[2,2,8,8,'#ffd040'],[114,2,8,8,'#ffd040'],[4,4,4,4,'#fff4c8'],[116,4,4,4,'#fff4c8']]}]};
+ A.c11_door={W:60,H:96,seed:8,parts:[{b:[[30,26,26,22]],pal:['#4a2f5e','#5a3f6e','#7a5488','#a06a98'],cap:4},{r:[[4,26,52,66,'#5a3f6e'],[6,26,3,66,'#a06a98'],[10,24,40,68,'#2a2458']]},{b:[[30,28,18,16]],pal:['#ffd878','#ffe9a8','#fffbe0']},
+   {r:[[12,28,36,64,'#ffe9a8'],[16,40,28,52,'#ffd878'],[20,52,20,40,'#ffc860'],[40,30,8,62,'#8a6aa8'],[41,30,2,62,'#b090c8'],[42,58,3,3,'#ffd040'],[0,90,60,6,'#5a3f6e'],[0,90,60,2,'#a06a98']]}]};
+ A.c11_ward={W:56,H:96,seed:9,parts:[{r:[[6,4,44,62,'#5a3a2a'],[8,6,40,58,'#8a5a3a'],[10,8,17,54,'#a8744a'],[29,8,17,54,'#a8744a'],[10,8,36,2,'#c89a64'],[24,32,3,6,'#ffd040'],[29,32,3,6,'#ffd040'],[6,2,44,4,'#c89a64'],[8,66,6,6,'#5a3a2a'],[42,66,6,6,'#5a3a2a'],[27,8,2,54,'#5a3a2a']]}]};
+ A.c11_pot={W:76,H:70,seed:10,parts:[{r:[[60,26,14,5,'#d8d0ec'],[68,18,6,10,'#d8d0ec'],[2,30,8,18,'#b0a4cc'],[0,34,4,10,'#b0a4cc']]},{b:[[36,40,26,24]],pal:['#8a7aa8','#b0a4cc','#d8d0ec','#f4f0ff','#ffffff'],cap:10},{r:[[22,14,28,5,'#e884b8'],[32,8,8,6,'#e884b8'],[18,40,36,3,'#e884b8'],[18,46,36,2,'#ffb0d0']]}]};
+ A.c11_clock={W:60,H:72,seed:11,parts:[{b:[[14,10,9,7],[46,10,9,7]],pal:['#a08030','#d8b040','#ffd860','#fff0a0']},{r:[[28,4,4,8,'#8a6a2a'],[10,60,6,10,'#8a3a5a'],[44,60,6,10,'#8a3a5a']]},{b:[[30,38,26,26]],pal:['#8a2a5a','#b84a7a','#e070a0','#ff9ac0'],cap:8},{b:[[30,38,19,19]],pal:['#d8d0ec','#f0e8ff','#ffffff']},
+   {r:[[29,24,2,15,'#2a1c4a'],[30,37,10,2,'#2a1c4a'],[29,37,3,3,'#e884b8'],[29,22,2,2,'#5a3f6e'],[29,54,2,2,'#5a3f6e'],[14,37,2,2,'#5a3f6e'],[44,37,2,2,'#5a3f6e']]}]};
+ A.c11_blocks={W:60,H:62,seed:12,parts:[{r:[[2,30,28,30,'#4a78c0'],[2,30,28,4,'#9ac0f8'],[2,30,3,30,'#6a9ae0'],[10,40,12,3,'#ffffff'],[14,40,4,14,'#ffffff'],
+   [30,34,26,26,'#e070a0'],[30,34,26,4,'#ffb0d0'],[30,34,3,26,'#ff9ac0'],[38,42,10,12,'#ffffff'],[41,45,4,6,'#e070a0'],
+   [16,4,26,26,'#e0b030'],[16,4,26,4,'#fff0a0'],[16,4,3,26,'#ffd860'],[24,10,3,14,'#ffffff'],[31,10,3,14,'#ffffff'],[24,15,10,3,'#ffffff']]}]};
+ A.c11_books={W:46,H:44,seed:13,parts:[{r:[[2,34,42,9,'#4a78c0'],[2,34,42,2,'#9ac0f8'],[40,35,3,7,'#f4f0ff'],[5,25,38,9,'#e070a0'],[5,25,38,2,'#ffb0d0'],[39,26,3,7,'#f4f0ff'],[3,16,40,9,'#52a8a0'],[3,16,40,2,'#a0e4cc'],[39,17,3,7,'#f4f0ff'],[8,7,32,9,'#e0b030'],[8,7,32,2,'#fff0a0'],[36,8,3,7,'#f4f0ff'],[18,29,10,2,'#ffd040']]}]};
+ A.c11_fence={W:26,H:30,seed:14,parts:[{r:[[2,4,5,25,'#8a6aa8'],[3,4,2,25,'#c8a8e0'],[19,4,5,25,'#8a6aa8'],[20,4,2,25,'#c8a8e0'],[0,10,26,4,'#7a5a98'],[0,10,26,1,'#c8a8e0'],[0,20,26,4,'#7a5a98'],[0,20,26,1,'#c8a8e0'],[2,2,5,3,'#a888c8'],[19,2,5,3,'#a888c8']]}]};
+ A.c11_hay={W:44,H:30,seed:15,parts:[{b:[[22,17,20,12]],pal:['#a07a3a','#c89a4a','#e8c070','#ffe0a0'],cap:7},{r:[[6,14,32,2,'#8a6a2a'],[8,20,28,2,'#8a6a2a'],[14,10,2,2,'#fff0c0'],[28,12,2,2,'#fff0c0']]}]};
+ A.c11_cloud={W:64,H:30,seed:16,parts:[{b:[[18,18,14,10],[34,14,16,12],[48,19,13,9],[32,22,26,7]],pal:['#c8b8e0','#dcd0ee','#eee6f8','#ffffff'],cap:8}]};
+ A.c11_toy={W:36,H:40,seed:17,parts:[{b:[[18,28,12,11],[9,12,5,5],[27,12,5,5]],pal:['#7a4a3a','#a0684a','#c88a5a','#e8b080']},{b:[[18,16,10,9]],pal:['#7a4a3a','#a0684a','#c88a5a','#e8b080']},{r:[[14,15,2,2,'#1a1030'],[20,15,2,2,'#1a1030'],[16,19,4,2,'#3a2030'],[13,26,10,4,'#ff8ab0']]}]};
+ A.c11_moon={W:96,H:100,seed:18,parts:[{r:[[34,82,28,16,'#4a4a74'],[34,82,28,3,'#9a9ab4'],[38,78,20,6,'#6a6a8e']]},{b:[[48,42,40,40]],pal:['#a8a0b8','#c8c0d4','#e0daea','#f4f0fa','#ffffff'],cap:12},{b:[[34,30,8,6],[60,52,10,8],[44,62,6,5],[64,30,5,4]],pal:['#a8a0b8','#bcb4cc','#d0c8de']}]};
+ A.c11_rock={W:32,H:22,seed:19,parts:[{b:[[16,14,14,8],[10,12,7,6]],pal:['#4a4a6a','#6a6a8a','#8a8aa8','#b0b0c8','#d8d8ec'],cap:6}]};
+ A.c11_crys={W:28,H:40,seed:20,parts:[{b:[[14,22,5,17],[7,30,4,10],[21,28,4,11]],pal:['#3a7aa8','#5aa0d0','#8ad0f0','#c8f0ff','#ffffff'],cap:5}]};
+ A.c11_hourglass={W:70,H:104,seed:21,parts:[{r:[[4,2,62,8,'#7a5488'],[4,2,62,2,'#c888a8'],[4,94,62,8,'#7a5488'],[4,94,62,2,'#c888a8'],[8,10,5,84,'#5a3f6e'],[57,10,5,84,'#5a3f6e'],[9,10,2,84,'#a06a98']]},
+   {b:[[35,30,20,20],[35,74,20,20]],pal:['#8ab0d0','#b0d0ea','#d8ecfa','#ffffff'],cap:6},{r:[[33,46,4,14,'#d8ecfa']]},{b:[[35,82,15,10],[35,26,10,6]],pal:['#c8a060','#e8c890','#ffe8b8']},{r:[[34,44,2,40,'#ffe8b8']]}]};
+ for(const [k,of,sc] of [['c11_bedXL','c11_bed',3],['c11_wardXL','c11_ward',2],['c11_blocksXL','c11_blocks',2],['c11_booksXL','c11_books',2],['c11_clockXL','c11_clock',2],['c11_potL','c11_pot',2],['c11_toyL','c11_toy',1.5],['c11_moonXL','c11_moon',1.6]])A[k]={of,sc};
+})();
+function kitArt(k){const A=KIT_ART[k];if(A.of){const s=kitArt(A.of);return{c:s.c,w:s.w*A.sc,h:s.h*A.sc};}const s0=artSprite(A.W,A.H,g=>{for(const P of A.parts){if(P.b){const m=new Uint8Array(A.W*A.H);for(const [cx,cy,rx,ry] of P.b)for(let y=Math.max(0,Math.floor(cy-ry));y<=Math.min(A.H-1,cy+ry);y++)for(let x=Math.max(0,Math.floor(cx-rx));x<=Math.min(A.W-1,cx+rx);x++){const dx=(x-cx)/rx,dy=(y-cy)/ry;if(dx*dx+dy*dy<=1)m[y*A.W+x]=1;}
       shadeMask(g,m,A.W,A.H,P.pal,A.seed||1,P.cap||7);}
-    for(const [x,y,w,h,c] of P.r||[]){g.fillStyle=c;g.fillRect(x,y,w,h);}}});}
+    for(const [x,y,w,h,c] of P.r||[]){g.fillStyle=c;g.fillRect(x,y,w,h);}}});return A.sc?{c:s0.c,w:s0.w*A.sc,h:s0.h*A.sc}:s0;}
 const kitSprite=k=>kitSpr[k]||(kitSpr[k]=KIT_ART[k]?kitArt(k):buildSprite(KIT_PROPS[k].rows,{pal:KIT_PROPS[k].pal,mirror:KIT_PROPS[k].mirror!==false,scale:KIT_PROPS[k].big?2:1}));
 // difficulty staircase (08p): every chapter is a wall, +~4 % per map, the finale clearly harder
 function mapFoes(M){let w=0,h=0,d=0;for(const s of M.spawns||[]){if(s.from>3||(s.to!==undefined&&s.to<3))continue;const e=ENEMY_DEFS[s.e];if(!e)continue;w+=s.w;h+=s.w*e.hp;d+=s.w*e.dmg;}
@@ -5242,6 +5417,9 @@ function kitDecor(g,D,o){const {C,R,lay,size,pm,inZ,rng}=o,P=D.pal||['#5a1410','
     for(let s=4;s<L;s+=9){const x=x1+ux*s+nx*rng()*w*.3,y=y1+uy*s+ny*rng()*w*.3;fr(x,y,1.5,1,P[3]||P[2]);}}
   else if(D.d==='split'){const r=D.r||300;g.save();g.beginPath();g.arc(C*Z,C*Z,r*Z,0,6.283);g.clip();g.globalAlpha=.3;g.fillStyle=P[1];g.fillRect((C-r)*Z,(C-r)*Z,r*Z,2*r*Z);g.fillStyle=P[3];g.fillRect(C*Z,(C-r)*Z,r*Z,2*r*Z);g.globalAlpha=.5;
     for(let y=C-r;y<C+r;y+=4)for(let x=C-r;x<C+r;x+=4)if(((x+y)/4|0)%2===0)fr(x,y,1,1,x<C?P[0]:P[2]);g.globalAlpha=.8;fr(C-1,C-r,2,2*r,'#fff6d8');g.restore();g.globalAlpha=1;}
+  else if(D.d==='crater'){for(let i=0;i<(D.n||12);i++){let x,y,q=0;do{x=60+rng()*(size-120);y=60+rng()*(size-120);}while(++q<30&&(Math.hypot(x-C,y-C)<160||(pm&&pm(x,y)>.2)));const r=(D.r||18)*(.6+rng()*.8);
+      for(let yy=-r;yy<=r;yy+=.5)for(let xx=-r*1.3;xx<=r*1.3;xx+=.5){const d=Math.hypot(xx/1.3,yy)/r;if(d>1)continue;const lit=(xx*.4+yy*.9)/r;let c=null;if(d>.78)c=lit>0?P[2]:P[0];else c=lit<-.2?P[0]:P[1];if(c&&B4[((y+yy)*2&3)*4+((x+xx)*2&3)]/16<.9)fr(x+xx,y+yy,.5,.5,c);}}}
+  else if(D.d==='stars'){for(let i=0;i<(D.n||40);i++){const a=rng()*6.283,rr=(D.r0||0)+rng()*((D.r||R)-(D.r0||0)),x=C+Math.cos(a)*rr,y=C+Math.sin(a)*rr,c=P[(rng()*P.length)|0],s=rng()<.3?2:1;fr(x-s,y,s*2+1,1,c);fr(x,y-s,1,s*2+1,c);if(s>1)fr(x,y,1,1,'#ffffff');}}
   else if(D.d==='scatter'){for(let i=0;i<(D.n||200);i++){const x=20+rng()*(size-40),y=20+rng()*(size-40);if(inZ(x,y)||(pm&&pm(x,y)>.3))continue;const c=P[(rng()*P.length)|0];fr(x,y,D.sz||1,D.sz||1,c);if(rng()<.3)fr(x+1,y-1,.5,.5,'#ffffff');}}}
 
 // ----- map mechanics: pick one (or none) per map in kit.mech; every one is host-simulated and synced to the co-op guest -----
@@ -5379,7 +5557,7 @@ Object.assign(SONGS,{
  zatmeni:songKit({bpm:140,root:47,scale:'harm',style:'star',motif:[0,null,3,4,null,7,6,4],answer:[6,null,4,3,null,1,null,4],boss:[7,null,8,7,null,4,3,null],bossAnswer:[3,4,null,6,7,null,8,null]})});
 const kitEach=(h,a,b,c)=>{for(const o of kitM()){const m=KIT_MECH[o.id];if(m&&m[h])m[h](o,a,b,c);}};
 const kitMul=(h,a)=>{let v=1;for(const o of kitM()){const m=KIT_MECH[o.id];if(m&&m[h])v*=m[h](o,a);}return v;};
-MF.kit={init(){kitEach('init');},boss(e){kitEach('boss',e);},update(dt){kitEach('update',dt);},gupdate(dt){kitEach('gupdate',dt);},psp(p){return kitMul('psp',p);},espd(e){return kitMul('espd',e);},
+MF.kit={init(){kitEach('init');},boss(e){kitEach('boss',e);},update(dt){kitEach('update',dt);},gupdate(dt){kitEach('gupdate',dt);},psp(p){return kitMul('psp',p);},espd(e){return kitMul('espd',e);},dmgMul(e){return kitMul('dmgMul',e);},
  ground(g,ox,oy){kitEach('ground',g,ox,oy);},top(g,ox,oy){kitEach('top',g,ox,oy);},over(g,ox,oy){kitEach('over',g,ox,oy);},glows(GL){kitEach('glows',GL);},lights(L){kitEach('lights',L);},ph2(e){kitEach('ph2',e);},kill(e){kitEach('kill',e);},
  snap(){const o={};for(const m of kitM()){const M2=KIT_MECH[m.id];if(M2&&M2.snap){const v=M2.snap(m);if(v)o[m.id]=v;}}return Object.keys(o).length?o:null;},
  apply(a){a=a||{};for(const m of kitM()){const M2=KIT_MECH[m.id];if(M2&&M2.apply)M2.apply(m,a[m.id]);}}};
@@ -5388,6 +5566,15 @@ MF.kit={init(){kitEach('init');},boss(e){kitEach('boss',e);},update(dt){kitEach(
 // kit:{move:'chase'|'keep'|'dash', keep:[far,near], dash:3.4, moves:[{on:'beat'|'bar',every:n,do:'ring'|'fan'|'summon'|'puddle'|'strike'|'aimed',...}], ph2:{at:.5,txt,fast:.6,add:[...],mf:'hookName'}, own:'name'}
 const KIT_OWN={};
 // bosses' own attacks
+// 13e chapter XI bosses
+KIT_OWN.watchman=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===1){const tp=c.tp,a0=Math.atan2(tp.y-e.y,tp.x-e.x);for(let i=-1;i<=1;i++){const a=a0+i*.18;run.eshots.push({x:e.x,y:e.y-6,vx:Math.cos(a)*44,vy:Math.sin(a)*44,dmg:e.dmg*.6,r:5,life:5,src:srcOf(e)});}sfx('zap');}};
+KIT_OWN.ramcount=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===2&&run.enemies.length<160){const n=((e.kbar>>2)%3)+1,tp=c.tp,side=Math.random()<.5?-1:1;toast([_t('Jedna ovce!'),_t('Dvě ovce!'),_t('Tři ovce!')][n-1],900);
+   for(let i=0;i<n*3;i++){const q=makeEnemy('sheep',clamp(tp.x+side*150,20,run.map.size-20),clamp(tp.y+(i-(n*3-1)/2)*16,20,run.map.size-20),false);run.enemies.push(q);}sfx('elite');}};
+KIT_OWN.pillowq=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===3){const n=ph===2?10:8;for(let i=0;i<n;i++){const a=i/n*6.283+e.kbar;run.eshots.push({x:e.x,y:e.y,vx:Math.cos(a)*30,vy:Math.sin(a)*30,dmg:e.dmg*.5,r:6,life:6,src:srcOf(e),snow:1,slw:.5});}sfx('boom');}};
+KIT_OWN.sleepwalk=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===0&&e.kbar>0){const tp=c.tp,a=Math.random()*6.283,d=rnd(70,100);
+   for(let i=0;i<12;i++)addP({x:e.x+rnd(-8,8),y:e.y+rnd(-10,4),vx:rnd(-30,30),vy:rnd(-40,10),life:.5,col:pick(['#8ad0e8','#ffffff']),sz:2,g:0});
+   e.x=clamp(tp.x+Math.cos(a)*d,30,run.map.size-30);e.y=clamp(tp.y+Math.sin(a)*d,30,run.map.size-30);run.fx.push({k:'shock',x:e.x,y:e.y,r:4,t:0,life:.4,max:40,col:'#8ad0e8'});sfx('zap');}};
+KIT_OWN.sandman=(e,dt,c,ph)=>{if(run.beatNow&&(e.kbeat||0)%2===0){const n=ph===2?3:2,o=(e.kbeat||0)*.33;for(let i=0;i<n;i++){const a=o+i/n*6.283;run.eshots.push({x:e.x,y:e.y-6,vx:Math.cos(a)*50,vy:Math.sin(a)*50,dmg:e.dmg*.4,r:3,life:5,src:srcOf(e),snow:1,slw:.35});}}};
 KIT_OWN.astrolab=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===2){const n=ph===2?20:14,o=(e.kbeat||0)*.21;for(let i=0;i<n;i++){const a=o+i/n*6.283;run.eshots.push({x:e.x,y:e.y,vx:Math.cos(a)*36,vy:Math.sin(a)*36,dmg:e.dmg*.45,r:3,life:5,src:srcOf(e)});}sfx('zap');}};
 KIT_OWN.nebula=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===0&&e.kbar>0){const tp=c.tp,a=Math.random()*6.283,d=rnd(60,90);
    for(let i=0;i<14;i++)addP({x:e.x+rnd(-8,8),y:e.y+rnd(-8,8),vx:rnd(-40,40),vy:rnd(-40,40),life:.5,col:pick(['#b07ae8','#fff6d8']),sz:2,g:0});
@@ -5420,6 +5607,26 @@ const kitArrow=(g,x,y,col)=>{if(x>8&&y>8&&x<VW-8&&y<VH-8)return;const cx=VW/2,cy
   g.save();g.translate(px,py);g.rotate(a);g.globalAlpha=.7+.3*M.pulse;g.fillStyle=col;g.beginPath();g.moveTo(7,0);g.lineTo(-4,-5);g.lineTo(-2,0);g.lineTo(-4,5);g.closePath();g.fill();g.restore();g.globalAlpha=1;};
 Object.assign(KIT_MECH,{
  // rifts: every few bars a crack opens next to each hero; after a bar it bursts (hurts in the circle) and spits out foes from o.pool
+ // 13e blink: every `every` bars the dream blinks – one bar before, outlines show where the nearest foes will land; then they hop `hop` px towards the hero.
+ // Against kiting: distance you built up shrinks on the blink. Boss phase 2 (mf 'ph2') blinks twice as often.
+ blink:{init(o){run.kbl={n:0,L:[],fl:0,fast:0};},
+  ph2(o){if(run.kbl)run.kbl.fast=1;},
+  update(o,dt){const R=run.kbl;if(!R)return;R.fl=Math.max(0,R.fl-dt);if(run.t<(o.from||20)||run.over||!run.barNow)return;R.n++;const ev=Math.max(2,(o.every||4)>>(R.fast?1:0));
+   if(R.n%ev===ev-1){if(o.tip&&!run.kblTip){run.kblTip=1;toast(o.tip,2400);}R.L=[];const hop=o.hop||50;
+     for(const p of players()){if(p.down)continue;const C=run.enemies.filter(e=>!e.dead&&!e.boss&&!e.bur&&!(e.slp>run.t)&&Math.hypot(e.x-p.x,e.y-p.y)<300).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y)).slice(4,4+(o.n||12));
+       for(const e of C){const d=Math.hypot(p.x-e.x,p.y-e.y)||1,m=Math.min(hop,d-26);if(m<8)continue;R.L.push({e,x:e.x+(p.x-e.x)/d*m,y:e.y+(p.y-e.y)/d*m});}}}
+   else if(R.n%ev===0&&R.L.length){for(const q of R.L){const e=q.e;if(e.dead||e.slp>run.t)continue;addP({k:'smoke',x:e.x,y:e.y-3,vx:0,vy:-6,life:.4,max:.4,sz:2,grow:4,drag:1,g:0,col:o.col||'#ffb0d0',a:.5});e.x=q.x;e.y=q.y;}R.L=[];R.fl=.22;sfx('zap');}},
+  ground(o,g,ox,oy){const R=run.kbl;if(!R||!R.L.length)return;const c=o.col||'#ffb0d0',k=M.pulse||0;for(const q of R.L){const x=q.x+ox,y=q.y+oy;if(x<-20||y<-20||x>VW+20||y>VH+20)continue;circ(g,x,y,6,c,.18+.1*k);ringPix(g,x,y,6,c,.75);ringPix(g,x,y,3,'#ffffff',.5);}},
+  over(o,g){const R=run.kbl;if(!R||R.fl<=0)return;const a=R.fl/.22;g.globalAlpha=.42*a;g.fillStyle='#120a28';g.fillRect(0,0,VW,VH*a*.5);g.fillRect(0,VH-VH*a*.5,VW,VH*a*.5);g.globalAlpha=1;},
+  snap(){const R=run.kbl;return R&&R.L.length?R.L.map(q=>[q.x|0,q.y|0]):null;},apply(o,a){if(!run.kbl)run.kbl={n:0,L:[],fl:0};run.kbl.L=(a||[]).map(v=>({e:{},x:v[0],y:v[1]}));}},
+ // 13e doors: pairs of doors (C11_DOORS by map id); stepping into one takes the hero out of its partner with +buff damage for `bars` bars.
+ doors:{init(o){const C=run.map.size/2,L=[];for(const [a,b,c,d] of C11_DOORS[run.mapId]||[]){L.push({x:C+a,y:C+b,to:L.length+1},{x:C+c,y:C+d,to:L.length});}run.kd={L};},
+  update(o,dt){const R=run.kd;if(!R)return;const p=run.p;if(p.down||run.over)return;
+   for(const D of R.L){const d=Math.hypot(p.x-D.x,p.y-(D.y+6));if(d<110&&o.tip&&!run.kdTip){run.kdTip=1;toast(o.tip,2400);}
+     if(d<(o.r||16)&&!(p.dcd>run.t)){const T=R.L[D.to];p.x=T.x;p.y=T.y+16;p.dcd=run.t+1.4;p.dbuf=run.t+M.stepDur*16*(o.bars||2);
+       for(const q of [D,T])run.fx.push({k:'shock',x:q.x,y:q.y-12,r:3,t:0,life:.35,max:30,col:o.col||'#ffe9a8'});sfx('zap');if(run.qc)run.qc.door=(run.qc.door||0)+1;break;}}},
+  dmgMul(o,e){return run.p&&run.p.dbuf>run.t?1+(o.buff||.3):1;},
+  top(o,g,ox,oy){const p=run.p;if(!p||!(p.dbuf>run.t))return;const x=p.x+ox,y=p.y+oy;ringPix(g,x,y-5,11+(M.pulse||0)*2,o.col||'#ffe9a8',.7);}},
  rifts:{init(o){run.kr={n:0,L:[]};},
   open(x,y,bar){const sz=run.map.size;if(!run.kr)run.kr={n:0,L:[]};run.kr.L.push({x:clamp(x,40,sz-40),y:clamp(y,40,sz-40),t:bar,max:bar,op:0,sw:0});},
   update(o,dt){const R=run.kr;if(!R)return;const sz=run.map.size,col=o.col||'#2af0d0';
@@ -5653,6 +5860,42 @@ Object.assign(SONGS,{
  zahrada:songKit({bpm:116,root:57,scale:'lyd',style:'dawn',motif:[2,4,null,6,null,4,2,null],answer:[7,null,6,4,null,3,null,4],boss:[9,null,7,6,7,null,4,6]}),
  kolebka:songKit({bpm:134,root:50,scale:'lyd',style:'dawn',motif:[0,null,4,6,7,null,6,4],answer:[3,null,4,2,null,0,2,null],boss:[7,null,6,9,null,7,11,null],bossAnswer:[4,6,null,7,9,null,11,null]})});
 SONGS.kolebka.bossDb=1.15; // 11k: skladby.js boss +2.9 dB → into the +3..+5 target
+// 13e relics on the beat (16 steps = 1 bar)
+function relBeat(s){const L=st&&st.lg;if(!L||run.t<=1)return;const p=run.p;if(!p||p.down)return;
+  if(L.r_wlamp&&s%32===0){let e=null,bd=200*200;for(const q of run.enemies){if(q.dead||q.d.noHit)continue;const d=(q.x-p.x)**2+(q.y-p.y)**2;if(d<bd){bd=d;e=q;}}
+    if(e){hurtEnemy(e,40*(st.dmg||1),0,0);run.fx.push({k:'ray',x:p.x,y:p.y-6,x2:e.x,y2:e.y-3,w:2,life:.16,max:.16});sfx('zap');}}
+  if(L.r_bell&&s%48===0){run.relSp=run.t+M.stepDur*16;addP({x:p.x,y:p.y-10,vx:0,vy:-20,life:.6,col:'#ffe27a',sz:2,g:0});}
+  if(L.r_pillow&&s%64===0&&!p.sh){p.sh=1;run.fx.push({k:'shock',x:p.x,y:p.y-4,r:3,t:0,life:.4,max:22,col:'#ffb0d0'});}
+  if(L.r_hglass&&s%128===0){let n=0;for(const e of run.enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<220){e.slowT=Math.max(e.slowT||0,M.stepDur*16);n++;}
+    if(n){run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.6,max:220,col:'#e8c890'});sfx('pop');}}}
+// 13e music: the dream style (chapter XI) – a lullaby: music-box arpeggio (sine + bell partials), soft round bass, felt kick and brush snare,
+// warm slow pad, a celesta-like lead with a long echo; major key (SCALES.maj), I–vi–IV–V
+SCALES.maj=[0,2,4,5,7,9,11];KIT_PROG.maj=[[[0,'M'],[9,'m'],[5,'M'],[7,'M']],[[5,'M'],[0,'M'],[2,'m'],[7,'M']]];
+STYLES.dream={
+ drums(x){const {s16,t,I,E,bs,key0}=x,B=M.musicBus;
+  if(E>=1){if(s16===0||(E>=2&&s16===10)||(E>=3&&s16%4===0))tone('sine',92,t,.24,.7,{slide:40});
+    if(s16===4||s16===12){noiz(t,.16,E>=3?.22:.14,B,'bandpass',1800);noiz(t,.02,.05,B,'highpass',6500);}
+    if(s16%4===2||(E>=2&&s16%2===0))noiz(t,.02,.035,B,'highpass',7600);
+    if(bs===3&&s16>=8&&E<3&&s16%2===0)tone('sine',NOTE(key0+60+(s16-8)),t,.08,.02);}
+  else{if(s16===0)tone('sine',88,t,.3,.36,{slide:40});if(s16===8)noiz(t,.08,.03,B,'bandpass',1600);}},
+ bass(x){const {s16,t,c,E,I,sd}=x;if(s16%2&&E<3)return;if(E===0&&s16%8)return;const n=E>=3&&s16%2?12:E>=2||I>=2?[0,0,7,0,4,0,7,0][s16>>1]:(s16%4?7:0);
+  const f=NOTE(c.root-12+n);tone('sine',f,t,sd*1.8,.24);tone('triangle',f*2,t,sd*.7,.016,{lp:800});},
+ pad(x){const {s16,t,c,sd,E}=x;
+  if(E>=3&&(s16===0||s16===8)){for(const k of c.tones){const f=NOTE(c.root+12+k);tone('sawtooth',f,t,sd*6,.03,{lp:2000,det:-7,a:.05});tone('triangle',f,t,sd*6,.02,{lp:1800,det:7});}return;}
+  if(s16!==0)return;const v=E===0?.022:.014;for(const k of c.tones){const f=NOTE(c.root+12+k);tone('triangle',f,t,sd*15,v,{lp:1300,a:1,det:-6});tone('sine',f,t,sd*15,v,{a:1,det:6});}},
+ arp(x){const {s16,t,c,sd,cyc,E}=x;if(s16%2&&!(E>=3))return;const P=[[0,1,2,3],[0,2,1,3],[3,1,2,0]][cyc%3],k=P[(s16>>1)&3],f=NOTE(c.root+24+(k===3?12:c.tones[k%3]));
+  tone('sine',f,t,sd*2.2,.04);tone('sine',f*4,t,sd*.35,.012);tone('sine',f*5.4,t,sd*.2,.005);if(s16%8===0)tone('sine',f*2,t+M.stepDur*3,sd*1.2,.012);},
+ lead(f,t,dur,v){tone('sine',f,t,dur,.08*v,{a:.01,vib:5});tone('sine',f*2,t,dur*.4,.02*v);tone('triangle',f,t,dur*.9,.02*v,{lp:2200});tone('sine',f,t+M.stepDur*4,dur*.8,.025*v);}};
+STYLES.dream.bang=bangKit({kick:92,snare:1800,hat:7600,push:8,bass:{calm:{0:0,8:7},run:[0,7,12,7,0,7,12,7],full:[0,12,7,12,0,12,7,12,0,12,9,12,4,12,7,12]},
+  voice:(f,t,d,a,E)=>{tone('sine',f,t,d*1.2,.22*a);tone('triangle',f*2,t,d*.5,.02*a,{lp:E>=3?1300:800});},
+  extra:x=>{const {s16,t,E}=x;if(E>=2&&(s16===6||s16===14))tone('sine',2093,t,.12,.012);}});
+Object.assign(SONGS,{
+ polstare:songKit({bpm:112,root:53,scale:'maj',style:'dream',motif:[4,null,2,0,null,2,4,null],answer:[5,null,4,2,null,0,2,null],boss:[7,null,9,7,null,4,2,null]}),
+ ovci:songKit({bpm:118,root:55,scale:'maj',style:'dream',motif:[0,2,4,null,4,null,2,0],answer:[1,null,3,5,null,4,2,null],boss:[7,7,null,9,null,7,4,null]}),
+ loznice:songKit({bpm:108,root:52,scale:'maj',style:'dream',motif:[7,null,4,null,5,4,2,null],answer:[0,null,2,4,null,5,4,null],boss:[9,null,7,4,null,5,7,null]}),
+ mesic:songKit({bpm:114,root:57,scale:'maj',style:'dream',motif:[2,4,null,7,null,6,4,null],answer:[5,null,4,2,null,1,null,2],boss:[9,null,11,9,7,null,4,6]}),
+ ukolebavka:songKit({bpm:124,root:50,scale:'maj',style:'dream',motif:[4,null,4,5,7,null,4,null],answer:[2,null,2,4,5,null,2,null],boss:[7,null,9,11,null,9,7,null],bossAnswer:[4,5,null,7,9,null,11,null]})});
+SONGS.loznice.bossDb=1.12;SONGS.ukolebavka.bossDb=1.3; // 13e: skladby.js boss +2.5 dB → do cíle +3..+5
 // ----- chapter IX the Golden Realm (11n): props, gilding, map mechanics (gaze, press, statues, greed), bosses' own attacks, music -----
 // gaze hunts you (stay out of its light – unlike VIII's shadow you must keep moving, not hide), the press rewards luring foes into lanes,
 // statues punish ignoring the room (break them first), greed is a risk you choose (power for the run, but mimics and an angrier dragon)
@@ -6345,6 +6588,8 @@ function showOver(){
   if(W.item)rows.push([_t('Kořist z bosse'),'<b style="color:'+RAR[W.item.r].col+'">'+itemName(W.item)+'</b>']);
   if(W.fin)rows.push([_t('Poklad finále'),'<b style="color:'+RAR[W.fin.r].col+'">'+itemName(W.fin)+'</b>']);
   if(W.rune)rows.push(['<img class="cdl" alt="" src="'+runeIcon(runeOf(W.rune).t)+'"> '+_t('Runa'),'<b style="color:'+RUNES[runeOf(W.rune).t].col+'">'+runeName(W.rune)+'</b>']);
+  if(W.awk)rows.push([_t('Probuzení'),'<b style="color:#ffb0d0">'+HEROES[W.awk].name+_t(': úkol splněn')+'</b>']);
+  if(W.rel)rows.push([_t('Relikvie'),'<b style="color:#ffb0d0">'+RELICS[W.rel].name+'</b>']);
   if(W.leg)rows.push([_t('Legendárka kapitoly'),'<b style="color:'+RAR[4].col+'">'+itemName(W.leg)+'</b>']);
   if(W.twU)rows.push(['<img class="cdl" alt="" src="'+dataUrl(SPR.tower[W.twU])+'"> '+_t('Odemčená věž'),'<b style="color:var(--gold)">'+TOWERS[W.twU].name+'</b>'],[_t('Najdeš ji ve Stavitelově bedně v Obchodě.'),null]); // 12s: dřív „· ve Stavitelově bedně“ v hodnotě, lámalo se na 3 řádky
   if(W.set)rows.push(['<img class="cdl" alt="" src="'+itIcon(W.set)+'"> '+_t('Kus setu'),'<b style="color:'+SETS[W.set.set].col+'">'+itemName(W.set)+'</b>']);
@@ -6648,7 +6893,7 @@ function drawHarp(g,f,ox,oy){const x0=f.x+ox,y0=f.y+oy,x1=f.ex+ox,y1=f.ey+oy,L=M
   const a=Math.atan2(y1-y0,x1-x0),c=Math.cos(a),s=Math.sin(a);g.fillStyle='#4a3424';for(let i=1;i<6;i++)g.fillRect(RZ(x1-c*i),RZ(y1-s*i),.5,.5);
   g.fillStyle='#d8dce4';g.fillRect(RZ(x1),RZ(y1),1,1);g.fillRect(RZ(x1+c),RZ(y1+s),.5,.5);g.fillStyle='#9aa0ac';g.fillRect(RZ(x1-c*1.5-s*1.5),RZ(y1-s*1.5+c*1.5),.5,.5);g.fillRect(RZ(x1-c*1.5+s*1.5),RZ(y1-s*1.5-c*1.5),.5,.5);}
 function towerXray(g,u,x,y){const s=u.spr,o=outlineOf(s.c,'#fff6d8'),top=y-s.h/2;g.globalAlpha=.5;g.drawImage(o,RZ(x-s.w/2)-1,RZ(top)-1,s.w+2,s.h+2);g.globalAlpha=1;}
-const TW_FLAG={anvil:'#ff9a3a',sanctum:'#fff6c8',gmirror:'#bfeaff',mint:'#c8962a',hive:'#f6c744',prism:'#fff6c8',espire:'#2af0d0',lantern:'#ffd27a',scope:'#ffe58a',gwell:'#7a6ad8',cannon:'#c8403a',harpoon:'#4a8aa8',hearth:'#ff9a3a',icelance:'#8af0ff',forge:'#ff7a2a',ram:'#c8a070',arrow:'#4aa3e8',fire:'#e8453c',frost:'#3ac8c0',tesla:'#c869e0',crypt:'#8affa0',bell:'#f0c870',obelisk:'#3a6ad8',sandpit:'#e0c080',oasis:'#3ac8c0'};
+const TW_FLAG={musicbox:'#ff9ac0',dreamcatcher:'#ffb0d0',anvil:'#ff9a3a',sanctum:'#fff6c8',gmirror:'#bfeaff',mint:'#c8962a',hive:'#f6c744',prism:'#fff6c8',espire:'#2af0d0',lantern:'#ffd27a',scope:'#ffe58a',gwell:'#7a6ad8',cannon:'#c8403a',harpoon:'#4a8aa8',hearth:'#ff9a3a',icelance:'#8af0ff',forge:'#ff7a2a',ram:'#c8a070',arrow:'#4aa3e8',fire:'#e8453c',frost:'#3ac8c0',tesla:'#c869e0',crypt:'#8affa0',bell:'#f0c870',obelisk:'#3a6ad8',sandpit:'#e0c080',oasis:'#3ac8c0'};
 function drawTower(g,u,x,y){const s=u.spr,top=y-s.h/2,sq=u.kick>.45,k=u.kick||0,lv=u.lv||1,t=run.t;
   shadow(g,x,y+(s.h>>1)-4,s.w-2);
   const img=sq?(u.flash>0?s.f2:s.c2):(u.flash>0?s.f:s.c),bt=u.born===undefined?1:clamp((t-u.born)/.45,0,1);
@@ -6869,6 +7114,9 @@ function render(){
     else if(f.k==='vine'){const k=clamp((f.t-f.dly+.12)/.25,0,1),fade=clamp((f.life-f.t)*4,0,1);if(k>0){g.globalAlpha=fade;
       for(let i=0;i<3;i++){const ox2=(i-1)*5,h=(10+i%2*5)*k;g.strokeStyle=i===1?'#3e7a2a':'#5aa83a';g.lineWidth=2;g.beginPath();g.moveTo(x+ox2,y+2);g.quadraticCurveTo(x+ox2+Math.sin(f.sd+i)*7,y-h*.5,x+ox2*1.6,y-h);g.stroke();
         g.fillStyle='#e8f0b0';g.fillRect(RZ(x+ox2+Math.sin(f.sd+i)*3-1),RZ(y-h*.55),1,1);}circ(g,x,y+1,7,'#2a3a14',.35*fade);g.globalAlpha=1;}}
+    else if(f.k==='dbub'){const e=f.tg,R=f.ph?Math.max(8,(e?e.r:6)+5):4,w=Math.sin(run.t*6+f.max)*.6;circ(g,x,y,R,f.burn?'#ffd0a0':'#d8f0ff',f.ph?.2:.3);
+      ringPix(g,x,y,R+w*.5,f.burn?'#ffb060':'#a0e4ff',.85);ringPix(g,x,y,R-1,f.burn?'#ffe080':'#ffb0d0',.45);g.globalAlpha=.9;g.fillStyle='#ffffff';g.fillRect(RZ(x-R*.5),RZ(y-R*.55),1,1);g.fillRect(RZ(x-R*.5+.5),RZ(y-R*.55-.5),.5,.5);g.globalAlpha=1;
+      if(f.ph&&((run.t*1.5+f.max)%1)<.04&&run.parts.length<380)addP({k:'zz',x:x-ox+3,y:y-oy-R,vx:6,vy:-14,life:1,col:'#ffffff',sz:1,g:0});}
     else if(f.k==='bhole'){const k=1-f.life/f.max,R=f.r;circ(g,x,y,R,'#05020a',.28);for(let i=0;i<3;i++){const rr=R*(1-((run.t*1.4+i/3)%1));ringPix(g,x,y,rr,i?'#9a5ad8':'#2af0d0',.55);}circ(g,x,y,5+3*k,'#000000',.95);ringPix(g,x,y,6+3*k,'#9afff0',.85);}
     else if(f.k==='tech'){const k=1-f.life/f.max;ringPix(g,x,y,Math.max(2,f.r*(1-k*.8)),'#5af0d8',.4+.5*k);circ(g,x,y,f.r,'#5af0d8',.06+.1*k);}
     else if(f.k==='grav'){const k=1-f.life/f.max;for(let i=0;i<3;i++){const rr=f.r*(1-((k+i/3)%1));ringPix(g,x,y,rr,i?'#7a6ad8':'#c8a8ff',.6*(1-k));}circ(g,x,y,6,'#c8a8ff',.4*(1-k));}
@@ -6961,7 +7209,7 @@ function render(){
   const FO=fxOwn(),AC=atkCol();if(FO<.99||AC)g=ownLayer();
   // blades (for each hero)
   for(const [p,W] of plWeapons()){
-  const bl=W.blade;if(bl){const P=wP('blade',bl),s=SPR.icon.blade;
+  const bl=W.blade;if(bl){const P0=wP('blade',bl),s=SPR.icon.blade,aw=W===run.W&&bladeAwk(),P=aw?Object.assign({},P0,{rad:P0.rad*1.6}):P0;
     for(let i=0;i<P.n;i++){const a=bl.ang+i*6.283/P.n,bx=p.x+Math.cos(a)*P.rad+ox,by=p.y+Math.sin(a)*P.rad+oy;
       for(let tr=1;tr<=7;tr++){const aa=a-tr*.075;g.globalAlpha=.5*(1-tr/8);g.fillStyle=tr<3?'#ffffff':'#bcd4ff';const rr=P.rad+(tr&1?.5:-.5);g.fillRect(RZ(p.x+Math.cos(aa)*rr+ox),RZ(p.y+Math.sin(aa)*rr+oy),1.5,1.5);}g.globalAlpha=1;
       rotImg(g,s.c,Math.round(bx),Math.round(by),a+2.36,s.w,s.h);}}
@@ -7053,6 +7301,7 @@ function render(){
     if(rotT){g.setTransform(Z,0,0,Z,0,0);rotT=false;}
     else if(q.k==='smoke'){circ(g,px,py,q.sz,q.col,(q.a||.5)*clamp(q.life/(q.max||1)*1.6,0,1));}
     else if(q.k==='streak'){g.globalAlpha=clamp(q.life*8,0,1);g.fillStyle=q.col;const m=Math.hypot(q.vx,q.vy)||1;for(let k=0;k<4;k++){g.fillRect(RZ(px-q.vx/m*k*.8),RZ(py-q.vy/m*k*.8),.5,.5);if(k===1)g.fillStyle=q.c2||(q.c2=mixHex(q.col,'#f08a3c',.3));}}
+    else if(q.k==='zz'){g.globalAlpha=clamp(q.life*1.5,0,1)*.85;g.fillStyle=q.col;const X=RZ(px),Y=RZ(py);g.fillRect(X,Y,2,.5);g.fillRect(X+1,Y+.5,.5,.5);g.fillRect(X+.5,Y+1,.5,.5);g.fillRect(X,Y+1.5,2,.5);}
     else if(q.k==='ember'){const tw=(q.life*20)%2<1;g.globalAlpha=clamp(q.life*3,0,1);g.fillStyle=tw?q.col:'#fff6c8';g.fillRect(RZ(px),RZ(py),1,1);if(tw){g.globalAlpha*=.35;g.fillRect(RZ(px)-.5,RZ(py),2,1);}}
     else{g.globalAlpha=clamp(q.life*3,0,1);g.fillStyle=q.col;g.fillRect(RZ(px),RZ(py),q.sz/Z*1.5,q.sz/Z*1.5);}}if(rotT)g.setTransform(Z,0,0,Z,0,0);g.globalAlpha=1;
   mfCall('top',g,ox,oy);
@@ -7263,6 +7512,12 @@ function thumbQueue(ids){const need=ids.filter(id=>!thumbs[id]&&thumbImg[id]&&th
     thumbQueue.busy=false;if(state==='select'){renderCampaign();}},60);}
 function mapStatus(id,k){k=k||0;const b=[];if(nmWin(id,k))b.push(_t('Splněno'));
   if(!k&&save.best[id])b.push(_t('rekord ')+fmtTime(save.best[id]));return b.join(' · ');}
+// 13e přepínač aktů v Přípravě: ukáže se, až je otevřený akt II (Aurel poražen); skok na nejdál otevřenou kapitolu aktu
+const ACTS=[{n:'I',name:_t('Padlá hvězda'),from:0,to:9},{n:'II',name:_t('Spáč'),from:10,to:19}];
+const actOf=ci=>ci>=10?1:0;
+function actHtml(){if(!CHAPTERS[10]||!mapUnlocked(CHAPTERS[10].maps[0]))return '';const a=actOf(chSel);
+  return '<div class="acttabs">'+ACTS.map((A,i)=>'<button data-act="'+i+'" class="'+(i===a?'on':'')+'"><small>'+_t('AKT ')+A.n+'</small>'+A.name+'</button>').join('')+'</div>';}
+function actGo(i){const A=ACTS[i];let c=A.from;for(let k=A.from;k<=Math.min(A.to,CHAPTERS.length-1);k++)if(!CHAPTERS[k].soon&&mapUnlocked(CHAPTERS[k].maps[0]))c=k;chSel=c;}
 function renderCampaign(){
   thumbClean();
   const box=$('#mapList');if(chSel==null)chSel=(CH_OF[sel.map]||CHAPTERS[0]).i;
@@ -7272,7 +7527,7 @@ function renderCampaign(){
   const FIN=C.maps[C.maps.length-1],ENok=!C.soon&&!!(save.fin&&save.fin[FIN]),RB=!!sel.reb&&rebUnl();if(!RB)sel.reb=false;else sel.endless=false;const EN=!!sel.endless&&ENok;if(!EN)sel.endless=false;else sel.map=FIN;
   const NK=sel.nm,done=C.maps.filter(m=>nmWin(m,NK)).length,open=mapOpenAt(C.maps[0],NK);
   box.style.setProperty('--chc',C.col);
-  let h='<div class="chbar"><button class="btn alt sm" id="chPrev"'+(chSel?'':' disabled')+' aria-label="'+_t('Předchozí kapitola')+'">‹</button>'+
+  let h=actHtml()+'<div class="chbar"><button class="btn alt sm" id="chPrev"'+(chSel?'':' disabled')+' aria-label="'+_t('Předchozí kapitola')+'">‹</button>'+
     '<div class="chh"><small>'+_t('KAPITOLA ')+ROMAN_CH[chSel]+'</small><h3>'+C.name+'</h3>'+(EN?'':RB?'<span class="mt">'+_t('Znovuzrození')+(save.rebN?' · '+save.rebN+'×':'')+'</span>':'<span class="mt">'+(NK?_t('Pokořené na ')+NM_SHORT[NK]+': ':_t('Pokořené mapy')+' ')+done+' / '+C.maps.length+'</span>')+'</div>'+
     '<button class="btn alt sm" id="chNext"'+(chSel<CHAPTERS.length-1?'':' disabled')+' aria-label="'+_t('Další kapitola')+'">›</button></div>';
   if(!C.soon){h+='<div class="nmtabs">';for(let k=0;k<=NM_MAX;k++){const ok=nmChapterOpen(C,k);h+='<button data-k="'+k+'" class="'+(k===NK&&!EN&&!RB?'on':'')+(ok?'':' lk')+'">'+NM_SHORT[k]+'</button>';}
@@ -7310,6 +7565,7 @@ function renderCampaign(){
     const nc=setChN(sid);if(nc){const b2=document.createElement('button');b2.className='card mnode tre ready';
       b2.innerHTML='<span class="tre-rb">'+_t('PŘIPRAVENO')+(nc>1?' ×'+nc:'')+'</span><div class="tre-ic"><img alt="" src="'+dataUrl(SPR.icon.chest_gold)+'"></div><div><h3>'+_t('Truhla setu')+'</h3><small>'+_t('Z finále. Otevři ji a vylosuj si kus setu ')+S.name+'.</small></div>';
       b2.addEventListener('click',()=>{sfx('ui');openSetChest(sid,$('#selPop'),()=>renderSelect());});path.appendChild(b2);}}
+  box.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const i=+b.dataset.act;if(i===actOf(chSel))return;actGo(i);sfx('ui');renderCampaign();});
   $('#chPrev').onclick=()=>{if(chSel>0){chSel--;sfx('ui');renderCampaign();}};
   $('#chNext').onclick=()=>{if(chSel<CHAPTERS.length-1){chSel++;sfx('ui');renderCampaign();}};
 }
@@ -8129,7 +8385,24 @@ LEGS.vheart={slot:'boots',fin:'nicota',name:_t('Kroky nicoty'),desc:_t('Každé 
 LEGS.fpen={slot:'ring',fin:'kolebka',name:_t('Fénixovo pero'),desc:_t('Jednou za běh tě místo smrti vzkřísí: vstaneš se 40 % zdraví v ohnivém výbuchu.'),hint:_t('Leží v Kolébce slunce, jen pro odvážné (NM III+)…')};
 LEGS.midas={slot:'gloves',fin:'dvur',name:_t('Midasova rukavice'),desc:_t('Každý dvanáctý nepřítel, kterého zabiješ, zezlátne a vybuchne zlatým výbuchem.'),hint:_t('Leží na Zlatém dvoře, jen pro odvážné (NM III+)…')};
 LEGS.crown7={slot:'helm',fin:'korunace',name:_t('Koruna sedmi střepů'),desc:_t('Každé dva takty z ní vyletí sedm střepů do sedmi nejbližších nepřátel, každý v barvě jedné kapitoly.'),hint:_t('Leží v srdci Korunovaného slunce, jen pro odvážné (NM III+)…')};
-const LEG_IDS=Object.keys(LEGS),FIN_LEG={trun:'skull',brana:'sphinx',srdce:'mheart',zima:'wheart',paluba:'kheart',zatmeni:'eheart',nicota:'vheart',kolebka:'fpen',dvur:'midas',korunace:'crown7'};
+LEGS.sbag={slot:'ring',fin:'ukolebavka',name:_t('Písečníkův váček'),desc:_t('Každých osm taktů rozpráší ospalý písek: všichni nepřátelé do velké vzdálenosti od tebe usnou na takt a půl (bossy ne).'),hint:_t('Leží v Ukolébavce, jen pro odvážné (NM III+)…')};
+// 13e Relikvie (akt II): jedna z každého bosse aktu II, padne při první výhře nad ním. Nemá čísla, má jedno pravidlo vázané na rytmus.
+// Nasazená relikvie = vlajka st.lg['r_'+id] (jako legendárky, takže projde i do co-opu). Slot ve Vybavení se ukáže s první relikvií.
+const RELICS={
+ wlamp:{boss:'watchman',name:_t('Hlídačova lucerna'),desc:_t('Na první dobu každého druhého taktu vystřelí světlo do nejbližšího nepřítele.'),
+  pal:{k:'#3a3440',y:'#ffb060',Y:'#ffd27a',w:'#fff6c8'},rows:['.....kk.....','....k..k....','...kkkkkk...','...kyyyyk...','..kyYYYYyk..','..kyYwwYyk..','..kyYwwYyk..','..kyYYYYyk..','...kyyyyk...','...kkkkkk...','....kkkk....','............']},
+ bell:{boss:'ramcount',name:_t('Beraní zvonec'),desc:_t('Každý třetí takt běháš celý takt o 25 % rychleji.'),
+  pal:{k:'#8a6214',y:'#e0b030',Y:'#ffe27a',r:'#c84a3a'},rows:['............','.....kk.....','....kyyk....','...kyYYyk...','...kyYYyk...','..kyYYYYyk..','..kyYYYYyk..','.kyYYYYYYyk.','.kkkkkkkkkk.','.....rr.....','............','............']},
+ pillow:{boss:'pillowq',name:_t('Polštář'),desc:_t('Každé čtyři takty tě jednou ochrání před zásahem.'),
+  pal:{p:'#c86a90',P:'#ffb0d0',W:'#ffffff'},rows:['............','............','.pp......pp.','.pPppppppPp.','.pPPPPPPPPp.','.pPPPWWPPPp.','.pPPPWWPPPp.','.pPPPPPPPPp.','.pPppppppPp.','.pp......pp.','............','............']},
+ ncap:{boss:'sleepwalk',name:_t('Náměsíčná čepice'),desc:_t('Když tě něco zasáhne, uspí všechny nepřátele kolem tebe na takt. Jednou za osm taktů.'),
+  pal:{b:'#3a4aa0',y:'#ffe58a',w:'#f0e8ff'},rows:['..........w.','.........ww.','........bb..','.......bbb..','......bbbb..','.....bbbbb..','....bbbbbb..','...bbbybbb..','..bbbbbbbb..','.wwwwwwwwww.','.wwwwwwwwww.','............']},
+ hglass:{boss:'sandman',name:_t('Přesýpací hodiny'),desc:_t('Na první dobu každého osmého taktu zpomalí všechny nepřátele kolem tebe na jeden takt.'),
+  pal:{k:'#6a4a2a',g:'#c8e8ff',y:'#e8c890'},rows:['.kkkkkkkkkk.','..gggggggg..','..gyyyyyyg..','...gyyyyg...','....gyyg....','.....gg.....','....g..g....','....g.yg....','...g.yyyg...','..gyyyyyyg..','..gggggggg..','.kkkkkkkkkk.']}};
+const REL_OF_BOSS={};for(const k in RELICS)REL_OF_BOSS[RELICS[k].boss]=k;
+const relSprC={};function relSpr(id){return relSprC[id]||(relSprC[id]=buildSprite(RELICS[id].rows,{mirror:false,pal:RELICS[id].pal}));}
+const relOwned=()=>Object.keys(RELICS).filter(k=>save.rel&&save.rel[k]);
+const LEG_IDS=Object.keys(LEGS),FIN_LEG={trun:'skull',brana:'sphinx',srdce:'mheart',zima:'wheart',paluba:'kheart',zatmeni:'eheart',nicota:'vheart',kolebka:'fpen',dvur:'midas',korunace:'crown7',ukolebavka:'sbag'};
 // chapter sets: 4 pieces with fixed epic-level stats; drop from the chapter finale (with pity) and one comes from the chapter treasure.
 // 2 pieces = a bonus, 4 pieces = a unique ability on the beat. Flags go into heroBonus().lg, so they reach run stats and co-op like legendaries.
 const SETS={
@@ -8161,6 +8434,9 @@ SETS.dawn={ch:'c8',fin:'kolebka',col:'#f6c744',name:_t('Roucho úsvitu'),slots:[
 SETS.gold={ch:'c9',fin:'dvur',col:'#e0b030',name:_t('Šat zlatého dvora'),slots:['armor','ring','helm','boots'],
   pieces:{armor:{name:_t('Dvorní kabátec'),st:['hp','armor','regen']},ring:{name:_t('Pečetní prsten'),st:['crit','dmg','xp']},helm:{name:_t('Zlatá maska'),st:['hp','armor','crit']},boots:{name:_t('Střevíce z brokátu'),st:['spd','hp','dmg']}},
   b2:_t('Zlato z běhu +10 % a poškození +6 %.'),b4n:_t('Zlatý déšť'),b4:_t('Na první dobu každého druhého taktu dopadne zlatý déšť na čtyři nejbližší nepřátele a zraní je.')};
+SETS.dream={ch:'c11',fin:'ukolebavka',col:'#ffb0d0',name:_t('Pyžamo snílka'),slots:['helm','armor','boots','amulet'],
+  pieces:{helm:{name:_t('Noční čepice'),st:['hp','crit','regen']},armor:{name:_t('Hvězdné pyžamo'),st:['hp','armor','regen']},boots:{name:_t('Plyšové bačkory'),st:['spd','hp','dmg']},amulet:{name:_t('Snový přívěsek'),st:['dmg','crit','xp']}},
+  b2:_t('Zdraví +8 % a poškození +6 %.'),b4n:_t('Ukolébavka'),b4:_t('Na první dobu každého čtvrtého taktu uspí všechny nepřátele kolem tebe na jeden takt (bossy ne). Spícího probudí až rána.')};
 SETS.crown={ch:'c10',fin:'korunace',col:'#fff2b0',name:_t('Zbroj padlé hvězdy'),six:1,slots:['helm','armor','amulet','ring','boots','gloves'],
   pieces:{helm:{name:_t('Přilba úsvitu'),st:['hp','armor','crit']},armor:{name:_t('Hvězdný krunýř'),st:['hp','armor','regen']},amulet:{name:_t('Srdce hvězdy'),st:['dmg','crit','fuse']},ring:{name:_t('Prsten sedmi světel'),st:['crit','cd','xp']},boots:{name:_t('Boty ze světla'),st:['spd','dodge','hp']},gloves:{name:_t('Rukavice kováře hvězd'),st:['dmg','cd','crit']}},
   b2:_t('Poškození +8 % a zdraví +8 %.'),b4n:_t('Sedm světel'),b4:_t('Na první dobu každého druhého taktu z tebe vyrazí sedm paprsků v barvách střepů a zraní nepřátele, kterých se dotknou.'),
@@ -8229,6 +8505,7 @@ const TALENTS={knight:[[5,_t('Brnění +1')],[10,_t('Rotující čepele: +1 čep
   astro:[[5,_t('Kritický zásah +5 %')],[10,_t('Souhvězdí: +1 hvězda')],[15,_t('Ultimátky +15 %')],[20,_t('Hvězdy se spojí dvakrát za takt')]],
   nyx:[[5,_t('Úhyb +4 %')],[10,_t('Černá díra: dosah +8')],[15,_t('Poškození +10 %')],[20,_t('Černá díra vybuchne silněji')]],
   reva:[[5,_t('Zdraví +10 %')],[10,_t('Šlahouny: +1 šlahoun')],[15,_t('Poškození +10 %')],[20,_t('Šlahouny drží o 40 % déle')]],
+  luna:[[5,_t('Rychlost útoků +10 %')],[10,_t('Bubliny: +1 bublina')],[15,_t('Poškození +10 %')],[20,_t('Z padlého snílka vyletí dvě bubliny')]],
   paladin:[[5,_t('Zdraví +10 %')],[10,_t('Světelné kopí: +1 kopí')],[15,_t('Požehnání každé 4 takty')],[20,_t('Kopí na konci vybuchne světlem')]]};
 const DAILY_MOD_IC={fast:'haste',glass:'power',horde:'skull',noheal:'heart'};
 const DAILY_MODS=[{id:'fast',name:_t('Zběsilí'),desc:_t('Nepřátelé jsou o 30 % rychlejší.')},{id:'glass',name:_t('Skleněný kanón'),desc:_t('Dáváš +50 % poškození, ale máš poloviční zdraví.')},
@@ -8259,26 +8536,28 @@ function addItem(it){save.inv.push(it);if(it.lg)save.codex.l[it.lg]=true;if(it.s
 function heroBonus(h){
   const B={hp:0,hpPct:0,armor:0,regen:0,dmg:0,crit:0,fuse:0,cd:0,spd:0,mag:0,xp:0,gold:0,dodge:0,tdmg:0,tcost:0,thp:0,tmax:0,lg:{},tal:{},af:{},rn:{}};
   const eq=(save.eq&&save.eq[h])||{};
+  if(awkOn(h))B.lg['awk_'+h]=1;
+  {const rq=save.rq&&save.rq[h];if(rq&&RELICS[rq]&&save.rel&&save.rel[rq])B.lg['r_'+rq]=1;}
   const sc={};for(const s of SLOT_IDS){const it=eq[s]&&itemById(eq[s]);if(!it)continue;const S=itemStats(it);for(const k in S)B[k]+=S[k];if(it.lg)B.lg[it.lg]=1;if(it.af&&AFX[it.af])B.af[it.af]=(B.af[it.af]||0)+afVal(it);if(it.set)sc[it.set]=(sc[it.set]||0)+1;if(it.rn&&featOn('runes'))runeBonus(B,it);}
   runeApply(B);
-  if(sc.star>=2){B.crit+=.06;B.fuse+=.10;}if(sc.star>=4)B.lg.sst4=1;if(sc.void>=2){B.dodge+=.05;B.dmg+=.06;}if(sc.void>=4)B.lg.sv4=1;if(sc.dawn>=2){B.regen+=.5;B.hpPct+=.06;}if(sc.dawn>=4)B.lg.sd4=1;if(sc.gold>=2){B.gold+=.10;B.dmg+=.06;}if(sc.gold>=4)B.lg.sg4=1;if(sc.crown>=2){B.dmg+=.08;B.hpPct+=.08;}if(sc.crown>=4)B.lg.sc4=1;if(sc.crown>=6){B.lg.sc6=1;B.fuse+=.15;}if(sc.bone>=2){B.hpPct+=.10;B.lg.sb2=1;}if(sc.bone>=4)B.lg.sb4=1;if(sc.sun>=2){B.cd+=.08;B.spd+=.06;}if(sc.sun>=4)B.lg.ss4=1;if(sc.forge>=2){B.dmg+=.10;B.armor+=1;}if(sc.forge>=4)B.lg.sf4=1;if(sc.frost>=2){B.hpPct+=.10;B.lg.sfr2=1;}if(sc.frost>=4)B.lg.sfr4=1;if(sc.tide>=2){B.spd+=.08;B.mag+=.15;}if(sc.tide>=4)B.lg.st4=1;if(sc.tide>=6){B.lg.st6=1;B.dmg+=.10;B.hpPct+=.10;}B.sets=sc;
+  if(sc.star>=2){B.crit+=.06;B.fuse+=.10;}if(sc.star>=4)B.lg.sst4=1;if(sc.void>=2){B.dodge+=.05;B.dmg+=.06;}if(sc.void>=4)B.lg.sv4=1;if(sc.dawn>=2){B.regen+=.5;B.hpPct+=.06;}if(sc.dawn>=4)B.lg.sd4=1;if(sc.gold>=2){B.gold+=.10;B.dmg+=.06;}if(sc.gold>=4)B.lg.sg4=1;if(sc.dream>=2){B.hpPct+=.08;B.dmg+=.06;}if(sc.dream>=4)B.lg.sdr4=1;if(sc.crown>=2){B.dmg+=.08;B.hpPct+=.08;}if(sc.crown>=4)B.lg.sc4=1;if(sc.crown>=6){B.lg.sc6=1;B.fuse+=.15;}if(sc.bone>=2){B.hpPct+=.10;B.lg.sb2=1;}if(sc.bone>=4)B.lg.sb4=1;if(sc.sun>=2){B.cd+=.08;B.spd+=.06;}if(sc.sun>=4)B.lg.ss4=1;if(sc.forge>=2){B.dmg+=.10;B.armor+=1;}if(sc.forge>=4)B.lg.sf4=1;if(sc.frost>=2){B.hpPct+=.10;B.lg.sfr2=1;}if(sc.frost>=4)B.lg.sfr4=1;if(sc.tide>=2){B.spd+=.08;B.mag+=.15;}if(sc.tide>=4)B.lg.st4=1;if(sc.tide>=6){B.lg.st6=1;B.dmg+=.10;B.hpPct+=.10;}B.sets=sc;
   const L=heroLv(h),L1=Math.min(L,20)-1,L2=Math.max(0,L-20),pr=heroPr(h)*PR_PCT;B.hpPct+=.02*L1+.01*L2+pr+ash()*ASH_ST;B.dmg+=.02*L1+.01*L2+pr+ash()*ASH_ST;B.xp+=ash()*ASH_GX;B.gold+=ash()*ASH_GX;
   const TO=featOn('talents');
   for(const t of TAL_TIERS){if(!TO||L<t)continue;const c=heroTal(h,t);if(c<0)continue;const id=TAL_CH[t][c].id;B.tal[id]=1;
     if(id==='atk')B.dmg+=.08;else if(id==='def'){B.hpPct+=.12;B.armor+=1;}else if(id==='crit')B.crit+=.06;else if(id==='rate')B.cd+=.08;
     else if(id==='hunt'){B.spd+=.06;B.mag+=.25;}else if(id==='fuse')B.fuse+=.15;else if(id==='tough'){B.regen+=.5;B.dodge+=.04;}}
-  const pre={knight:'k',mage:'m',archer:'a',builder:'b',bard:'d',smith:'s',shaman:'h',sailor:'n',astro:'z',warlord:'w',tamer:'t',nyx:'y',reva:'v',paladin:'l'}[h]||'x';if(TO)for(const t of [5,10,15,20])if(L>=t)B.tal[pre+t]=1;
+  const pre={knight:'k',mage:'m',archer:'a',builder:'b',bard:'d',smith:'s',shaman:'h',sailor:'n',astro:'z',warlord:'w',tamer:'t',nyx:'y',reva:'v',paladin:'l',luna:'o'}[h]||'x';if(TO)for(const t of [5,10,15,20])if(L>=t)B.tal[pre+t]=1;
   const T=B.tal;if(T.w5)B.dmg+=.05;if(T.w15)B.cd+=.10;if(T.w20)B.dmg+=.10;B.petd=(T.t5?.15:0)+(T.t20?.25:0);B.petr=T.t10?.15:0;B.petp=T.t15?.20:0;if(T.k5)B.armor+=1;if(T.k15)B.hpPct+=.15;if(T.m5)B.crit+=.05;if(T.m15)B.dmg+=.10;if(T.m20)B.fuse+=.20;if(T.a5)B.spd+=.05;
   if(T.b5)B.tcost+=.10;if(T.b15)B.thp+=.30;if(T.b20)B.tmax+=1;if(T.d15)B.cd+=.10;
-  if(T.s5)B.armor+=1;if(T.s15)B.hpPct+=.15;if(T.h5)B.mag+=.20;if(T.h15)B.dmg+=.10;if(T.n5)B.spd+=.05;if(T.n15)B.cd+=.10;if(T.z5)B.crit+=.05;if(T.z15)B.fuse+=.15;if(T.y5)B.dodge+=.04;if(T.y15)B.dmg+=.10;if(T.v5)B.hpPct+=.10;if(T.v15)B.dmg+=.10;if(T.l5)B.hpPct+=.10;
-  if(h==='shaman')B.mag+=.20;if(h==='astro')B.fuse+=.15;if(h==='nyx')B.dodge+=.08;if(h==='reva')B.regen+=.4;if(h==='paladin')B.lg.bless=1;
+  if(T.s5)B.armor+=1;if(T.s15)B.hpPct+=.15;if(T.h5)B.mag+=.20;if(T.h15)B.dmg+=.10;if(T.n5)B.spd+=.05;if(T.n15)B.cd+=.10;if(T.z5)B.crit+=.05;if(T.z15)B.fuse+=.15;if(T.y5)B.dodge+=.04;if(T.y15)B.dmg+=.10;if(T.v5)B.hpPct+=.10;if(T.v15)B.dmg+=.10;if(T.l5)B.hpPct+=.10;if(T.o5)B.cd+=.10;if(T.o15)B.dmg+=.10;if(T.o20)B.lg.dchain2=1;
+  if(h==='shaman')B.mag+=.20;if(h==='astro')B.fuse+=.15;if(h==='nyx')B.dodge+=.08;if(h==='reva')B.regen+=.4;if(h==='paladin')B.lg.bless=1;if(h==='luna')B.lg.dchain=1;
   skyApply(B);
   return B;}
 // talents that change a starting weapon
 function talentW(id){const T=(st&&st.tal)||{};const o={};
   if(T.wpn&&run&&HEROES[run.heroId]&&HEROES[run.heroId].start===id&&WEAPONS[id].lv[0].dmg)o.dmg=Math.max(1,Math.round(WEAPONS[id].lv[0].dmg*.3));
   if(T.s10&&id==='hammer')o.rad=8;if(T.s20&&id==='hammer')o.n=1;if(T.h10&&id==='icicle')o.n=2;if(T.h20&&id==='icicle')o.frz=.5;if(T.n10&&id==='anchor')o.rad=10;if(T.n20&&id==='anchor')o.n=1;if(T.z10&&id==='stars')o.n=1;if(T.z20&&id==='stars')o.bt=1;if(T.y10&&id==='voidorb')o.rad=8;if(T.y20&&id==='voidorb')o.boom=24;if(T.v10&&id==='vines')o.n=1;if(T.v20&&id==='vines')o.pin=.4;
-  if(T.l10&&id==='sunspear')o.n=1;if(T.l20&&id==='sunspear')o.boom=1;
+  if(T.l10&&id==='sunspear')o.n=1;if(T.o10&&id==='dreambub')o.n=1;if(T.l20&&id==='sunspear')o.boom=1;
   if(T.k10&&id==='blade')o.n=1;if(T.d10&&id==='note')o.n=1;if(T.m10&&id==='bolt')o.n=1;if(T.a10&&id==='arrows')o.n=2;if(T.a15&&id==='arrows')o.pierce=1;
   return Object.keys(o).length?o:null;}
 function wP(id,w){const P=WEAPONS[id].lv[w.lv-1];if(!w.xn)return P;if(w._pl===w.lv&&w._p)return w._p;const o=Object.assign({},P);for(const k in w.xn)o[k]=(o[k]||0)+w.xn[k];w._pl=w.lv;w._p=o;return o;}
@@ -8385,6 +8664,8 @@ function runRewards(won){
   if(won&&R.nm>0){const k=Math.min(NM_MAX,R.nm);save.nmw=save.nmw||{};nmFirst=!save.nmw[k+'|'+R.mapId]&&!(save.nmE&&save.nmE[k+'|'+R.mapId]);save.nmw[k+'|'+R.mapId]=1;if(nmFirst&&k>=3&&R.map.boss)out.av='b:'+R.map.boss;
     if(nmFirst&&save.inv.length<INV_MAX){const it=makeItem(ECON.nmItem[k]);addItem(it);out.item=it;}
     if(R.map.boss&&!R.coop&&!R.trial){const rk=runeDrop('boss',{nm:R.nm});if(rk)out.rune=rk;}}
+  if(won&&!R.trial&&!R.coop&&AWAKE[R.heroId]&&AWAKE[R.heroId].at===R.mapId&&!(save.awk&&save.awk[R.heroId])){save.awk=save.awk||{};save.awk[R.heroId]=1;out.awk=R.heroId;}
+  if(won&&!R.trial&&R.map.boss){const rid=REL_OF_BOSS[R.map.boss];if(rid&&!(save.rel&&save.rel[rid])){save.rel=save.rel||{};save.rel[rid]=1;out.rel=rid;}}
   if(won&&R.mapId==='korunace'&&!R.trial&&!save.heroes.paladin)save.heroes.paladin=true; // 11p: the Paladin joins you for beating Aurel
   if(won&&fin&&!R.trial){save.fin=save.fin||{};if(!save.fin[R.mapId]){save.fin[R.mapId]=1;if(STORY[R.mapId])save.storyNew=R.mapId;const it=makeItem(rollRarity(ECON.chests[2]));addItem(it);out.fin=it;}
     const lg=FIN_LEG[R.mapId];if(lg&&(R.nm||0)>=3&&Math.random()<.25){const it=makeItem(4,null,null,lg);addItem(it);out.leg=it;}
@@ -8591,7 +8872,7 @@ function skyTap(ev){const cv=$('#skyCv'),r=cv.getBoundingClientRect(),x=(ev.clie
 
 // ----- 09i: the Fallen Star story — in the last phase of a chapter finale the next chapter seeps in, then a "Cesta dál" card -----
 const BRIDGE={trun:{k:'sun',line:_t('Z Morvanovy lebky sálá žár pouštního slunce…')},brana:{k:'magma',line:_t('Pod Bránou slunce se probouzí žár hor…')},
-  srdce:{k:'snow',line:_t('Srdce hory chladne, do jeskyně začíná sněžit…')},zima:{k:'thaw',line:_t('Ledový trůn taje, voda stoupá…')},paluba:{k:'stars',line:_t('Z roztržené oblohy padají hvězdy…')},zatmeni:{k:'void',line:_t('Za měsícem se otevírá Prázdnota…')},nicota:{k:'dawn',line:_t('Z nicoty se rodí nové slunce…')},kolebka:{k:'gild',line:_t('Slunce otevírá oko…')},dvur:{k:'stairs',line:_t('Ze dvora stoupá schodiště ze světla…')}};
+  srdce:{k:'snow',line:_t('Srdce hory chladne, do jeskyně začíná sněžit…')},zima:{k:'thaw',line:_t('Ledový trůn taje, voda stoupá…')},paluba:{k:'stars',line:_t('Z roztržené oblohy padají hvězdy…')},zatmeni:{k:'void',line:_t('Za měsícem se otevírá Prázdnota…')},nicota:{k:'dawn',line:_t('Z nicoty se rodí nové slunce…')},ukolebavka:{k:'void',line:_t('Pod snem začíná tma…')},kolebka:{k:'gild',line:_t('Slunce otevírá oko…')},dvur:{k:'stairs',line:_t('Ze dvora stoupá schodiště ze světla…')}};
 const STORY={prolog:_t('Hvězda nad světem se rozbila a její střepy popadaly do sedmi říší. Rána tě probudila ve staré kryptě. Střepy teď drží tyrani. Jdi si pro ně.'),
   trun:_t('Z Morvanovy lebky vypadl první střep hvězdy. Je v něm vyryté drobné zlaté oko. Další střep leží na jihu, v poušti.'),
   brana:_t('Sfinga padla a z jejího oka vypadl druhý střep. Nechala ti poslední hádanku: „Kdo sbírá střepy, ale ne pro sebe?“ Pod propadlou branou stoupá žár hor.'),
@@ -8601,6 +8882,7 @@ const STORY={prolog:_t('Hvězda nad světem se rozbila a její střepy popadaly 
   zatmeni:_t('Zatmění se rozpadlo v prach a nechalo šestý střep. Na mapě oblohy tvoří místa, kam střepy dopadly, tvar oka. Za měsícem zeje díra do Prázdnoty.'),
   nicota:_t('Nicota se zhroutila a pustila sedmý střep. Zašeptala: „Neneseš je sobě…“ Vtom se ti všech sedm vytrhlo z rukou a vzlétlo. Na nebi z nich někdo kuje nové slunce.'),
   kolebka:_t('Fénix shořel a už nevstal. Slunce nad zahradou se otevřelo jako obrovské zlaté oko. Kam pohlédne, tam všechno zlátne. Na obzoru se třpytí město, které zezlátlo celé.'),
+  ukolebavka:_t('Písečník padl a jeho písek se rozsypal po celém snu. Sen pod tebou ztmavl: tady končí mělký spánek a začínají Spáčovy strachy. Dolů vedou schody do tmy.'),
   dvur:_t('Herold padl a jeho poslední slovo znělo celým městem: Aurel. Strážce hvězdy, který ji sám rozbil. Sedm střepů jsi celou dobu nosil jemu. Schodiště ze světla vede přímo do slunce.'),
   korunace:_t('Aurel padl a hvězda se vrátila na oblohu. Poprvé je zase noc. Stihl ale zašeptat: „Hlupáku. Ta hvězda držela ve spánku JEHO.“ Hluboko pod světem se něco pohnulo.')};
 function bridgeDraw(g,ox,oy){const B=BRIDGE[run.mapId],e=run.boss;if(!B||!run.map.finale)return;
@@ -8896,6 +9178,14 @@ const CMX=(()=>{
    ov(g,s,x,y,w,h){caption(g,x+16,y+h-42,_t('Střepy tvoří na nebi oko.'),(s-2.3)/1);}}),
   next:6,road:_t('Za měsícem zeje Prázdnota.'),
   sc:{sky:['#04030a','#0c0820','#1a1040'],stars:70,sun:[290,60,22,['#c8c4d8','#e8e4f0']],bands:[[150,4,'#0e0a1e',4],[190,8,'#08060f',10]],rim:'#c8b0ff'}});
+ C.ukolebavka=fin({st:'void',boss:{id:'sandman',bg:mapBg('ukolebavka','#120a28',.5),acc:'#ffe58a',word:_t('PUF!'),line:_t('Spi… sladce…'),pal:['#2a1c4a','#6a4a9a','#ffe58a']},
+  mid:pts=>({pts,st:'void',from:[24,0],draw(g,s,w,h){grad(g,0,0,w,h,['#ffd8f0','#8a6ac8','#2a1c4a','#05040a']);
+    for(let i=0;i<7;i++){const y=h*.45+i*14,x0=w/2-60+i*6,x1=w/2+60-i*6;g.fillStyle=i%2?'#3a2a5a':'#4a3a6a';g.fillRect(x0,y,x1-x0,8);g.fillStyle='#8a6ac8';g.fillRect(x0,y,x1-x0,1);}
+    const hs=HERO();spr(g,hs,w/2-hs.c.width*1.5,h*.45-hs.c.height*3,3);
+    for(let i=0;i<22;i++){const t=(s*.4+i/22)%1;g.fillStyle=i%3?'#e8c890':'#fff4c8';g.fillRect(12+((i*53)%(w-24)),t*h,2,2);}},
+   ov(g,s,x,y,w,h){caption(g,x+16,y+30,_t('Písek se rozsypal. Dolů vedou schody.'),(s-1.6)/1);}}),
+  tag:_t('Kapitola XII · připravujeme'),road:_t('Pod snem začínají strachy.'),
+  sc:{sky:['#05040a','#1a1030','#3a2058','#6a4a9a'],sun:[300,60,12,['#ffe9a8','#fffbe0']],bands:[[150,6,'#1a1030',6],[186,10,'#0a0818',14]],fx:'embers',rim:'#ffb0d0'}});
  C.nicota=fin({st:'void',boss:{id:'nothing',bg:(g,s,w,h)=>{grad(g,0,0,w,h,['#000000','#0a0418','#1a0a30']);},acc:'#b07aff',word:_t('FFFT'),line:_t('Neneseš je sobě…'),pal:['#1a0a30','#3a2a6a','#8a6ad0']},
   mid:pts=>({pts,st:'void',from:[24,0],draw(g,s,w,h){grad(g,0,0,w,h,['#0a0418','#1a0a30','#2a1440']);
     const hs=HERO();spr(g,hs,w/2-hs.c.width*1.5,h-hs.c.height*3-6,3);
@@ -8996,9 +9286,9 @@ function storyShow(mp){if(mp==='korunace')return actEndShow(mp);const C=CH_OF[mp
 // 11p: the end of act I – the story, the Paladin who joins you, and a teaser of act II
 function actEndShow(mp,noComic){if(!noComic&&CMX.play(mp,()=>actEndShow(mp,true)))return;let pop=$('#featPop');if(!pop){pop=document.createElement('div');pop.id='featPop';pop.className='featpop';document.body.appendChild(pop);}
   pop.innerHTML='<div class="fc story"><div class="fc-rays"></div><small>'+_t('KONEC AKTU I')+'</small><img class="th" alt="" src="'+qMapImg(mp)+'"><h3>'+_t('Padlá hvězda')+'</h3><p>'+STORY[mp]+'</p>'+
-    '<p class="fc-l">'+_t('Z Aurelova prvního rytíře opadlo zlato. Přidal se k tobě')+' <b>'+HEROES.paladin.name+'</b>. '+_t('Akt II · Spáč · připravujeme.')+'</p><div class="fc-b"><button class="btn" id="fcOk">'+_t('Pokračovat')+'</button></div></div>';
+    '<p class="fc-l">'+_t('Z Aurelova prvního rytíře opadlo zlato. Přidal se k tobě')+' <b>'+HEROES.paladin.name+'</b>. '+_t('Akt II · Spáč začíná: kapitola XI Mělký sen.')+'</p><div class="fc-b"><button class="btn" id="fcOk">'+_t('Pokračovat')+'</button></div></div>';
   pop.hidden=false;pop.classList.remove('in');void pop.offsetWidth;pop.classList.add('in');sfx('win');
-  $('#fcOk').onclick=()=>{sfx('ui');pop.hidden=true;if(heroOwned('paladin'))setTimeout(()=>heroCelebrate('paladin'),250);else setTimeout(featShow,250);};}
+  $('#fcOk').onclick=()=>{sfx('ui');pop.hidden=true;if(CHAPTERS[10]){sel.map=CHAPTERS[10].maps[0];sel.nm=0;sel.picked=1;chSel=null;}if(heroOwned('paladin'))setTimeout(()=>heroCelebrate('paladin'),250);else setTimeout(featShow,250);};}
 function featUi(){featInit();{const b=$('#mSky');if(b){b.hidden=!featOn('sky');if(!b.hidden&&SPR.icon.star)$('#icSky').src=dataUrl(SPR.icon.star);}}if(!featUi.rn){featUi.rn=1;RUNE_IDS.forEach(runeIcon);}if(!featUi.img){featUi.img=1;document.documentElement.style.setProperty('--lockimg','url('+dataUrl(SPR.icon.lock)+')');}const L=[['#mHero','gear'],['#mChest','gear'],['#mForge','forge'],['#mQuest','quests']];
   for(const [sel2,id] of L){const b=$(sel2);if(b)b.classList.toggle('flock',!featOn(id));}
   document.querySelectorAll('.sectabs [data-to=towers]').forEach(b=>b.classList.toggle('flock',!featOn('arsenal')));
@@ -9085,13 +9375,16 @@ const ITEM_ART={
  crown_armor:{pal:{a:'#f0e8d8',b:'#a89878',y:'#ffd040'},rows:['......','.aa...','aaaa.y','aaaaaa','aaya.a','.aaaaa','.aaaya','.aaaaa','.ayaaa','.bbbbb','......','......']},
  crown_amulet:{pal:{c:'#ffd040',k:'#8a6214',y:'#fff2b0',w:'#ffffff',s:'#ff6a1a'},rows:['..c...','...c..','....c.','.....c','....kk','...kyy','...kyw','...kyy','...kss','....kk','......','......']},
  crown_ring:{pal:{a:'#ffd040',b:'#a8781a',k:'#8a1a10',y:'#fff2b0',w:'#ffffff'},rows:['....aa','...akk','...kyy','...kyw','...kyy','..bkkk','.ab...','.a....','.a....','.b....','..bbbb','......']},
+ dream_helm:{pal:{a:'#3a4aa0',b:'#24306a',y:'#ffe58a',w:'#f0e8ff'},rows:['.....w','....ww','...aaa','..aaaa','.aaaya','.aaaaa','.aaaaa','.aayaa','wwwwww','.wwwww','......','......']},
+ dream_armor:{pal:{a:'#9a8ae0',b:'#6a5ab0',y:'#ffe58a',w:'#f0e8ff'},rows:['......','.aa...','aaaa.w','aaaaaa','awaa.a','.aaaaa','.aawaa','.aaaaa','.awaaa','.bbbbb','......','......']},
+ dream_amulet:{pal:{c:'#c8a070',k:'#8a6a4a',y:'#ffe58a',w:'#f0e8ff',p:'#ffb0d0'},rows:['..c...','...c..','....c.','.....c','....kk','...kwk','...kwy','...kwk','...kkk','....pp','....p.','......']},
  sun_ring:{pal:{a:'#f6c744',c:'#c28a10',r:'#ff7a3a',y:'#fff0a0'},rows:['...r.r','....rr','...ryy','..rryy','...ryy','..aarr','.ca...','.a....','.a....','.c....','..cccc','......']}};
 {const BR=['............','...cccccc...','...aaaaab...','...aaaaab...','...aaaaab...','...aaaaab...','...aaaaabb..','...aaaaaaab.','..aaaaaaaaab','..aagaaaaaab','..bbbbbbbbbb','............'],
   GR=['.....a.a....','...a.a.a.a..','...a.a.a.a..','...aaaaaaa..','.a.aaaaaaa..','.aaaaaaaaa..','..aaaaaaab..','...aaaaaab..','...ccccccc..','...ccgcccc..','...bbbbbbb..','............'];
  const art=(rows,a,b,c)=>({full:1,pal:{a,b,c},rows});
  Object.assign(ITEM_ART,{sun_boots:art(BR,'#e8c070','#a8783a','#f6c744'),sun_gloves:art(GR,'#e8dcc0','#a89878','#2a5ab8'),
   forge_gloves:art(GR,'#8a5a3a','#4a2e1e','#e8702c'),forge_boots:art(BR,'#6a6a78','#3a3a48','#e8702c'),
-  frost_gloves:art(GR,'#bfeaff','#5a8ad8','#8af0ff'),tide_boots:art(BR,'#2a3a5a','#141c2e','#5ae0d0'),tide_gloves:art(GR,'#8a6a4a','#4a3a2a','#5ae0d0'),star_boots:art(BR,'#4a3a98','#2a2060','#ffe58a'),void_gloves:art(GR,'#2a3040','#141820','#5af0d8'),dawn_boots:art(BR,'#6a4a2a','#3e2a14','#5aa83a'),dawn_gloves:art(GR,'#3e7a2a','#24481a','#e8f0b0'),gold_boots:art(BR,'#8a1a10','#5a1008','#ffd040'),crown_boots:art(BR,'#f0e8d8','#a89878','#ffd040'),crown_gloves:art(GR,'#e0b030','#8a6214','#fff2b0')});}
+  frost_gloves:art(GR,'#bfeaff','#5a8ad8','#8af0ff'),tide_boots:art(BR,'#2a3a5a','#141c2e','#5ae0d0'),tide_gloves:art(GR,'#8a6a4a','#4a3a2a','#5ae0d0'),star_boots:art(BR,'#4a3a98','#2a2060','#ffe58a'),void_gloves:art(GR,'#2a3040','#141820','#5af0d8'),dawn_boots:art(BR,'#6a4a2a','#3e2a14','#5aa83a'),dawn_gloves:art(GR,'#3e7a2a','#24481a','#e8f0b0'),gold_boots:art(BR,'#8a1a10','#5a1008','#ffd040'),dream_boots:art(BR,'#ff9ac0','#c86a90','#ffffff'),crown_boots:art(BR,'#f0e8d8','#a89878','#ffd040'),crown_gloves:art(GR,'#e0b030','#8a6214','#fff2b0')});}
 // item picture: base items by slot and tier (the gem takes the rarity colour), set pieces have their own art
 function itemSpr(sl,r,set,b){const k=set?set+'_'+sl:b&&ITEM_ART[b]?b:sl+Math.min(3,r),key=k+':'+r;if(itemSprCache[key])return itemSprCache[key];const A=ITEM_ART[k]||ITEM_ART[sl+'0'];
   const rc=RAR[Math.max(1,r)].col;return itemSprCache[key]=buildSprite(A.rows,{mirror:!A.full,pal:set?Object.assign({},A.pal,{g:rc,e:rc}):Object.assign({g:rc},A.pal)});}
@@ -9393,7 +9686,8 @@ function renderHero(){
     (featOn('talents')?'':'<p class="hint">'+_t('Talenty: ')+featLock('talents')+'</p>')+'<div class="tchs"><small class="kh">'+_t('Volba talentu (vyber jeden ze dvou)')+'</small>'+TAL_TIERS.map(t=>{const c=heroTal(h,t),open=L>=t;
       return '<div class="tch'+(open?(c>=0?' on':' ask'):' lock')+'"><b>'+t+'</b>'+TAL_CH[t].map((o,i)=>'<button data-t="'+t+'" data-i="'+i+'" class="'+(c===i?'pick':'')+'"><img alt="" src="'+dataUrl(o.ic==='*'?SPR.icon[HEROES[h].start]:SPR.icon[o.ic])+'"><span><em>'+o.t+'</em>'+(o.ic==='*'?WEAPONS[HEROES[h].start].name+': +30 %':o.d).replace(/ %/g,'\u00a0%')+'</span></button>').join('')+'</div>';}).join('')+'</div>'+
     (L<HERO_MAX?'<div class="hc-up"><div class="costs">'+costHtml(c,1)+'</div><button class="btn sm" id="hUp"'+(canHeroUp(h)?'':' disabled')+_t('>Vylepšit na ')+(L+1)+'</button></div>'+missHint(c):
-      (()=>{const pc=prCost(h),pr=heroPr(h);return '<div class="prs"><img alt="" src="'+dataUrl(SPR.icon.star)+'">'+_t('Prestiž ')+pr+'<small style="color:var(--muted);font-weight:600">'+_t(' · každá +0,5 % zdraví a poškození')+'</small></div><div class="hc-up"><div class="costs">'+costHtml(pc,1)+'</div><button class="btn sm" id="hPr"'+(canPay(pc)?'':' disabled')+'>'+_t('Prestiž +1')+'</button></div>'+missHint(pc);})());
+      (()=>{const pc=prCost(h),pr=heroPr(h);return '<div class="prs"><img alt="" src="'+dataUrl(SPR.icon.star)+'">'+_t('Prestiž ')+pr+'<small style="color:var(--muted);font-weight:600">'+_t(' · každá +0,5 % zdraví a poškození')+'</small></div><div class="hc-up"><div class="costs">'+costHtml(pc,1)+'</div><button class="btn sm" id="hPr"'+(canPay(pc)?'':' disabled')+'>'+_t('Prestiž +1')+'</button></div>'+missHint(pc);})())+awkHtml(h);
+  {const ab=$('#hAwk');if(ab)ab.onclick=()=>{const A=AWAKE[h];if(!canPay(A.cost))return;payC(A.cost);save.awk[h]=2;persist();sfx('level');note(HEROES[h].name+': '+A.name);renderHero();};}
   $('#hLvInfo').onclick=()=>heroLvInfo(h);
   $('#hCard').querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{const a=ACOL.find(x=>x.id===b.dataset.ac);if(!a||L<a.lv)return;save.acol=save.acol||{};if(a.id)save.acol[h]=a.id;else delete save.acol[h];persist();sfx('ui');note(_t('Barva útoků: ')+a.name);renderHero();});
   const up=$('#hUp');if(up)up.onclick=()=>{if(heroUp(h)){{const wid=Object.keys(W_HERO).find(k=>W_HERO[k]===h);if(wid&&heroLv(h)===W_UNL_LV)setTimeout(()=>weaponCelebrate(wid),300);}sfx('level');note(HEROES[h].name+_t(': úroveň ')+heroLv(h)+(TAL_TIERS.includes(heroLv(h))?_t(' · vyber si talent!'):''));renderHero();}};
@@ -9408,6 +9702,10 @@ function renderHero(){
     b.innerHTML=it?'<img alt="" src="'+itIcon(it)+'">'+(it.lv?'<em>+'+it.lv+'</em>':''):'<img class="ghost" alt="" src="'+dataUrl(itemSpr(s,0))+'">';
     b.onclick=()=>{sfx('ui');invFilter=s;renderHero();if(it)openItem(it.u);};sl.appendChild(b);
     if(si===2){const hs=SPR.hero[h],hc=hs.c||hs,n=document.createElement('div');n.className='k-niche';n.dataset.k='niche';n.innerHTML='<img alt="" src="'+dataUrl(hs)+'" style="width:'+hc.width*4+'px;height:'+hc.height*4+'px">';sl.appendChild(n);}});
+  {let rw=$('#hRel');if(!rw){rw=document.createElement('div');rw.id='hRel';sl.after(rw);}rw.innerHTML='';rw.hidden=!relOwned().length;
+  if(relOwned().length){const rq=save.rq&&save.rq[h],b=document.createElement('button');b.className='slot kslot krel'+(rq?' r4':'');b.dataset.k='socket';b.dataset.m='slate';
+    b.setAttribute('aria-label',rq?RELICS[rq].name:_t('Relikvie'));b.innerHTML=rq?'<img alt="" src="'+dataUrl(relSpr(rq))+'">':'<img class="ghost" alt="" src="'+dataUrl(relSpr(relOwned()[0]))+'">';
+    b.onclick=()=>{sfx('ui');openRelics();};rw.appendChild(b);}}
   {const cnt=k=>save.inv.filter(i=>!k||i.s===k).length,cats=$('#invCats');cats.innerHTML=[null,...SLOT_IDS].map(k=>'<button class="'+((invFilter||null)===k?'on':'')+'" data-k="'+(k||'')+'" aria-label="'+(k?SLOTS[k].name:_t('Vše'))+'">'+(k?'<img alt="" src="'+dataUrl(itemSpr(k,1))+'">':'<b>'+_t('Vše')+'</b>')+'<small>'+cnt(k)+'</small></button>').join('');
    cats.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k||null;if(invFilter===k)return;invFilter=k;sfx('ui');renderHero();});}
   const eqR=i=>{const h=equippedBy(i.u);return h===heroSel?2:h?1:0;};
@@ -9432,6 +9730,26 @@ function openItem(u){const it=itemById(u);if(!it)return;if(seeOne('i'+u)&&state=
   pop.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{sfx('ui');runeSock(u,+b.dataset.rs,()=>{openItem(u);if(state==='hero')renderHero();});});
   $('#ipClose').onclick=()=>{pop.hidden=true;};
 }
+
+// 13e Probuzení (akt II): hrdina z aktu I dostane v kapitole aktu II úkol (vyhraj s ním finále), pak se za zlato a Esenci probudí:
+// jeho startovní zbraň dostane pravidlo do rytmu. Vlajka st.lg['awk_'+h]. Rozpis kapitol v docs/AKT2.md oddíl 5.
+const AWAKE={knight:{at:'ukolebavka',cost:{gold:6000,ess:60},name:_t('Probuzený meč'),desc:_t('Když tě něco zasáhne, čepele mají celý takt o 60 % větší dosah a dvojnásobné poškození.')},
+ mage:{at:'ukolebavka',cost:{gold:6000,ess:60},name:_t('Probuzená hůl'),desc:_t('Kouzelné střely vystřelené na první dobu taktu se při zásahu rozprsknou na tři menší.')}};
+const awkOn=h=>!!(save.awk&&save.awk[h]===2);
+function awkHtml(h){const A=AWAKE[h];if(!A||!(save.awk&&save.awk[h])&&!mapUnlocked(CH_OF[A.at].maps[0]))return '';const W=WEAPONS[HEROES[h].start].name,q=save.awk&&save.awk[h];
+  return '<div class="awk'+(awkOn(h)?' on':'')+'"><small class="kh">'+_t('Probuzení')+'</small><b>'+A.name+'</b><p>'+A.desc+'</p>'+
+    (awkOn(h)?'<p class="ok">'+_t('Probuzeno. Platí pro zbraň ')+W+'.</p>':
+     !q?'<p class="hint">'+_t('Úkol: vyhraj s tímto hrdinou mapu ')+MAPS[A.at].name+'.</p>':
+     '<div class="hc-up"><div class="costs">'+costHtml(A.cost,1)+'</div><button class="btn sm" id="hAwk"'+(canPay(A.cost)?'':' disabled')+'>'+_t('Probudit')+'</button></div>'+missHint(A.cost))+'</div>';}
+// 13e relic picker: one relic per hero, a relic can be worn by several heroes (it is a rule, not an item)
+function openRelics(){const pop=$('#itemPop'),h=heroSel,rq=save.rq&&save.rq[h];
+  pop.innerHTML='<div class="pop-card relpop"><h3>'+_t('Relikvie')+'</h3><p class="hint">'+_t('Jedno pravidlo místo čísel. Každý boss aktu II nechá jednu.')+'</p>'+
+    Object.keys(RELICS).map(k=>{const R=RELICS[k],own=save.rel&&save.rel[k];return '<button class="relrow'+(k===rq?' on':'')+(own?'':' no')+'" data-r="'+k+'"'+(own?'':' disabled')+'><img alt="" src="'+dataUrl(relSpr(k))+'"><span><b>'+(own?R.name:'???')+'</b><small>'+(own?R.desc:_t('Nechá ji: ')+BOSS_DEFS[R.boss].name)+'</small></span></button>';}).join('')+
+    '<div class="pop-btns">'+(rq?'<button class="btn alt sm" id="rlOff">'+_t('Sundat')+'</button>':'')+'<button class="btn alt sm" id="rlClose">'+_t('Zavřít')+'</button></div></div>';
+  pop.hidden=false;
+  pop.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{save.rq=save.rq||{};save.rq[h]=b.dataset.r;persist();sfx('equip');pop.hidden=true;renderHero();});
+  const off=$('#rlOff');if(off)off.onclick=()=>{delete save.rq[h];persist();sfx('ui');pop.hidden=true;renderHero();};
+  $('#rlClose').onclick=()=>{pop.hidden=true;};}
 
 // ----- Shop + forge screen -----
 // odznaky truhly: přesýpací hodiny + drahokam rarity + počet truhel do záruky; slunce + kolik jich dnes zbývá
@@ -9618,7 +9936,7 @@ function renderGuide(tab){gdTab=tab=tab||gdTab;econInit();const I=k=>SPR.icon[k]
    [I('power'),_t('Vylepšení věže'),_t('Chvíli postůj u věže a vylepší se sama, nebo ťukni na Vylepšit. Maximum je úroveň 3, pak ji tím opravíš.')],
    [I('heart'),_t('Oprava'),_t('Nepřátelé věže ničí. Plně vylepšenou věž opravíš stejným tlačítkem.')],
    [dataUrl(SPR.hero.builder),HEROES.builder.name,HEROES.builder.desc]].map(r=>gdRow(...r)).join('');}
-  else if(tab==='world'){const N={'mortar':_t('Hází granáty. Uteč z červeného kruhu, než dopadnou. Jen v Nočních můrách a Nekonečné kryptě.'),'slime':_t('Pomalý, chodí v houfech.'),'bat':_t('Rychlý, létá v kličkách.'),'skeleton':_t('Jde rovnou po tobě.'),'ghost':_t('Pomalu kličkuje k tobě.'),'spider':_t('Malý a hodně rychlý.'),'zombie':_t('Pomalý, ale hodně vydrží.'),'mage':_t('Drží si odstup a střílí.'),'golem':_t('Obr, vydrží hodně a tvrdě bije.'),'wolf':_t('Rozběhne se proti tobě.'),'flameskull':_t('Řítí se na tebe v plamenech.'),'drowned':_t('Pomalý, ve vodě ho nic nezdrží. Po smrti nechá louži, která zpomaluje.'),'bonearcher':_t('Kostlivec s lukem, drží si odstup.'),'digger':_t('Každých pár taktů vykope z hrobu kostlivce.'),'scorp':_t('Vrhá se na tebe a jeho žihadlo otráví.'),'mummy':_t('Odolná. Když tě chytí, zpomalí tě.'),'cultist':_t('Hází vějíř tří nožů.'),'imp':_t('Malý a rychlý, poletuje v kličkách.'),'magslime':_t('Po smrti nechá kaluž magmatu, která pálí.'),'miner':_t('Drží si odstup a hází krumpáče.'),'yeti':_t('Pomalý a odolný. Hází sněhové koule, které zpomalí.'),'wraith':_t('Kličkuje k tobě a jeho dotek zpomaluje.'),'icearcher':_t('Drží si odstup a střílí dvojice ledových šípů, které zpomalí.'),'snowman':_t('Po smrti se rozletí na střepy ledu.'),'crab':_t('Na chvíli se zastaví a pak vyrazí přímo na tebe.'),'pirate':_t('Odolný a po smrti nechá louži, která zpomaluje.'),'jelly':_t('Na každou dobu poskočí k tobě, její dotek zpomaluje.'),'gull':_t('Krouží kolem a střemhlav se vrhá dolů.'),'starimp':_t('Na takt se přenese těsně k tobě.'),'meteor':_t('Rozjede se a vrazí do tebe.'),'starwolf':_t('Mezi vlky svítí čáry, které pálí.'),'comet':_t('Létá rovně napříč a nechává hořící ohon.'),'shade':_t('Rychlý stín, jde rovnou po tobě.'),'hollow':_t('Po smrti se rozpadne na dva stíny.'),'voideye':_t('Vznáší se, drží odstup a střílí vějíř tří střel.'),'devourer':_t('Obr, hodně vydrží a jeho dotek zpomaluje.'),'sunfl':_t('Stojí v trávě a střílí vějíř semen.'),'beetle':_t('Rozběhne se a vrhne se na tebe.'),'firefly':_t('Malá a rychlá, létá v rojích.'),'scarecrow':_t('Pomalý, ale hodně vydrží.'),'gilded':_t('Zlatá socha, která se dala do pohybu. Pomalá a odolná.'),'taxman':_t('Rychlý, a když se tě dotkne, ukradne ti zlato. Zabij ho a vrátí ho.'),'alchem':_t('Drží odstup a hází vějíř lahviček.'),'mimic':_t('Truhla, která kouše. Rozběhne se a vrhne se na tebe.'),'statue':_t('Stojí, dokud se nepřiblížíš nebo do ní neudeříš.'),'sunguard':_t('Obrněný a pomalý, hodně vydrží.'),'spark':_t('Rychlá a létá. Když ji zabiješ, rozprskne se do kruhu jisker.'),'chorist':_t('Drží odstup. Jeho chorál léčí nepřátele kolem, zabij ho první.'),'trophy':_t('Pozlacená socha bossa z dřívějška. Ožije a útočí jako kdysi.'),'shard7':_t('Krouží arénou a útočí silou své kapitoly. Rozbij ho.')},B={'slimeking':_t('Svolává další slizy.'),'lich':_t('Střílí kruhy střel.'),'demon':_t('Vrhá se na tebe a pálí kruhy střel.'),'priest':_t('Volá utopence a pod nohy ti plive louže.'),'warden':_t('Vrhá se, dupe a zhasíná pochodně.'),'ringer':_t('Každý úder zvonu je kruh střel.'),'morvan':_t('Chrání ho tři fylaktérie. Pod polovinou zdraví uzavře arénu.'),'scorpking':_t('Vrhá se a nechává za sebou jed.'),'worm':_t('Plave pod pískem, kde je nezranitelný, a vyráží pod tebou.'),'priestess':_t('Kletbou ti na chvíli obrátí ovládání.'),'sphinx':_t('Nejdřív hlídá sluneční paprsek, pak tě loví, potápí obelisky a volá vojáky.'),'forgelord':_t('Každý úder kladiva je kruh jisker, volá skřety a pod nohy ti lije magma.'),'eel':_t('Plave pod vodou, kde je nezranitelný, a vyráží pod tebou.'),'colossus':_t('Vrhá se a při dopadu se roztříští do kruhu krystalů.'),'titan':_t('Střídá vějíř a kruh magmatu. Pod polovinou zdraví se hora probudí a vybuchuje častěji.'),'crab':_t('Vrhá se bokem na tebe. Voda mu nevadí.'),'pirate':_t('Pomalý a odolný. Voda mu nevadí, po smrti nechá louži.'),'jelly':_t('Pluje do rytmu, na každou dobu vyrazí kupředu. Dotek tě zpomalí.'),'gull':_t('Krouží kolem tebe a střemhlav se vrhá.'),'crabking':_t('Vrhá se na tebe a dopad rozstříkne vějíř bublin. Volá kraby.'),'captain':_t('Pálí salvy dělových koulí a volá utopené piráty.'),'seawitch':_t('Mizí v mlze a objevuje se u tebe. Kruhy bublin a medúzy.'),'seasnake':_t('Krouží kolem tebe, plive vějíře a každý čtvrtý takt se vrhne napříč.'),'kraken':_t('Číhá u okraje paluby, pálí inkoust a útočí chapadly. Pod polovinou zdraví bouře zesílí a chapadla lámou palubu.'),'astrolab':_t('Drží odstup, střílí kruhy a spirály, volá skřítky.'),'nebula':_t('Kape hvězdný sliz a přenáší se k tobě.'),'griffin':_t('Vrhá se napříč a shazuje na tebe hvězdy.'),'orion':_t('Střílí šípy proudem i vějířem a volá vlky.'),'eclipse':_t('Kruhy střel, padající hvězdy a vlci. Když slunce mizí, bojuje dvakrát tvrději.'),'maw':_t('Jde po tobě, otevírá kolem tebe trhliny a volá stíny.'),'hoarder':_t('Drží odstup a metá po tobě obří trosky. Volá vyhaslé.'),'mirror':_t('Vrhá se napříč a přenáší se na opačnou stranu od tebe.'),'moth':_t('Kape prach, volá stíny a zhasíná lucernu.'),'nothing':_t('Spirály a kruhy střel, stíny a oči. Když polyká světlo, střed arény tě táhne do černé díry.'),'thornmom':_t('Jde po tobě a kolem tebe zasévá trnité keře.'),'reaper':_t('Vrhá se napříč a seká kosou přes celou řadu, ve které stojíš.'),'gnomon':_t('Drží odstup, roztáčí stín hodin a v poledne pálí kruhy.'),'honeyq':_t('Volá roje světlušek, kape med a střílí žihadla.'),'phoenix':_t('První tvor nového slunce, hlídá jeho kolébku. Kruhy ohně a ohnivá stopa. Když padne, změní se ve vejce: rozbij ho, než se Fénix vylíhne.'),'usurer':_t('Drží odstup, střílí a když jsi blízko, krade ti zlato. Po smrti ho vrátí.'),'mintmaster':_t('Jde po tobě a pouští lisy přes řádek i sloupec, kde stojíš.'),'gknight':_t('Vrhá se napříč a budí sochy kolem sebe.'),'dragon':_t('Leží na pokladu a chrlí oheň. Čím víc pokladu sebereš, tím je vzteklejší.'),'herald':_t('Aurelův služebník. Kruhy střel a dvořané; v půlce souboje ti řekne pravdu a oko slunce tě začne lovit.'),'stairward':_t('Vrhá se na tebe a pod nohama ti boří schody.'),'curator':_t('Drží odstup a probouzí ozvěny bossů ze své sbírky.'),'sunsmith':_t('Jde po tobě a kladivem ti značí šachovnici pod nohy.'),'den':_t('Den a Noc. Musí padnout do dvou taktů od sebe, jinak jeden oživí druhého.'),'aurel':_t('Čtyři fáze: král, sedm střepů, slunce a poslední jiskra. Ve fázi slunce se schovej do stínu.'),'serpent':_t('Plave pod ledem, kde ho nezraníš. Vynoří se s kruhem střepů a chvíli útočí.'),'fknight':_t('Vrhá se na tebe, dopad rozmetá kruh ledu. Volá ledové přízraky.'),'wendigo':_t('Bleskové výpady končí vějířem střepů. Každé tři takty zavyje a přivolá vlky.'),'yetiking':_t('Střídá obří sněhové koule a dupnutí. Volá sněhuláky a yetie.'),'queen':_t('Kruhy ledových střepů a pomocníci. Pod polovinou zdraví začne aréna zamrzat a v bezpečí jsi jen v zářící runě.')};
+  else if(tab==='world'){const N={'mortar':_t('Hází granáty. Uteč z červeného kruhu, než dopadnou. Jen v Nočních můrách a Nekonečné kryptě.'),'slime':_t('Pomalý, chodí v houfech.'),'bat':_t('Rychlý, létá v kličkách.'),'skeleton':_t('Jde rovnou po tobě.'),'ghost':_t('Pomalu kličkuje k tobě.'),'spider':_t('Malý a hodně rychlý.'),'zombie':_t('Pomalý, ale hodně vydrží.'),'mage':_t('Drží si odstup a střílí.'),'golem':_t('Obr, vydrží hodně a tvrdě bije.'),'wolf':_t('Rozběhne se proti tobě.'),'flameskull':_t('Řítí se na tebe v plamenech.'),'drowned':_t('Pomalý, ve vodě ho nic nezdrží. Po smrti nechá louži, která zpomaluje.'),'bonearcher':_t('Kostlivec s lukem, drží si odstup.'),'digger':_t('Každých pár taktů vykope z hrobu kostlivce.'),'scorp':_t('Vrhá se na tebe a jeho žihadlo otráví.'),'mummy':_t('Odolná. Když tě chytí, zpomalí tě.'),'cultist':_t('Hází vějíř tří nožů.'),'imp':_t('Malý a rychlý, poletuje v kličkách.'),'magslime':_t('Po smrti nechá kaluž magmatu, která pálí.'),'miner':_t('Drží si odstup a hází krumpáče.'),'yeti':_t('Pomalý a odolný. Hází sněhové koule, které zpomalí.'),'wraith':_t('Kličkuje k tobě a jeho dotek zpomaluje.'),'icearcher':_t('Drží si odstup a střílí dvojice ledových šípů, které zpomalí.'),'snowman':_t('Po smrti se rozletí na střepy ledu.'),'crab':_t('Na chvíli se zastaví a pak vyrazí přímo na tebe.'),'pirate':_t('Odolný a po smrti nechá louži, která zpomaluje.'),'jelly':_t('Na každou dobu poskočí k tobě, její dotek zpomaluje.'),'gull':_t('Krouží kolem a střemhlav se vrhá dolů.'),'starimp':_t('Na takt se přenese těsně k tobě.'),'meteor':_t('Rozjede se a vrazí do tebe.'),'starwolf':_t('Mezi vlky svítí čáry, které pálí.'),'comet':_t('Létá rovně napříč a nechává hořící ohon.'),'shade':_t('Rychlý stín, jde rovnou po tobě.'),'hollow':_t('Po smrti se rozpadne na dva stíny.'),'voideye':_t('Vznáší se, drží odstup a střílí vějíř tří střel.'),'devourer':_t('Obr, hodně vydrží a jeho dotek zpomaluje.'),'sunfl':_t('Stojí v trávě a střílí vějíř semen.'),'beetle':_t('Rozběhne se a vrhne se na tebe.'),'firefly':_t('Malá a rychlá, létá v rojích.'),'scarecrow':_t('Pomalý, ale hodně vydrží.'),'gilded':_t('Zlatá socha, která se dala do pohybu. Pomalá a odolná.'),'taxman':_t('Rychlý, a když se tě dotkne, ukradne ti zlato. Zabij ho a vrátí ho.'),'alchem':_t('Drží odstup a hází vějíř lahviček.'),'mimic':_t('Truhla, která kouše. Rozběhne se a vrhne se na tebe.'),'statue':_t('Stojí, dokud se nepřiblížíš nebo do ní neudeříš.'),'sunguard':_t('Obrněný a pomalý, hodně vydrží.'),'dmoth':_t('Rychlá a létá ve vlnách.'),'pillow':_t('Měkký, ale hodně vydrží. Po smrti se rozprskne peří, které tě zpomalí.'),'sheep':_t('Rozběhne se a vrazí do tebe. Chodí ve stádech.'),'dozer':_t('Drží odstup a střílí trojice ospalých hvězd.'),'spark':_t('Rychlá a létá. Když ji zabiješ, rozprskne se do kruhu jisker.'),'chorist':_t('Drží odstup. Jeho chorál léčí nepřátele kolem, zabij ho první.'),'trophy':_t('Pozlacená socha bossa z dřívějška. Ožije a útočí jako kdysi.'),'shard7':_t('Krouží arénou a útočí silou své kapitoly. Rozbij ho.')},B={'slimeking':_t('Svolává další slizy.'),'lich':_t('Střílí kruhy střel.'),'demon':_t('Vrhá se na tebe a pálí kruhy střel.'),'priest':_t('Volá utopence a pod nohy ti plive louže.'),'warden':_t('Vrhá se, dupe a zhasíná pochodně.'),'ringer':_t('Každý úder zvonu je kruh střel.'),'morvan':_t('Chrání ho tři fylaktérie. Pod polovinou zdraví uzavře arénu.'),'scorpking':_t('Vrhá se a nechává za sebou jed.'),'worm':_t('Plave pod pískem, kde je nezranitelný, a vyráží pod tebou.'),'priestess':_t('Kletbou ti na chvíli obrátí ovládání.'),'sphinx':_t('Nejdřív hlídá sluneční paprsek, pak tě loví, potápí obelisky a volá vojáky.'),'forgelord':_t('Každý úder kladiva je kruh jisker, volá skřety a pod nohy ti lije magma.'),'eel':_t('Plave pod vodou, kde je nezranitelný, a vyráží pod tebou.'),'colossus':_t('Vrhá se a při dopadu se roztříští do kruhu krystalů.'),'titan':_t('Střídá vějíř a kruh magmatu. Pod polovinou zdraví se hora probudí a vybuchuje častěji.'),'crab':_t('Vrhá se bokem na tebe. Voda mu nevadí.'),'pirate':_t('Pomalý a odolný. Voda mu nevadí, po smrti nechá louži.'),'jelly':_t('Pluje do rytmu, na každou dobu vyrazí kupředu. Dotek tě zpomalí.'),'gull':_t('Krouží kolem tebe a střemhlav se vrhá.'),'crabking':_t('Vrhá se na tebe a dopad rozstříkne vějíř bublin. Volá kraby.'),'captain':_t('Pálí salvy dělových koulí a volá utopené piráty.'),'seawitch':_t('Mizí v mlze a objevuje se u tebe. Kruhy bublin a medúzy.'),'seasnake':_t('Krouží kolem tebe, plive vějíře a každý čtvrtý takt se vrhne napříč.'),'kraken':_t('Číhá u okraje paluby, pálí inkoust a útočí chapadly. Pod polovinou zdraví bouře zesílí a chapadla lámou palubu.'),'astrolab':_t('Drží odstup, střílí kruhy a spirály, volá skřítky.'),'nebula':_t('Kape hvězdný sliz a přenáší se k tobě.'),'griffin':_t('Vrhá se napříč a shazuje na tebe hvězdy.'),'orion':_t('Střílí šípy proudem i vějířem a volá vlky.'),'eclipse':_t('Kruhy střel, padající hvězdy a vlci. Když slunce mizí, bojuje dvakrát tvrději.'),'maw':_t('Jde po tobě, otevírá kolem tebe trhliny a volá stíny.'),'hoarder':_t('Drží odstup a metá po tobě obří trosky. Volá vyhaslé.'),'mirror':_t('Vrhá se napříč a přenáší se na opačnou stranu od tebe.'),'moth':_t('Kape prach, volá stíny a zhasíná lucernu.'),'nothing':_t('Spirály a kruhy střel, stíny a oči. Když polyká světlo, střed arény tě táhne do černé díry.'),'thornmom':_t('Jde po tobě a kolem tebe zasévá trnité keře.'),'reaper':_t('Vrhá se napříč a seká kosou přes celou řadu, ve které stojíš.'),'gnomon':_t('Drží odstup, roztáčí stín hodin a v poledne pálí kruhy.'),'honeyq':_t('Volá roje světlušek, kape med a střílí žihadla.'),'phoenix':_t('První tvor nového slunce, hlídá jeho kolébku. Kruhy ohně a ohnivá stopa. Když padne, změní se ve vejce: rozbij ho, než se Fénix vylíhne.'),'usurer':_t('Drží odstup, střílí a když jsi blízko, krade ti zlato. Po smrti ho vrátí.'),'mintmaster':_t('Jde po tobě a pouští lisy přes řádek i sloupec, kde stojíš.'),'gknight':_t('Vrhá se napříč a budí sochy kolem sebe.'),'dragon':_t('Leží na pokladu a chrlí oheň. Čím víc pokladu sebereš, tím je vzteklejší.'),'herald':_t('Aurelův služebník. Kruhy střel a dvořané; v půlce souboje ti řekne pravdu a oko slunce tě začne lovit.'),'stairward':_t('Vrhá se na tebe a pod nohama ti boří schody.'),'curator':_t('Drží odstup a probouzí ozvěny bossů ze své sbírky.'),'sunsmith':_t('Jde po tobě a kladivem ti značí šachovnici pod nohy.'),'den':_t('Den a Noc. Musí padnout do dvou taktů od sebe, jinak jeden oživí druhého.'),'aurel':_t('Čtyři fáze: král, sedm střepů, slunce a poslední jiskra. Ve fázi slunce se schovej do stínu.'),'watchman':_t('Drží odstup a svítí lucernou. Střílí trojice světel a volá můry.'),'ramcount':_t('Nájezdy a kruhy. Počítá ovce: jedna, dvě, tři, a pokaždé jich přiběhne víc.'),'pillowq':_t('Hází kruhy polštářů, které zpomalí, a volá polštářáky.'),'sleepwalk':_t('Jde se zavřenýma očima přímo po tobě a každé čtyři takty se objeví vedle tebe.'),'sandman':_t('Sype spirály ospalého písku. Ve druhé fázi sen mrká dvakrát častěji.'),'serpent':_t('Plave pod ledem, kde ho nezraníš. Vynoří se s kruhem střepů a chvíli útočí.'),'fknight':_t('Vrhá se na tebe, dopad rozmetá kruh ledu. Volá ledové přízraky.'),'wendigo':_t('Bleskové výpady končí vějířem střepů. Každé tři takty zavyje a přivolá vlky.'),'yetiking':_t('Střídá obří sněhové koule a dupnutí. Volá sněhuláky a yetie.'),'queen':_t('Kruhy ledových střepů a pomocníci. Pod polovinou zdraví začne aréna zamrzat a v bezpečí jsi jen v zářící runě.')};
     h=gdSec(_t('Hrdinové'))+Object.keys(HEROES).map(id=>gdRow(dataUrl(SPR.hero[id]),HEROES[id].name,HEROES[id].desc+(HEROES[id].soon?' '+_t('Přijde s kapitolou ')+SOON_CH[HEROES[id].soon]+_t('. Jeho zbraň dostanou všichni, až ho vylepšíš na úroveň 8.'):''))).join('')
      +CHAPTERS.map(C=>gdSec(_t('Kapitola ')+ROMAN_CH[C.i]+' · '+C.name)+C.maps.map(id=>gdRow(thumbs[id]?thumbs[id].toDataURL():thumbUrl(id),MAPS[id].name+(MAPS[id].finale?_t(' (finále)'):''),MAPS[id].desc)).join('')).join('')
      +gdSec(_t('Nepřátelé'))+ENEMY_IDS.filter(id=>!ENEMY_DEFS[id].noHit).map(id=>gdRow(dataUrl(SPR.enemy[id]),ENEMY_DEFS[id].name,N[id]||'')).join('')
@@ -9677,6 +9995,7 @@ const ACH=[
  {id:'eclipse',ic:'trophy',name:_t('Strážce hvězd'),desc:_t('Poraz Zatmění ve finále kapitoly VI.'),title:_t('Strážce hvězd'),n:1,v:()=>save.cleared.zatmeni?1:0,g:900},
  {id:'nothing',ic:'trophy',name:_t('Světlonoš'),desc:_t('Poraz Nicotu ve finále kapitoly VII.'),title:_t('Světlonoš'),n:1,v:()=>save.cleared.nicota?1:0,g:1000},
  {id:'phoenix',ic:'trophy',name:_t('Lovec fénixe'),desc:_t('Poraz Fénixe úsvitu ve finále kapitoly VIII.'),title:_t('Lovec fénixe'),n:1,v:()=>save.cleared.kolebka?1:0,g:1200},
+ {id:'sandman',ic:'trophy',name:_t('Dobrou noc'),desc:_t('Poraz Písečníka ve finále kapitoly XI.'),title:_t('Strážce spánku'),n:1,v:()=>clEver('ukolebavka')?1:0,g:2200},
  {id:'aurel',ic:'trophy',name:_t('Konec aktu I'),desc:_t('Poraz Aurela ve finále kapitoly X.'),title:_t('Přemožitel slunce'),n:1,v:()=>save.cleared.korunace?1:0,g:2000},
  {id:'herald',ic:'trophy',name:_t('Poslední slovo'),desc:_t('Poraz Herolda slunce ve finále kapitoly IX.'),title:_t('Kdo zná jméno'),n:1,v:()=>save.cleared.dvur?1:0,g:1500},
  {id:'titan',ic:'trophy',name:_t('Krotitel hory'),desc:_t('Poraz Magmového titána ve finále kapitoly III.'),title:_t('Krotitel hory'),n:1,v:()=>save.cleared.srdce?1:0,g:700},
@@ -9733,7 +10052,7 @@ const Q_PL={slime:_t('slizů'),bat:_t('netopýrů'),skeleton:_t('kostlivců'),gh
  drowned:_t('utopenců'),bonearcher:_t('kostěných lučištníků'),digger:_t('hrobníků'),scorp:_t('štírů'),cultist:_t('pouštních kultistů'),mummy:_t('mumií'),imp:_t('ohnivých skřetů'),magslime:_t('magmových slizů'),
  miner:_t('duchů horníků'),wraith:_t('ledových přízraků'),snowman:_t('sněhuláků'),icearcher:_t('ledových lučištníků'),yeti:_t('yetiů'),crab:_t('krabů'),pirate:_t('utopených pirátů'),gull:_t('racků'),jelly:_t('medúz'),
  starimp:_t('hvězdných skřítků'),meteor:_t('meteoritů'),starwolf:_t('souhvězdních vlků'),comet:_t('komet'),
- shade:_t('stínů'),hollow:_t('vyhaslých'),voideye:_t('očí prázdnoty'),devourer:_t('požíračů'),sunfl:_t('slunečnic'),beetle:_t('chroustů'),firefly:_t('světlušek'),scarecrow:_t('strašáků'),gilded:_t('pozlacených'),taxman:_t('výběrčích'),alchem:_t('alchymistů'),mimic:_t('mimiků'),statue:_t('soch'),sunguard:_t('slunečních strážců'),spark:_t('jisker'),chorist:_t('zpěváků kůru'),trophy:_t('ozvěn'),shard7:_t('střepů')};
+ shade:_t('stínů'),hollow:_t('vyhaslých'),voideye:_t('očí prázdnoty'),devourer:_t('požíračů'),sunfl:_t('slunečnic'),beetle:_t('chroustů'),firefly:_t('světlušek'),scarecrow:_t('strašáků'),gilded:_t('pozlacených'),taxman:_t('výběrčích'),alchem:_t('alchymistů'),mimic:_t('mimiků'),statue:_t('soch'),sunguard:_t('slunečních strážců'),dmoth:_t('můr'),pillow:_t('polštářáků'),sheep:_t('ovcí'),dozer:_t('uspávačů'),spark:_t('jisker'),chorist:_t('zpěváků kůru'),trophy:_t('ozvěn'),shard7:_t('střepů')};
 const Q_ACC={knight:_t('Rytíře'),archer:_t('Střelce'),mage:_t('Mága'),builder:_t('Stavitele'),bard:_t('Barda')};
 const qMin=s=>Math.floor(s/60)+_t(' min')+(s%60?' '+(s%60)+' s':'');
 const Q_TPL=[
@@ -9808,9 +10127,10 @@ const WANTED={baron:{map:'hrbitov',e:'skeleton',name:_t('Kostěný baron'),desc:
   comet:{map:'hvezdarna',e:'comet',name:_t('Bludná kometa'),desc:_t('Křižuje mapu a za sebou nechává hořící ohon. Na úder metá kruh jisker.')},
   nameless:{map:'okraj',e:'hollow',name:_t('Bezejmenný'),desc:_t('Mizí ve tmě a objeví se ti za zády. Na úder metá kruh stínů.')},
   rohac:{map:'rozbresk',e:'beetle',name:_t('Zlatý roháč'),desc:_t('Vrhá se po tobě a kudy proběhne, tam vyrostou trny. Na úder metá kruh zlatých krovek.')},
+  blacksheep:{map:'ovci',e:'sheep',name:_t('Černá ovce'),desc:_t('Ovce, kterou nikdo nespočítal. Na úder metá kruh vlny a každou chvíli za ní přiběhnou další ovce.')},
   crownguard:{map:'schody',e:'sunguard',name:_t('Korunní strážce'),desc:_t('Obrněný strážce slunce. Na úder metá kruh světla a kudy projde, tam se prolomí schody.')},
   treasurer:{map:'predmesti',e:'mimic',name:_t('Pokladník'),desc:_t('Truhla, která utíká s cizím zlatem. Na úder metá kruh mincí a kudy proběhne, tam zezlátne zem.')}};
-const WANT_OF={};for(const id of MAP_IDS)WANT_OF[id]=({c1:'baron',c2:'widow',c3:'smith',c4:'bigfoot',c5:'seawolf',c6:'comet',c7:'nameless',c8:'rohac',c9:'treasurer',c10:'crownguard'})[CH_OF[id].id];
+const WANT_OF={};for(const id of MAP_IDS)WANT_OF[id]=({c1:'baron',c2:'widow',c3:'smith',c4:'bigfoot',c5:'seawolf',c6:'comet',c7:'nameless',c8:'rohac',c9:'treasurer',c10:'crownguard',c11:'blacksheep'})[CH_OF[id].id];
 const W_RW={g:150,m:20,c:2,itemP:.35};
 
 const qHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};
@@ -9931,6 +10251,7 @@ function updateWanted(dt){
       for(let i=0;i<12;i++)addP({x:e.x,y:e.y-6,vx:rnd(-40,40),vy:rnd(-40,40),life:.35,col:pick(['#5af0d8','#0c0e14','#9a5ad8']),sz:1,g:0});
       e.x=clamp(tp.x-f.x*44,16,sz-16);e.y=clamp(tp.y-f.y*44,16,sz-16);ring(e.x,e.y,10,46,e.dmg*.4,run.t,srcOf(e));sfx('zap');}}
   else if(e.want==='treasurer'){if(e.wA<=0&&run.beatNow){e.wA=2.4;ring(e.x,e.y,12,48,e.dmg*.4,run.t,srcOf(e));sfx('coin');}if(e.wB<=0&&run.barNow){e.wB=3;for(const q of run.enemies)if(!q.dead&&Math.hypot(q.x-e.x,q.y-e.y)<60)gildEnemy(q);}}
+  else if(e.want==='blacksheep'){if(e.wA<=0&&run.beatNow){e.wA=2.4;ring(e.x,e.y,10,44,e.dmg*.4,run.t,srcOf(e));sfx('zap');}if(e.wB<=0&&run.barNow&&run.enemies.length<160){e.wB=4;for(let i=0;i<3;i++){const a=Math.random()*6.283;run.enemies.push(makeEnemy('sheep',clamp(e.x+Math.cos(a)*30,16,run.map.size-16),clamp(e.y+Math.sin(a)*30,16,run.map.size-16),false));}}}
   else if(e.want==='crownguard'){if(e.wA<=0&&run.beatNow){e.wA=2.6;ring(e.x,e.y,12,46,e.dmg*.4,run.t,srcOf(e));sfx('zap');}if(e.wB<=0&&run.barNow){e.wB=4;if(run.kcl)KIT_MECH.collapse.drop(e.x,e.y,3);}}
   else if(e.want==='rohac'){if(e.wA<=0&&run.beatNow){e.wA=2.6;ring(e.x,e.y,10,50,e.dmg*.4,run.t,srcOf(e));sfx('shoot',2);}
     if(e.wB<=0&&run.barNow){e.wB=4;if(run.kg)KIT_MECH.growth.plant(e.x,e.y,M.stepDur*16);}}
@@ -10926,6 +11247,8 @@ function drawMateArrow(g,ox,oy){const m=coMate();if(!m)return;const cx=m.x+ox,cy
 /* ============ news (what's new popup), install to home screen, result sharing ============ */
 // newest first; v must grow (date + letter). Shown once per new version, all of it under menu "Novinky".
 const NEWS=[
+ {v:'2026-11-13e',d:'6. 12. 2026',t:_t('Akt II: Mělký sen'),hl:[{ic:'map:polstare',t:_t('Kapitola XI Mělký sen'),d:_t('Pět map, sen mrká a dveře nikam nevedou.')},{ic:'hero:luna',t:_t('Nová hrdinka: Luna'),d:_t('Snové bubliny uspí nepřátele, prasknou řetězově.')},{ic:'boss:sandman',t:_t('Relikvie a Probuzení'),d:_t('Nový slot výbavy, Rytíř a Mág se probudí.')}],
+  items:[_t('Přepínač Akt I / Akt II v Přípravě.'),_t('Dvě nové věže: Hrací skříňka a Lapač snů.'),_t('Set Pyžamo snílka, legendárka Písečníkův váček a hledaná Černá ovce.'),_t('Nové mapy mají terasy, útesy a malované předměty.'),_t('Přezdívka může mít až 18 znaků.')]},
  {v:'2026-11-13d',d:'6. 12. 2026',t:_t('Znovuzrození a Mistrovská věž'),hl:[{ic:'star',t:_t('Znovuzrození'),d:_t('Smaž postup, získej trvalý bonus.')},{ic:'tower:fire',t:_t('Mistrovská věž a prodej'),d:_t('Věž úrovně 4 a prodej podržením tlačítka.')},{ic:'enemy:mortar',t:_t('Nový nepřítel: Minometčík'),d:_t('V Nočních můrách hází granáty na takt.')}],
   items:[_t('Barva útoků pro každého hrdinu, nové barvy s úrovní hrdiny.'),_t('Šance truhel po ťuknutí v Obchodě, otazník u úrovně hrdiny.'),_t('Po vylepšení všeho nabízí nová úroveň Přetížení, které se sčítá.'),
    _t('Runy z bossů jdou vypnout a ukazuje se, kolik jich dnes zbývá.'),_t('Více Stavitelových beden a košíků denně, Noční můry o kus těžší.'),_t('Výraznější střely nepřátel, vlastní efekty jdou ztlumit.'),_t('Mazlíček má modrý obrys, ať ho poznáš od nepřátel.')]},

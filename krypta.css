@@ -1668,3 +1668,23 @@ body:has(#scr-over:not([hidden])) #buildbar{visibility:hidden}
 .rbgo{display:block;margin:6px auto 0}
 .nmtabs:has(.rbt) .endt{flex:0 0 46px!important}.nmtabs:has(.rbt) button:first-child{flex:1.5 1 0}
 ul.ic-st.rbp{margin:8px 0 2px;padding:0}
+/* 13e Relikvie: slot pod hrdinou ve Vybavení a výběr */
+#hRel{display:flex;justify-content:center;margin-top:8px}#hRel[hidden]{display:none}
+.slot.kslot.krel.r4{outline:2px solid #ffb0d0;outline-offset:-2px}
+.relpop h3{margin:0}
+.relrow{display:flex;align-items:center;gap:10px;padding:8px;background:#0003;border:0;color:var(--fg);font:inherit;text-align:left;box-shadow:inset 0 0 0 2px var(--line)}
+.relrow img{width:48px;height:48px;image-rendering:pixelated;flex:none}
+.relrow span{display:flex;flex-direction:column;gap:2px}
+.relrow small{opacity:.8;line-height:1.25}
+.relrow.on{box-shadow:inset 0 0 0 2px #ffb0d0}
+.relrow.no img{filter:brightness(0) invert(.3)}
+.relrow.no{opacity:.6}
+/* 13e Probuzení v kartě hrdiny */
+.awk{margin-top:10px;padding:10px;box-shadow:inset 0 0 0 2px #9a8ae0;background:#9a8ae014;display:flex;flex-direction:column;gap:4px}
+.awk.on{box-shadow:inset 0 0 0 2px #ffb0d0;background:#ffb0d014}
+.awk b{color:#ffb0d0}.awk p{margin:0;line-height:1.3}.awk .ok{color:#8ae07a}
+/* 13e přepínač aktů v Přípravě */
+.acttabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.acttabs button{display:flex;flex-direction:column;align-items:center;padding:6px 4px;background:#0004;border:0;color:var(--muted);font:inherit;font-family:'Jersey 10',var(--font);font-size:20px;line-height:22px;box-shadow:inset 0 0 0 2px var(--line)}
+.acttabs button small{font-size:14px;line-height:16px;letter-spacing:1px}
+.acttabs button.on{color:var(--fg);box-shadow:inset 0 0 0 2px #ffd75e;background:#ffd75e14}

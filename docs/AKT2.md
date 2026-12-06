@@ -45,9 +45,22 @@ Pastelové snové kopce za soumraku, létající nábytek, dveře, které nikam 
 - **B Dveře:** 4 dveře na mapě, vejdeš jedněmi a vyjdeš druhými. Kdo projde, má 2 takty +30 % poškození. Nepřátelé projdou až o takt později.
 - Nepřátelé: Můra (rychlá, létá), Polštářák (tank, po smrti mrak peří, který zpomalí), Ovce (běhá v řadách přes mapu), Uspávač (střílí „Z“, třetí zásah tě na jednu dobu uspí).
 - Bossové: Noční hlídač, Beran počtář (nájezdy v sériích 1, 2, 3…), Polštářová královna, Náměsíčník, **Písečník** (sype ospalý písek, ve 2. fázi mrká dvakrát častěji).
-- Hrdinka **Luna, náměsíčnice:** zbraň Ukolébavka (noty uspávají; spící nepřítel stojí a dostává +50 %), ultimátka Hluboký spánek (vše na obrazovce usne na 2 takty). Fúze Ukolébavka + základní zbraň.
+- Hrdinka **Luna, snílka** (rozbor zábavnosti v oddílu 3b): zbraň **Snové bubliny** – na 1. dobu vyfoukne bubliny, každá zavře nepřítele do spánku (vznáší se, nehýbe se, neútočí). Zásah čímkoli bublinu praskne a výbuch zraní okolí, sama praskne po 2 taktech. Pasivka: **nepřítel, který padne v bublině, vyfoukne novou bublinu** (řetězení). Fúze s Ohnivou koulí.
 - Věže: Hrací skříňka (na 1. dobu uspí okolí), Lapač snů (chytá střely a mění je na zkušenosti).
 - Set Pyžamo snílka (4 kusy), legendárka Písečníkův váček, hledaný Černá ovce, relikvie Polštář (první zásah v každém 4. taktu tě nezraní).
+
+### 3b. Rozbor zábavnosti hrdinů (6. 12., uživatel: „ověř zajímavost a zábavnost postav“)
+Srovnání se 14 hrdiny aktu I. Většina z nich má jen číslo (+zdraví, +poškození, +rychlost); zajímaví jsou ti, kteří **mění, jak hraješ** (Bard kombo, Stavitel věže, Žoldák 6. zbraň, Krotitel 2 mazlíčci, Paladin štít na takt).
+
+| Kritérium | Luna (původně) | Luna (opraveno) | Šroub (původně) | Šroub (opraveno) | Dvojník (původně) | Dvojník (opraveno) |
+|---|---|---|---|---|---|---|
+| Mění styl hraní | ne, jen kontrola davu | ano: připravuješ bubliny, ostatní zbraně je praskají | slabě | ano: stůj a vyraz | ne (kopie jiného hrdiny) | ano: hraješ dvě pozice |
+| Jedinečný vůči aktu I | **ne: noty má Bard, srp = Bumerang** | ano, nic s bublinami ve hře není | ano | ano | ne | ano |
+| Výrazný okamžik | uspání | řetěz prasknutí přes celou skupinu | ne | výstřel po natažení | ne | stín dorazí, kde jsi byl |
+| Rytmus | málo | bubliny na 1. dobu, praskání rytmus zesiluje | „zabití na dobu“ hráč neovládá | natahuje se po taktech | ne | zpoždění přesně 1 takt |
+| Kombinace s výbavou | spánek | každá rychlá zbraň (blesk, šípy) se stane rozbuškou | rychlost útoku | rychlost útoku i pohybu | žádné | vše se střílí dvakrát |
+
+Závěr: všechny tři původní návrhy byly slabé nebo kolidovaly. Opravené verze jsou výše v kapitolách. Luna se staví teď (XI), Šroub a Dvojník se ověří na botech, až přijdou na řadu.
 
 ### XII Říše strachu (ZEĎ, mazlíček)
 Tma, dětský pokoj obřích rozměrů, les skříní.
@@ -80,7 +93,7 @@ Město z mosazi, český orloj jako hlavní motiv.
 - **B Pára:** ventily syčí na dobu. Kdo stojí u ventilu ve chvíli výtrysku, má takt dvojnásobnou rychlost útoku; kdo stojí na něm, spálí se.
 - Nepřátelé: Natahovací voják (dojde mu pero a stojí, na takt se natáhne), Bombička (nájezd a výbuch), Střílna (stojí, střílí vzor na doby), Kolečko (roj).
 - Finále **Orloj:** na každou „hodinu“ vyjde jiná figura s vlastním útokem (Smrtka zvoní, Lakomec krade zlato…).
-- Hrdina **Šroub, natahovací rytíř:** zbraň Ozubená kola (pily, které se odrážejí), pasivka Natažení (zabití přesně na dobu přidává rychlost útoku, bez zabíjení vyprchá).
+- Hrdina **Šroub, natahovací rytíř** (oddíl 3b): pasivka **Natažení** – když stojí, natahuje pero (ukazatel nad hlavou); jakmile se rozběhne, pero se vybíjí jako rychlost útoku a pohybu. Hraje se „stůj a vyraz“. Zbraň Ozubená kola (pily, které se odrážejí od okraje obrazovky).
 - Věže: Parní kanón, Natahovač (zrychluje sousední věže).
 
 ### XVI Bouřné výšiny
@@ -119,7 +132,7 @@ Uvnitř obra: žíly, žebra, nervy.
 - Mapy 1–4 míchají dvě mechaniky z aktu (Mrknutí + Převíjení, Strach + Tep…). Spáč v nich sní pozlacené kopie bossů aktu I.
 - **Spáč:** oko, které se otvírá. Víčko = štít, zranitelný jen s otevřeným okem. Předposlední fáze: stín tvého hrdiny s tvojí výbavou a zbraněmi z běhu. Poslední fáze: nezabíjíš, uspáváš – 8 zásahů přesně na dobu zahraje ukolébavku.
 - Poslední věta: „Já vstát nechtěl. Někdo mě budí.“
-- Hrdina **Dvojník** (jméno „Stín“ už má nepřítel z kapitoly VII): začíná se zbraní hrdiny, za kterého jsi hrál naposled, a má vlastní pasivku. Nepotřebuje novou zbraň ani fúzi.
+- Hrdina **Dvojník** (oddíl 3b): za ním chodí jeho stín se zpožděním 1 taktu a střílí stejnými zbraněmi za 50 %. Kde stál před taktem, tam bojuje stín – hráč staví „dvojí pozici“. Ve finále pak bojuješ proti stínu vlastního hrdiny, takže hrdina učí přesně to, co přijde.
 
 ---
 
@@ -158,12 +171,12 @@ Obrázky: `docs/akt2/melky-sen-cela.png`, `melky-sen-postel.png`, `melky-sen-dve
 
 ## 7. Pořadí práce
 
-1. **Balík A:** kapitola XI celá (5 map, Luna, 2 věže, set, legendárka), přepínač aktu, Probuzení pro 2 hrdiny, slot Relikvie.
+1. **Balík A:** kapitola XI celá (5 map, Luna, 2 věže, set, legendárka), přepínač aktu, Probuzení pro 2 hrdiny, slot Relikvie. **Hotovo v 13e (6. 12., nenasazeno).**
 2. Po datech od hráčů z XI: XII, pak XIII atd., vždy jedna kapitola.
 3. XV přidá Síň bossů, XX finále aktu a hrdinu Dvojníka.
 
 ## 8. Otázky k rozhodnutí
-1. Relikvie jako nový slot výbavy: ano, nebo jen jako další legendárky?
-2. Jména hrdinů Luna, Šroub a Dvojník.
-3. Zapnout nový vzhled i na mapách VI–X?
-4. Začít stavět balík A (kapitola XI)?
+1. Relikvie jako nový slot výbavy: **ano (6. 12.)**.
+2. Jména hrdinů Luna, Šroub a Dvojník: **schváleno 6. 12.** (s podmínkou ověřit zábavnost, viz 3b).
+3. Zapnout nový vzhled i na mapách VI–X: **zatím ne (6. 12.)**.
+4. Začít stavět balík A (kapitola XI): **ano, hotovo v 13e**.
