@@ -695,7 +695,7 @@ Přání uživatele (snímek okna předmětu ve Vybavení): porovnat s tím, co 
 ## 13c (13. 11. 2026) – horní lišta
 - Uživatel poslal snímek z iPhonu: počet fialových krystalů lezl přes truhlu Kořisti krypty. Měny (`#mCur`) potřebují ~165 px, s truhlou a 4 ikonami se do lišty nevešly (na SE truhla zakryla celou ikonu). Truhla přesunutá na podlahu krypty (uprostřed pod přehlídkou postav, `lootPlace`), karta mechaniky „Truhla u ohně v kryptě“, šipka Ukaž mi to teď míří shora (`ukazmi.js` upravený).
 
-## 13d (6. 12. 2026) – zpětná vazba grindera a Aryska (větev `feedback-arysko`, NENASAZENO)
+## 13d (6. 12. 2026) – zpětná vazba grindera a Aryska (nasazeno 6. 12. jako 13e)
 Jakub: „zapracuj ho … zatím nic nepushuj na web“. Rozhodnutí: věž úr. 4 podle Aryska, barvy útoků teď a skiny později, Znovuzrození, nové kapitoly až po tomhle balíku.
 - **Mistrovská věž (úr. 4):** jen tlačítkem (postání opravuje), cena ×3 (`LV4_K`), poškození ×1,3 a výstřel navíc každý takt, sousedům v dosahu +20 % (`t.aura`). Nejvýš 1 za běh, Stavitel s talentem úr. 20 dvě (`lv4Max`). Zlatý obrys a korunka.
 - **Prodej věže:** tlačítko vlevo dole (naproti Vylepšit), podržet 0,7 s, vrací 65 % zaplaceného (`t.paid`, `SELL_K`). Hosté a tutoriál ne.
@@ -716,7 +716,7 @@ Jakub: „zapracuj ho … zatím nic nepushuj na web“. Rozhodnutí: věž úr.
 - **12s–12t opravy z bota nováčka** (`prvnich15.js`): šipka „Ukaž mi to“ zmizí, když cíl zmizí (`place()` → `spotOff`); konec běhu: věž ve Stavitelově bedně jako poznámka `ovtip`; **značka na Obchodu, když čeká denní truhla zdarma** (`dailyChestReady`, test `obchod-znacka.js`); **Příprava roluje jen při otevření**, až po najetí obrazovky (`getAnimations`) a jen o kolik je třeba (uživatel: výběr hrdiny skočil dolů k mapě; test `priprava-rolovani.js`). Chyby JS v `events` od 12o žádné.
 - **12y fúze na Kostnici** (uživatel ji neviděl a nevěděl, k čemu směřovat): `FEATS.fuse.at='bazina'`; dokud hráč neudělal fúzi, `run.fuseGuidePair` (`fuseGuidePick`: dvojice se startovní zbraní), `levelOptions` vždy nabídne chybějící zbraň (`fuseGuideNeed`), `#qPin` ukazuje „Fúze: A x/5 B y/5“. Bot `prvnich15.js cs 15`: fúze ve 3. běhu ve 2:27.
 
-## 13e (6. 12. 2026) – akt II, balík A: kapitola XI Mělký sen (větev `feedback-arysko`, NENASAZENO)
+## 13e (6. 12. 2026) – akt II, balík A: kapitola XI Mělký sen (nasazeno 6. 12. jako 13e)
 - Uživatel schválil návrh `docs/AKT2.md` (Relikvie jako slot ano, jména Luna/Šroub/Dvojník ano s ověřením zábavnosti, nový vzhled na VI–X zatím ne, balík A ano) a migraci přezdívky na 18 znaků (hotová, migrace `nick_18`).
 - **Kapitola XI Mělký sen** (`c11`): Polštářové kopce (sen mrká, `KIT_MECH.blink`), Ovčí louka (dveře nikam, `KIT_MECH.doors`, `C11_DOORS`, buff +30 % přes nový háček `dmgMul`), Obří ložnice (XL nábytek přes `KIT_ART` alias `{of,sc}`), Měsíční most (blink + dveře, krátery), Ukolébavka (finále, blink + dveře + strike, Písečník s fází 2 `fast`). Nepřátelé Můra, Polštářák (peří zpomalí), Ovce, Uspávač; bossové Noční hlídač, Beran počtář (`ramcount`), Polštářová královna, Náměsíčník, Písečník.
 - **Luna** (`need:'polstare'`): Snové bubliny (`dreambub`) zavřou nepřítele do spánku (`e.slp`), zásah bublinu praskne a výbuch řetězí další bubliny; pasivka: kdo padne v bublině, vyfoukne novou. Fúze `dreamfire` s Ohnivou koulí. Rozbor zábavnosti v AKT2 3b (původní Luna kopírovala Barda a Bumerang).
