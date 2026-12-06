@@ -93,6 +93,7 @@ async function runOne(p,J){const P=POVAHY[J.pov],isFin=chs[J.ci].maps[4]===J.map
         if(R.kro)for(const q of R.kro.L){if(!seen(q))continue;const vx=q.x2-q.x1,vy=q.y2-q.y1,l2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((p.x-q.x1)*vx+(p.y-q.y1)*vy)/l2));away(q.x1+vx*t,q.y1+vy*t,24,4);}
         if(R.ksr)for(const q of R.ksr.L)if(q.arm>0&&q.k==='r'&&seen(q))away(q.x,q.y,46,3);
         if(R.kst2)for(const q of R.kst2.L)if(seen(q))away(q.x,q.y,24,3);
+        if(R.kdp)for(const q of R.kdp.mk)if(seen(q))away(q.x,q.y,q.r+10,4); // 13h chapter XVII: boss danger circles
         // 13g chapter XVI: storm charge – avoid boss bolt circles; with a near-full charge head for a lightning rod (into enemies it discharges by itself within 64 px)
         if(R.kcharge){const Q=R.kcharge;for(const q of Q.bz)if(seen(q))away(q.x,q.y,q.r+10,4);
           if(Q.v>=.75&&Math.random()<P.aware+.3){let bd=1e9,gt=null;for(const q of Q.rods){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;gt=q;}}for(const t of R.towers)if(t.k==='lrod'){const d=Math.hypot(t.x-p.x,t.y-p.y);if(d<bd){bd=d;gt=t;}}
@@ -109,6 +110,7 @@ async function runOne(p,J){const P=POVAHY[J.pov],isFin=chs[J.ci].maps[4]===J.map
         if(R.built.traps&&(E('M.step')%16)>=11)for(const t of R.built.traps)if(seen(t))away(t.x,t.y,H.trapS*1.6+8,3);
         let goal=null;
         if(R.kcharge&&H.chg)goal={x:H.chg.x,y:H.chg.y,sh:1};
+        if(!goal&&R.kbr&&R.t>5){const Q=R.kbr;if(Q.v<.3+.35*P.aware){let bd=1e9,gt=null;for(const v of Q.L)if(v.on||v.nx){const d=Math.hypot(v.x-p.x,v.y-p.y)+(v.on?0:60);if(d<bd){bd=d;gt=v;}}if(gt&&Math.hypot(gt.x-p.x,gt.y-p.y)>24)goal={x:gt.x,y:gt.y,sh:1};}} // 13h chapter XVII: low on breath → to a bubbling vent
         if(R.kcr&&R.kcr.ph===3&&R.kcr.fw&&R.boss&&Math.random()<P.aware+.5){const C=map.size/2,S=R.boss;let bd=1e9;for(const q of E('C10_COLS')){const px=C+q[0],py=C+q[1],ux=px-S.x,uy=py-S.y,L=Math.hypot(ux,uy)||1,gx=px+ux/L*22,gy=py+uy/L*22,d=Math.hypot(gx-p.x,gy-p.y);if(d<bd){bd=d;goal={x:gx,y:gy,sh:1};}}} // 11p: the solar flare → behind a pillar
         if(R.ks&&R.ks.warn>0&&Math.random()<P.aware+.4){const o=(map.kit.mech.find(m=>m.id==='sundial')||{}),d0=60+((o.len||460)-60)*.25;goal={x:R.ks.x+Math.cos(R.ks.a)*d0,y:R.ks.y+Math.sin(R.ks.a)*d0,sh:1};} // 11k: noon → into the obelisk's shadow
         if(!goal&&R.kb&&R.kb.F&&p.hp<p.max*Math.max(.5,P.panic)){let bd=1e9;for(const f of R.kb.F){const d=Math.hypot(f.x-p.x,f.y-p.y);if(d<bd){bd=d;goal=f;}}} // 11k: low on health → to a flower
@@ -161,6 +163,9 @@ for(const acc of ['vstup','grind']){const R0=rows.filter(r=>r.acc===acc);if(!R0.
   console.log(pad('mapa',12)+P.map(k=>pad(POVAHY[k].name.slice(0,9),10)).join('')+'průměr');
   for(const m of maps){const R=R0.filter(r=>r.map===m);if(!R.length)continue;const v=P.map(k=>pct(R.filter(r=>r.pov===k)));
     console.log(pad(m,12)+v.map(x=>pad(x==null?'-':x+' %',10)).join('')+pct(R)+' %');}}
+// 13h: kills per map (bots that win by kiting instead of killing = enemies too tough)
+console.log('\nZABITÍ (medián všech běhů / vítězů) a výhry:');
+for(const acc of ['vstup','grind'])for(const m of maps){const R=rows.filter(r=>r.map===m&&r.acc===acc);if(!R.length)continue;const W=R.filter(r=>r.won);console.log('  '+pad(m+' '+acc,20)+pad('výhry '+W.length+'/'+R.length,14)+'zabití '+med(R.map(r=>r.kills||0))+' / vítězové '+(W.length?med(W.map(r=>r.kills||0)):'-'));}
 // verdict: each chapter should be a wall at entry and get beatable after grinding
 console.log('\nVERDIKT (střední povahy = bez nováčka a experta):');
 const mid=r=>r.pov!=='novacek'&&r.pov!=='expert';
