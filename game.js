@@ -6656,7 +6656,7 @@ Object.assign(SONGS,{
 Object.assign(SONGS,{
  chodba:songKit({bpm:104,root:50,scale:'harm',style:'fear',bossDb:1.4,motif:[0,null,1,0,null,4,3,null],answer:[2,null,1,null,0,null,6,null],boss:[7,null,8,7,null,4,3,null]}),
  skrine:songKit({bpm:110,root:52,scale:'harm',style:'fear',bossDb:1.5,motif:[4,null,3,null,4,5,4,null],answer:[0,1,null,3,null,2,1,null],boss:[7,7,null,8,null,7,4,null]}),
- puda:songKit({bpm:100,root:49,scale:'minor',style:'fear',motif:[7,null,5,null,3,2,0,null],answer:[0,null,3,5,null,3,2,null],boss:[9,null,7,5,null,3,5,null]}),
+ puda:songKit({bpm:100,root:49,scale:'minor',style:'fear',bossDb:1.1,motif:[7,null,5,null,3,2,0,null],answer:[0,null,3,5,null,3,2,null],boss:[9,null,7,5,null,3,5,null]}),
  podpostel:songKit({bpm:108,root:53,scale:'harm',style:'fear',motif:[2,3,null,6,null,4,3,null],answer:[5,null,4,2,null,1,null,0],boss:[7,null,8,7,6,null,4,3]}),
  mura:songKit({bpm:120,root:47,scale:'harm',style:'fear',bossDb:2.4,motif:[0,null,0,1,4,null,3,null],answer:[6,null,6,4,3,null,1,null],boss:[7,null,8,11,null,8,7,null],bossAnswer:[4,5,null,7,8,null,11,null]})});
 Object.assign(SONGS,{
