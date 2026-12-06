@@ -4319,4 +4319,8 @@ window.KRYPTA_EN={
 "Pět věží, čtyři sety (jeden šestikusový) a 20 relikvií.":"Five towers, four sets (one with six pieces) and 20 relics.",
 "Probuzení dalších sedmi hrdinů, i Vločky.":"Awakening for seven more heroes, Frost Shaman too.",
 "Čtyři mazlíčci, čtyři hledaní nepřátelé a nové skladby.":"Four pets, four wanted enemies and new songs.",
+"Uhlík":"Cinder",
+"Uhlík z kotle, létá ve vlnách v hejnech.":"A cinder from the boiler, flies in waves and swarms.",
+"uhlíků":"cinders",
+"Vyhrabe se ze země a rozběhne se na tebe.":"Digs out of the ground and charges at you.",
 };
