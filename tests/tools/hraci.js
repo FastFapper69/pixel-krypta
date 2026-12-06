@@ -89,6 +89,10 @@ async function runOne(p,J){const P=POVAHY[J.pov],isFin=chs[J.ci].maps[4]===J.map
         if(R.kg&&R.kg.S){for(const q of R.kg.S)if(seen(q))away(q.x,q.y,26,3);for(const q of R.kg.B)away(q.x,q.y,q.r+6,1.5);} // 11k: seeds and thorn bushes
         if(R.kz&&R.t>10&&Math.random()<P.aware+.4)away(R.kz.x,R.kz.y,(R.kz.big>0?100:60)+12,2.5); // 11n: the sun's gaze
         if(R.kpr)for(const q of R.kpr.L)if(!q.hit&&seen(q)){if(q.v)away(q.c,p.y,q.w/2+10,3);else away(p.x,q.c,q.w/2+10,3);} // 11n: press lanes
+        // 13f chapters XIV–XV: roots (segments), armed red mushrooms, steam vents
+        if(R.kro)for(const q of R.kro.L){if(!seen(q))continue;const vx=q.x2-q.x1,vy=q.y2-q.y1,l2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((p.x-q.x1)*vx+(p.y-q.y1)*vy)/l2));away(q.x1+vx*t,q.y1+vy*t,24,4);}
+        if(R.ksr)for(const q of R.ksr.L)if(q.arm>0&&q.k==='r'&&seen(q))away(q.x,q.y,46,3);
+        if(R.kst2)for(const q of R.kst2.L)if(seen(q))away(q.x,q.y,24,3);
         if(R.kcl)for(const q of R.kcl.L)if(seen(q))away(q.x+q.s/2,q.y+q.s/2,q.s*.8,q.open?3:3.5); // 11p: crumbling stairs (cracked and fallen tiles)
         if(R.kan)for(const q of R.kan.L){if(q.hit||!seen(q))continue;for(let cy=q.gy;cy<q.gy+q.h;cy++)for(let cx=q.gx;cx<q.gx+q.w;cx++){const on=q.pat===0?((cx+cy)&1)===0:q.pat===1?((cx+cy)&1)===1:q.pat===2?(cy&1)===0:(cx&1)===1;if(on)away(cx*44+22,cy*44+22,34,2.2);}} // 11p: the anvil's chessboard
         // chapter VI: telescope beams, the void between islands (unless the bridges shine), lines between wolves
