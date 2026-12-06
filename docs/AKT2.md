@@ -175,6 +175,7 @@ Obrázky: `docs/akt2/melky-sen-cela.png`, `melky-sen-postel.png`, `melky-sen-dve
 2. Po datech od hráčů z XI: XII, pak XIII atd., vždy jedna kapitola.
 3. XV přidá Síň bossů, XX finále aktu a hrdinu Dvojníka.
 4. **Kapitoly XII–XV hotové ve 13f (6. 12., uživatel: „chci to hotové do 15. kapitoly“):** všechny čtyři najednou, Šroub, Síň bossů, Probuzení Střelce, Barda, Stavitele, Žoldáka, Krotitele, Kovářky a Vločky. Další: XVI Bouřné výšiny.
+5. **XVI–XX hotové ve 13g** (6. 12., nenasazeno): XVI Bouřné výšiny, XVII Potopené vzpomínky, XVIII Knihovna osudu, XIX Tělo Spáče a finále aktu XX Spáčovo oko se Spáčem a hrdinou Dvojníkem (koupě po mapě `rasy`, ne odměna za Spáče – viz 3b). Akt III se připravuje.
 
 ## 8. Otázky k rozhodnutí
 1. Relikvie jako nový slot výbavy: **ano (6. 12.)**.
