@@ -95,6 +95,10 @@ async function runOne(p,J){const P=POVAHY[J.pov],isFin=chs[J.ci].maps[4]===J.map
         if(R.kst2)for(const q of R.kst2.L)if(seen(q))away(q.x,q.y,24,3);
         if(R.kdp)for(const q of R.kdp.mk)if(seen(q))away(q.x,q.y,q.r+10,4); // 13h chapter XVII: boss danger circles
         if(R.klib){for(const q of R.klib.mk)if(seen(q))away(q.x,q.y,q.r+10,4);for(const q of R.klib.ln){if(Math.random()>P.aware+.3)continue;const vx=q.x2-q.x1,vy=q.y2-q.y1,l2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((p.x-q.x1)*vx+(p.y-q.y1)*vy)/l2));away(q.x1+vx*t,q.y1+vy*t,q.w/2+12,4);}} // 13h chapter XVIII: ink circles and written lines
+        // 13h chapter XIX: flesh circles and zap lines (like XVIII), keep clear of white cells (they swallow you), and when antibodies chew a tower walk over to defend it
+        if(R.kfl){for(const q of R.kfl.mk)if(seen(q))away(q.x,q.y,q.r+10,4);for(const q of R.kfl.ln){if(Math.random()>P.aware+.3)continue;const vx=q.x2-q.x1,vy=q.y2-q.y1,l2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((p.x-q.x1)*vx+(p.y-q.y1)*vy)/l2));away(q.x1+vx*t,q.y1+vy*t,q.w/2+12,4);}
+          if(Math.random()<P.aware+.2)for(const e of R.enemies)if(e.id==='whitecell'&&!e.dead&&Math.abs(e.x-p.x)<60&&Math.abs(e.y-p.y)<60)away(e.x,e.y,e.r+22,2.5);}
+        H.anti=null;if(R.kanti&&R.towers.length&&!low&&Math.random()<P.aware+.3){let bt=null,bn=1;for(const t of R.towers){if(t.dead)continue;let n=0;for(const e of R.enemies)if(e.id==='antibody'&&!e.dead&&Math.abs(e.x-t.x)<90&&Math.abs(e.y-t.y)<90)n++;if(n>bn){bn=n;bt=t;}}if(bt&&Math.hypot(bt.x-p.x,bt.y-p.y)>50)H.anti={x:bt.x,y:bt.y+30};}
         // 13g chapter XVI: storm charge – avoid boss bolt circles; with a near-full charge head for a lightning rod (into enemies it discharges by itself within 64 px)
         if(R.kcharge){const Q=R.kcharge;for(const q of Q.bz)if(seen(q))away(q.x,q.y,q.r+10,4);
           if(Q.v>=.75&&Math.random()<P.aware+.3){let bd=1e9,gt=null;for(const q of Q.rods){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;gt=q;}}for(const t of R.towers)if(t.k==='lrod'){const d=Math.hypot(t.x-p.x,t.y-p.y);if(d<bd){bd=d;gt=t;}}
@@ -111,6 +115,8 @@ async function runOne(p,J){const P=POVAHY[J.pov],isFin=chs[J.ci].maps[4]===J.map
         if(R.built.traps&&(E('M.step')%16)>=11)for(const t of R.built.traps)if(seen(t))away(t.x,t.y,H.trapS*1.6+8,3);
         let goal=null;
         if(R.kcharge&&H.chg)goal={x:H.chg.x,y:H.chg.y,sh:1};
+        if(!goal&&R.boss&&R.boss.id==='heartboss'&&!low){const B=R.boss,d=Math.hypot(p.x-B.x,p.y-B.y)||1;if(d>95)goal={x:B.x+(p.x-B.x)/d*80,y:B.y+(p.y-B.y)/d*80,sh:1};} // 13h XIX: the heart stands still – walk into weapon range instead of kiting forever
+        if(!goal&&H.anti)goal={x:H.anti.x,y:H.anti.y};
         if(!goal&&R.kbr&&R.t>5){const Q=R.kbr;if(Q.v<.3+.35*P.aware){let bd=1e9,gt=null;for(const v of Q.L)if(v.on||v.nx){const d=Math.hypot(v.x-p.x,v.y-p.y)+(v.on?0:60);if(d<bd){bd=d;gt=v;}}if(gt&&Math.hypot(gt.x-p.x,gt.y-p.y)>24)goal={x:gt.x,y:gt.y,sh:1};}} // 13h chapter XVII: low on breath → to a bubbling vent
         if(R.kcr&&R.kcr.ph===3&&R.kcr.fw&&R.boss&&Math.random()<P.aware+.5){const C=map.size/2,S=R.boss;let bd=1e9;for(const q of E('C10_COLS')){const px=C+q[0],py=C+q[1],ux=px-S.x,uy=py-S.y,L=Math.hypot(ux,uy)||1,gx=px+ux/L*22,gy=py+uy/L*22,d=Math.hypot(gx-p.x,gy-p.y);if(d<bd){bd=d;goal={x:gx,y:gy,sh:1};}}} // 11p: the solar flare → behind a pillar
         if(R.ks&&R.ks.warn>0&&Math.random()<P.aware+.4){const o=(map.kit.mech.find(m=>m.id==='sundial')||{}),d0=60+((o.len||460)-60)*.25;goal={x:R.ks.x+Math.cos(R.ks.a)*d0,y:R.ks.y+Math.sin(R.ks.a)*d0,sh:1};} // 11k: noon → into the obelisk's shadow
@@ -152,7 +158,7 @@ async function runOne(p,J){const P=POVAHY[J.pov],isFin=chs[J.ci].maps[4]===J.map
         if(R.crystal&&R.nearCrystal&&R.crystal.hp<R.crystal.max*.75&&Math.random()<(P.aware))K.repairCrystal();}
     });
     if(st==='over')break;if(st!=='run'&&st!=='play'&&st!=='levelup'&&st!=='fuse')await p.waitForTimeout(40);}
-  const r=await p.evaluate(()=>{const K=window.__krypta,R=K.run;if(!R.over)K.finish(false);const H=window.__hb;return Object.assign({},K.lastRun||K.tmRow('death'),{gain:R.gain,cap:R.t>R.map.dur+390,t1:H.t1,c90:H.c90,vAvg:H.akN?H.akS/H.akN:null,ndAvg:H.akN?H.ndS/H.akN:null});});
+  const r=await p.evaluate(()=>{const K=window.__krypta,R=K.run;if(!R.over)K.finish(false);const H=window.__hb;return Object.assign({},K.lastRun||K.tmRow('death'),{gain:R.gain,cap:R.t>R.map.dur+390,bossHp:R.boss?Math.round(R.boss.hp/R.boss.max*100):null,t1:H.t1,c90:H.c90,vAvg:H.akN?H.akS/H.akN:null,ndAvg:H.akN?H.ndS/H.akN:null});});
   return Object.assign(r,{pov:J.pov,acc:J.acc,ci:J.ci});}
 let ji=0;await Promise.all(pages.map(async p=>{while(ji<jobs.length){const J=jobs[ji++];try{rows.push(await runOne(p,J));}catch(e){errs.push(String(e).slice(0,200));}
   if(++done%10===0)process.stdout.write(done+' ');}}));
