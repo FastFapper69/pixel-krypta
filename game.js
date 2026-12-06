@@ -5096,7 +5096,12 @@ function hurtPlayerHaz(){const p=run.p;if(run.over||run.dying||p.down)return;if(
    - numbers: kitTier (difficulty staircase), kitBoss, kitFoe (stats by chapter and role)
    What stays handmade: sprites (KIT_PROPS rows, enemy/boss rows), one signature mechanic, the boss's own attack, texts. */
 const KIT_PROPS={},kitSpr={};
-const kitSprite=k=>kitSpr[k]||(kitSpr[k]=buildSprite(KIT_PROPS[k].rows,{pal:KIT_PROPS[k].pal,mirror:KIT_PROPS[k].mirror!==false,scale:KIT_PROPS[k].big?2:1}));
+// 13e look v2: painted props. KIT_ART[k]={W,H,seed,parts:[{b:[[cx,cy,rx,ry],…],pal:[dark…light]} | {r:[[x,y,w,h,col],…]}]} (art pixels, drawn in order)
+const KIT_ART={};
+function kitArt(k){const A=KIT_ART[k];return artSprite(A.W,A.H,g=>{for(const P of A.parts){if(P.b){const m=new Uint8Array(A.W*A.H);for(const [cx,cy,rx,ry] of P.b)for(let y=Math.max(0,Math.floor(cy-ry));y<=Math.min(A.H-1,cy+ry);y++)for(let x=Math.max(0,Math.floor(cx-rx));x<=Math.min(A.W-1,cx+rx);x++){const dx=(x-cx)/rx,dy=(y-cy)/ry;if(dx*dx+dy*dy<=1)m[y*A.W+x]=1;}
+      shadeMask(g,m,A.W,A.H,P.pal,A.seed||1,P.cap||7);}
+    for(const [x,y,w,h,c] of P.r||[]){g.fillStyle=c;g.fillRect(x,y,w,h);}}});}
+const kitSprite=k=>kitSpr[k]||(kitSpr[k]=KIT_ART[k]?kitArt(k):buildSprite(KIT_PROPS[k].rows,{pal:KIT_PROPS[k].pal,mirror:KIT_PROPS[k].mirror!==false,scale:KIT_PROPS[k].big?2:1}));
 // difficulty staircase (08p): every chapter is a wall, +~4 % per map, the finale clearly harder
 function mapFoes(M){let w=0,h=0,d=0;for(const s of M.spawns||[]){if(s.from>3||(s.to!==undefined&&s.to<3))continue;const e=ENEMY_DEFS[s.e];if(!e)continue;w+=s.w;h+=s.w*e.hp;d+=s.w*e.dmg;}
   return w?{hp:h/w,hit:d/w*(1+3*.08)}:{hp:40,hit:10};}
@@ -5144,13 +5149,38 @@ function buildKit(id){const def=MAPS[id],K=def.kit,size=def.size,rng=mulberry32(
   const tiled=(x,y)=>TILE&&(lay==='plaza'?Math.abs(x-C)<R&&Math.abs(y-C)<R:lay==='arena'?Math.hypot(x-C,y-C)<R:false);
   let zone=null;if(ZONE){const N=noiseField(size,size,K.zone.cells||120,rng),th=K.zone.thr||.62;zone=new Uint8Array(size*size);
     for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=y*size+x;if(N[i]>th&&Math.hypot(x-C,y-C)>90&&!(pm&&pm(x,y)>.4)&&!tiled(x,y))zone[i]=1;}}
-  const G=paintGround(size,rng,[110,18],(wx,wy,x,y,n1,n2,hn,b,i)=>{const A=size*Z,ed=Math.min(x,y,A-1-x,A-1-y);
-    if(ed<TB){const v=hashN(x>>2,y>>2,3)*.5+hashN(x,y>>1,4)*.3+(ed/TB)*.4+(b-.5)*.2;return palPick(WL,v);}
+  // 13e look v2 (kit.look, opt-in): terraces with cliff faces, a cliff edge instead of the brick wall, rimmed/cobbled paths, meadows
+  const LK=K.look||null,RL=LK&&LK.relief,FACE=RL?RL.face||8:8,CLF=LK&&LK.cliff?H(LK.cliff):null,SKY=LK&&LK.sky?H(LK.sky):null,MD=LK&&LK.meadow,MEAD=MD?H(MD.pal):null,MFL=MD&&MD.fl?H(MD.fl):null;
+  let lev=null,fd=null,NM=null;
+  if(LK&&(RL||LK.edge)){const NR=RL?noiseField(size,size,RL.cells||150,rng):null,NE=noiseField(size,size,36,rng),t=RL?RL.thr||[.56,.7]:0,fl=RL?RL.flat||120:0;lev=new Int8Array(size*size);fd=new Uint8Array(size*size);
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=y*size+x;let L=0;if(NR){const d=Math.hypot(x-C,y-C),n=NR[i]-(d<fl?(1-d/fl)*.5:0);L=n>t[1]?2:n>t[0]?1:0;}
+      if(LK.edge){const ed=Math.min(x,y,size-1-x,size-1-y);if(ed<4+NE[i]*8)L=-1;else if(ed<26)L=0;}lev[i]=L;}
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=y*size+x,L=lev[i];for(let d=1;d<=FACE+6&&y-d>=0;d++)if(lev[i-d*size]>L){fd[i]=d;break;}}}
+  if(MD)NM=noiseField(size,size,MD.cells||90,rng);
+  const lit3=(c,k)=>[clamp(c[0]*k,0,255),clamp(c[1]*k,0,255),clamp(c[2]*k,0,255)];
+  const G=paintGround(size,rng,[110,18],(wx,wy,x,y,n1,n2,hn,b,i)=>{
+    if(lev){const L=lev[i],d=fd[i];
+      if(d&&d<=FACE&&CLF){if(L>=0&&pm&&pm(wx,wy)>.5)return palPick(PATH,(d&1)?.8:.25);
+        let v=.8-d/FACE*.62+(hashN(wx>>1,wy>>2,11)-.5)*.22+(b-.5)*.14;if(hashN((wx/3)|0,1,12)>.78)v-=.14;if(d===1)v=.99;return palPick(CLF,v);}
+      if(L<0)return SKY?(hn>.9985?[255,250,220]:palPick(SKY,wy/size*.55+n1*.35+(b-.5)*.16)):hex2rgb(def.amb||'#101018');
+      let c=col0(wx,wy,x,y,n1,n2,hn,b,i);if(L>0)c=lit3(c,1+.08*L);
+      if(d>FACE)c=lit3(c,1-.34*(1-(d-FACE)/6));
+      else if(wy<size-1&&lev[i+size]<L)c=lit3(c,1.2);
+      else if((wy>0&&lev[i-size]<L)||(wx>1&&lev[i-2]<L)||(wx<size-2&&lev[i+2]<L))c=lit3(c,.7);else if(wx>2&&wx<size-3&&(lev[i-3]>L||lev[i+3]>L))c=lit3(c,.86);
+      return c;}
+    return col0(wx,wy,x,y,n1,n2,hn,b,i);});
+  function col0(wx,wy,x,y,n1,n2,hn,b,i){const A=size*Z,ed=Math.min(x,y,A-1-x,A-1-y);
+    if(ed<TB&&!(LK&&LK.edge)){const v=hashN(x>>2,y>>2,3)*.5+hashN(x,y>>1,4)*.3+(ed/TB)*.4+(b-.5)*.2;return palPick(WL,v);}
     if(zone&&zone[i]){const edge=!zone[Math.min(size*size-1,i+size*2)]||!zone[Math.max(0,i-size*2)];let c=palPick(ZONE,n2*.55+n1*.25+hn*.15+(b-.5)*.2-(edge?.3:0));if(SPK&&hn>.993)c=SPK;return c;}
     if(tiled(wx,wy)){const s=K.tileS||20,gx=wx%s,gy=(wy+((wx/s|0)&1)*(s>>1))%s;let v=n1*.4+hn*.2+(b-.5)*.2+.2;if(gx<1||gy<1)v-=.45;else if(gx<2||gy<2)v+=.2;return palPick(TILE,v);}
-    if(pm){const q=pm(wx,wy);if(q>.5)return palPick(PATH,n1*.45+hn*.25+(b-.5)*.2+(q<.75?-.18:.1));}
-    let v=n1*.5+n2*.32+hn*.1+(b-.5)*.2;const rp=Math.sin((wx+wy*.45+n2*46)*.55);if(rp>.94&&n1>.3)v+=.16;else if(rp<-.93&&n1>.3)v-=.12;
-    if(ACC&&n2>.74&&hn>.2)return palPick(ACC,n1*.6+hn*.3+(b-.5)*.2);let col=palPick(BASE,v);if(SPK&&hn>.997)col=SPK;return col;});
+    let rimD=0;if(pm){const q=pm(wx,wy)+(LK&&LK.rim?(n2-.5)*.24:0);if(q>.5){let v=n1*.45+hn*.25+(b-.5)*.2+(q<.75?-.18:.1);
+        if(LK&&LK.rim&&q<.58)return palPick(PATH,.02+(b-.5)*.1);
+        if(LK&&LK.cobble){const s=LK.cobble,ry=(wy/(s-1))|0,cx=wx+(ry&1)*(s>>1),m=cx%s<1||wy%(s-1)<1;v=m?.08:.42+(hashN((cx/s)|0,ry,5)-.5)*.7+(b-.5)*.12+(cx%s<2||wy%(s-1)<2?.14:0);}
+        return palPick(PATH,v);}
+      if(LK&&LK.rim&&q>.4)rimD=1;}
+    if(NM&&NM[i]+(b-.5)*.06+(n2-.5)*.1>(MD.thr||.6)){if(MFL&&hn>.975)return MFL[(hashN(wx>>1,wy>>1,9)*MFL.length)|0];return palPick(MEAD,n1*.45+n2*.35+hn*.12+(b-.5)*.2-(rimD?.2:0));}
+    let v=n1*.5+n2*.32+hn*.1+(b-.5)*.2-(rimD?.18:0);const rp=Math.sin((wx+wy*.45+n2*46)*.55);if(rp>.94&&n1>.3)v+=.16;else if(rp<-.93&&n1>.3)v-=.12;
+    if(ACC&&n2>.74&&hn>.2)return palPick(ACC,n1*.6+hn*.3+(b-.5)*.2);let col=palPick(BASE,v);if(SPK&&hn>.997)col=SPK;return col;}
   const g=G.g,lights=[],props=[];
   // ground bits: tufts, pebbles, specks in the chapter's colours
   if(K.bits)for(let k=0;k<size*size/650;k++){const x=20+rng()*(size-40),y=20+rng()*(size-40);if(zone&&zone[(y|0)*size+(x|0)])continue;const X=Math.round(x*Z),Y=Math.round(y*Z),b=K.bits[(rng()*K.bits.length)|0],r=rng();
@@ -5179,6 +5209,9 @@ function buildKit(id){const def=MAPS[id],K=def.kit,size=def.size,rng=mulberry32(
   // props: at = any | ring (circle of radius ring) | edge (near the wall) | zone (inside the special ground) | path (on the paths)
   for(const P of K.props||[]){const ks=[].concat(P.k);for(let k=0,t=0;k<P.n&&t<P.n*30;t++){let x,y;
       if(P.at==='ring'){const a=k/P.n*6.283+(P.off||0);x=C+Math.cos(a)*P.ring;y=C+Math.sin(a)*P.ring*(P.sq||1);}
+      else if(P.at==='grove'){if(!P._c||P._i>=(P.per||6)){let cx,cy,q=0;do{cx=70+rng()*(size-140);cy=70+rng()*(size-140);}while(++q<40&&(Math.hypot(cx-C,cy-C)<(P.out||170)||(pm&&pm(cx,cy)>.3)));P._c=[cx,cy];P._i=0;
+          if(P.patch){const gr=P.gr||46;g.fillStyle=P.patch;for(let yy=-gr;yy<gr;yy++)for(let xx=-gr*1.3;xx<gr*1.3;xx++){const dd=(xx*xx)/(gr*gr*1.69)+(yy*yy)/(gr*gr);if(dd<.8&&.8-dd>B4[((cy+yy)&3)*4+((cx+xx)&3)]/16*1.1+.05&&!(pm&&pm(cx+xx,cy+yy)>.4))g.fillRect(Math.round((cx+xx)*Z),Math.round((cy+yy)*Z),Z,Z);}}}
+        const a=rng()*6.283,d=Math.sqrt(rng())*(P.gr||46);x=P._c[0]+Math.cos(a)*d*1.3;y=P._c[1]+Math.sin(a)*d;P._i++;if(x<30||y<30||x>size-30||y>size-30){continue;}}
       else if(P.at==='edge'){const s=(rng()*4)|0,u=40+rng()*(size-80),d=30+rng()*50;[x,y]=s===0?[u,d]:s===1?[u,size-d]:s===2?[d,u]:[size-d,u];}
       else{x=40+rng()*(size-80);y=40+rng()*(size-80);}
       if(P.at!=='ring'){if(Math.hypot(x-C,y-C)<(P.at==='zone'?90:70))continue;if(P.at==='zone'?!inZ(x,y):inZ(x,y))continue;if(pm&&(P.at==='path'?pm(x,y)<.5:pm(x,y)>.3))continue;if(!free(x,y,P.r||24))continue;}
