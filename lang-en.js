@@ -1,6 +1,18 @@
 /* English translation. Keys are the exact Czech texts from index.html (_t('…') calls and static HTML).
    When you add or change a Czech text, add/update its line here. Check: node tests/tools/i18n.js */
 window.KRYPTA_EN={
+"Akt II: kapitoly XVI–XX":"Act II: chapters XVI–XX",
+"Kapitoly XVI až XX":"Chapters XVI to XX",
+"Bouře, potopa, knihovna, obr a jeho oko.":"Storm, flood, library, a giant and his eye.",
+"Finále aktu: Spáč":"Act finale: The Sleeper",
+"Otevři mu oko, poraz svůj stín, zazpívej.":"Open his eye, beat your shadow, sing.",
+"Nový hrdina: Dvojník":"New hero: Doppel",
+"Jeho stín jde o takt pozadu a střílí s ním.":"His shadow trails a bar behind and fires too.",
+"Mechaniky: náboj, dech, proud, kletby, inkoust, tep a protilátky.":"Mechanics: charge, breath, current, curses, ink, heartbeat and antibodies.",
+"Čtyři věže, pět setů (jeden šestikusový) a 25 relikvií.":"Four towers, five sets (one with six pieces) and 25 relics.",
+"Probuzení Pirátky, Astry, Nyx, Révy a Paladina.":"Awakening for Pirate, Astra, Nyx, Vine and Paladin.",
+"Čtyři mazlíčci, pět hledaných nepřátel a nové skladby.":"Four pets, five wanted enemies and new songs.",
+
 'Popisy map ukazují skutečnou délku (nejvýš 5:30).':'Map descriptions show the real length (at most 5:30).',
 'Text na kartách nové úrovně už nedojíždí k okraji.':'Level-up card text no longer runs into the edge.',
 'Fúze na Kostnici':'Fusion in the Ossuary',

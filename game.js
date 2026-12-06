@@ -4598,7 +4598,7 @@ function fitApp(){try{const sa=window.navigator.standalone===true||matchMedia('(
   let h=Math.max(window.innerHeight||0,document.documentElement.clientHeight||0);
   if(sa&&(/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))){const land=(window.innerWidth||0)>(window.innerHeight||0);h=Math.max(h,land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height));}
   document.documentElement.style.setProperty('--appH',h+'px');document.documentElement.style.setProperty('--kw',Math.min(360,Math.floor(((window.innerWidth||360)-16)/2)*2)+'px');fitApp.info={sa,h,ih:window.innerHeight,ch:document.documentElement.clientHeight,sh:screen.height,sw:screen.width};}catch(_){}}
-const GAME_VER='2026-11-13f';
+const GAME_VER='2026-11-13g';
 fitApp();addEventListener('resize',()=>{fitApp();resize();try{if(state==='menu')fitMenuCur();}catch(_){}});addEventListener('orientationchange',()=>setTimeout(()=>{fitApp();resize();},250));
 
 /* ============ state ============ */
@@ -13600,6 +13600,8 @@ function drawMateArrow(g,ox,oy){const m=coMate();if(!m)return;const cx=m.x+ox,cy
 /* ============ news (what's new popup), install to home screen, result sharing ============ */
 // newest first; v must grow (date + letter). Shown once per new version, all of it under menu "Novinky".
 const NEWS=[
+ {v:'2026-11-13g',d:'6. 12. 2026',t:_t('Akt II: kapitoly XVI–XX'),hl:[{ic:'map:oko',t:_t('Kapitoly XVI až XX'),d:_t('Bouře, potopa, knihovna, obr a jeho oko.')},{ic:'boss:sleeper',t:_t('Finále aktu: Spáč'),d:_t('Otevři mu oko, poraz svůj stín, zazpívej.')},{ic:'hero:doppel',t:_t('Nový hrdina: Dvojník'),d:_t('Jeho stín jde o takt pozadu a střílí s ním.')}],
+  items:[_t('Mechaniky: náboj, dech, proud, kletby, inkoust, tep a protilátky.'),_t('Čtyři věže, pět setů (jeden šestikusový) a 25 relikvií.'),_t('Probuzení Pirátky, Astry, Nyx, Révy a Paladina.'),_t('Čtyři mazlíčci, pět hledaných nepřátel a nové skladby.')]},
  {v:'2026-11-13f',d:'6. 12. 2026',t:_t('Akt II: kapitoly XII–XV'),hl:[{ic:'map:orloj',t:_t('Kapitoly XII až XV'),d:_t('Strach, hodiny, kořeny a mosazné město.')},{ic:'hero:screw',t:_t('Nový hrdina: Šroub'),d:_t('Stojí, natahuje pero, pak vyrazí silnější.')},{ic:'boss:clocktower',t:_t('Síň bossů'),d:_t('Po Orloji: pět bossů kapitoly za sebou.')}],
   items:[_t('Mechaniky: strach, čas, kořeny, houby, ozubená kola a pára.'),_t('Pět věží, čtyři sety (jeden šestikusový) a 20 relikvií.'),_t('Probuzení dalších sedmi hrdinů, i Vločky.'),_t('Čtyři mazlíčci, čtyři hledaní nepřátelé a nové skladby.')]},
  {v:'2026-11-13e',d:'6. 12. 2026',t:_t('Akt II: Mělký sen'),hl:[{ic:'map:polstare',t:_t('Kapitola XI Mělký sen'),d:_t('Pět map, sen mrká a dveře nikam nevedou.')},{ic:'hero:luna',t:_t('Nová hrdinka: Luna'),d:_t('Snové bubliny uspí nepřátele, prasknou řetězově.')},{ic:'boss:sandman',t:_t('Relikvie a Probuzení'),d:_t('Nový slot výbavy, Rytíř a Mág se probudí.')}],
