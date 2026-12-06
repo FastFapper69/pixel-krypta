@@ -6491,7 +6491,7 @@ function curseOpen(){const R=run.kcu;R.due=0;const free=Object.keys(CURSES).filt
   const two=withRng('u',()=>{const a=free.slice();for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,2);});
   if(run.pls||isGuest()){curseApply(two[0]);toast(_t('Knihovna píše: ')+CURSES[two[0]].name,2600);return;} // co-op: no window, the library picks
   $('#luTitle').textContent=_t('Knihovna píše…');const list=$('#luList');list.innerHTML='';
-  two.forEach((id,idx)=>{const C=CURSES[id],b=luCard({icon:C.ic,name:C.name,desc:''},idx,false),nb=t=>t.replace(/ (%|×)/g,' $1');b.dataset.cu=id;b.querySelector('.st').innerHTML='<span>'+nb(C.bad)+'</span> <span><b>'+nb(C.good)+'</b></span>';
+  two.forEach((id,idx)=>{const C=CURSES[id],b=luCard({icon:C.ic,name:C.name,desc:''},idx,false),nb=t=>t.replace(/ (%|×)/g,' $1');b.dataset.cu=id;b.querySelector('.st').innerHTML='<span style="flex-basis:100%;white-space:normal">'+nb(C.bad)+'</span><span style="flex-basis:100%;white-space:normal"><b>'+nb(C.good)+'</b></span>';
    b.addEventListener('click',()=>{if(state!=='levelup')return;run.luT=0;sfx('ui');curseApply(id);toast(_t('Kletba: ')+C.name,1800);if(run.pending>0)openLevelUp();else setState('play');});list.appendChild(b);});
   const H=$('#luHint');if(H){H.hidden=false;H.innerHTML=_t('Vyber kletbu. Každá má i výhodu.');}
   run.luT=!luEasy()?LU_TIME:0;run.luTick=3;$('#luTime').hidden=!run.luT;$('#luTime').className='lutime';luBar();
