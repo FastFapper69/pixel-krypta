@@ -94,6 +94,7 @@ async function runOne(p,J){const P=POVAHY[J.pov],isFin=chs[J.ci].maps[4]===J.map
         if(R.ksr)for(const q of R.ksr.L)if(q.arm>0&&q.k==='r'&&seen(q))away(q.x,q.y,46,3);
         if(R.kst2)for(const q of R.kst2.L)if(seen(q))away(q.x,q.y,24,3);
         if(R.kdp)for(const q of R.kdp.mk)if(seen(q))away(q.x,q.y,q.r+10,4); // 13h chapter XVII: boss danger circles
+        if(R.klib){for(const q of R.klib.mk)if(seen(q))away(q.x,q.y,q.r+10,4);for(const q of R.klib.ln){if(Math.random()>P.aware+.3)continue;const vx=q.x2-q.x1,vy=q.y2-q.y1,l2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((p.x-q.x1)*vx+(p.y-q.y1)*vy)/l2));away(q.x1+vx*t,q.y1+vy*t,q.w/2+12,4);}} // 13h chapter XVIII: ink circles and written lines
         // 13g chapter XVI: storm charge – avoid boss bolt circles; with a near-full charge head for a lightning rod (into enemies it discharges by itself within 64 px)
         if(R.kcharge){const Q=R.kcharge;for(const q of Q.bz)if(seen(q))away(q.x,q.y,q.r+10,4);
           if(Q.v>=.75&&Math.random()<P.aware+.3){let bd=1e9,gt=null;for(const q of Q.rods){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;gt=q;}}for(const t of R.towers)if(t.k==='lrod'){const d=Math.hypot(t.x-p.x,t.y-p.y);if(d<bd){bd=d;gt=t;}}
@@ -128,6 +129,9 @@ async function runOne(p,J){const P=POVAHY[J.pov],isFin=chs[J.ci].maps[4]===J.map
         if(P.jitter){const a=Math.random()*6.283;fx+=Math.cos(a)*P.jitter;fy+=Math.sin(a)*P.jitter;}
         const L=Math.hypot(fx,fy);return L>.12?{x:fx/L,y:fy/L}:{x:0,y:0};}
       function pickCard(K,R,P,H){const cards=[...document.querySelectorAll('#luList button')];if(!cards.length){K.step(DT);return;}
+        if(cards[0].dataset.cu){const PR={chaos:['crowd','swift','even','heavy','fragile','noheal'],safe:['heavy','crowd','swift','even','fragile','noheal'],dmg:['even','fragile','noheal','swift','crowd','heavy'],
+          greed:['crowd','swift','heavy','even','fragile','noheal'],fuse:['even','heavy','crowd','swift','fragile','noheal'],std:['crowd','heavy','swift','even','fragile','noheal']}[P.cards]||[];
+          const sc=el=>{const i=PR.indexOf(el.dataset.cu);return (i<0?9:i)+(P.cards==='chaos'?Math.random()*4:0);};cards.sort((x,y)=>sc(x)-sc(y));cards[0].click();(R.qc||(R.qc={})).botCu=(R.qc.botCu||'')+cards[0].dataset.cu+' ';K.step(DT);return;} // 13h curse window: pick by personality
         if(!H.names){H.names={};const W=E('WEAPONS'),PS=E('PASSIVES');for(const id in W)H.names[W[id].name]=['w',id];for(const id in PS)H.names[PS[id].name]=['p',id];}
         const fus=JSON.parse(H.fus),own=R.W,hp=R.p.hp/R.p.max;let best=null,bs=-1e9;
         for(const el of cards){const h3=el.querySelector('h3'),nm=h3.firstChild?h3.firstChild.textContent.trim():h3.textContent,f=el.classList.contains('fuse'),info=H.names[nm]||['?',''],[k,id]=info,have=k==='w'&&own[id];

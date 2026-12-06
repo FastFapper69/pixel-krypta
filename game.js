@@ -339,6 +339,15 @@ const ENEMY_DEFS={
   '.....s','.s...s','..s.pp','...pPP','sspPyP','...pPP','..s.pp','.s...s','.....s']},
  fishschool:{name:_t('Hejno'),...kitFoe(16,'swarm'),beh:'school',pal:{b:'#5a8aa8',B:'#a8d0e8',w:'#ffffff',k:'#0a1420',y:'#ffe866'},rows:[
   '....bb','..bbBB','.bBkBB','.bBBBB','..bbbb','....b.','...b..']},
+ // 13h chapter XVIII Knihovna osudu (rows are left halves, mirrored): pages flutter in swarms, the blot splits in two, the scribe writes lines (beams a bar ahead), the tome stands still like a book until you come close
+ flypage:{name:_t('Stránka'),...kitFoe(17,'swarm'),beh:'wave',fly:1,pal:{w:'#d8ccb0',W:'#f4ecd8',k:'#3a2a20',r:'#a8302a'},rows:[
+  '....ww','..wwWW','.wWWkW','wWWWWW','.wWkkW','..wWWr','...ww.']},
+ inkblot:{name:_t('Kaňka'),...kitFoe(17,'grunt'),beh:'chase',die:'blot',pal:{k:'#0a0612',p:'#24163a',P:'#3e2a5e',w:'#ffffff',y:'#ffe866'},rows:[
+  '......','...kkk','..kppp','.kpPPp','kppPwp','kpppyp','kpppPp','.kpppp','k.kppp','...k.k']},
+ scribe:{name:_t('Písař'),...kitFoe(17,'ranged'),beh:'scribe',pal:{h:'#3a2a4a',H:'#5a4470',k:'#0a0610',y:'#ffe08a',r:'#e8dcc0',q:'#ffffff',i:'#1a0a2a'},rows:[
+  '....hh','...hHH','..hHkk','..hkky','..hHkk','.hhHHH','qhHHrr','.qHHrr','..iHHH','..hHHH','..hhhh','..kk.k']},
+ tome:{name:_t('Svazek'),...kitFoe(17,'tank'),beh:'tome',pal:{b:'#4a1a14',B:'#7a2a20',y:'#ffe866',k:'#1a0a08',g:'#c8962a',p:'#e8dcc0'},rows:[
+  '.bbbbb','bBBBBB','bBgBBB','bByBBB','bBBBBB','bBkkkk','bBBBBB','bBgggg','bBBBBB','bBBBBB','pbbbbb','.kk.kk']},
  mortar:{name:_t('Minometčík'),hp:30,spd:20,dmg:12,r:5,xp:4,beh:'mortar',pal:{a:'#e0b088',b:'#6a7a4a',c:'#9a3a2a',d:'#2a2a34',e:'#ffb040'},rows:[
   '.....d','....de','...bbd','..bbbb','.bbbbb','.aapaa','.aaaaa','.ccccc','cccddd','.cc.cc','.dd.dd']}
 };
@@ -635,7 +644,28 @@ const BOSS_DEFS={
  oblivion:{name:_t('Zapomnění'),...kitBoss(16,4,1),spd:19,r:23,pat:'kit',big:1,pal:{f:'#b8c8dc',F:'#e4eefa',g:'#6a7a98',d:'#2a3650',k:'#04060e',e:'#7affff',b:'#a8e8ff'},rows:[
   '......ggg','....ggfff','...gfFFFF','..gfFFFgg','..gfFFgee','.gfFFFgek','.gfFFFgek','.gfFFFgek','.gfFFFFge','gffFFFFgg','gfFfFFfFF','gf.fF.fFf','g..f..fF.','.b.g..g.f','b...b..g.','..b....b.'],
   kit:{move:'keep',keep:[130,90],moves:[{on:'beat',every:2,do:'ring',n:12,spd:40},{on:'bar',every:2,at:1,do:'fan',n:7,spread:.3},{on:'bar',every:4,at:2,do:'summon',e:'angler',n:3}],
-   ph2:{at:.5,txt:_t('Zapomnění se rozlévá do celé propasti!'),fast:.6,mf:'ph2',add:[{on:'bar',every:2,at:1,do:'ring',n:18,spd:44}]},own:'oblivion'}}, sphinx:{name:_t('Sfinga, strážkyně brány'),hp:11500,spd:22,dmg:20,r:17,pat:'sphinx',big:1,pal:{a:'#e0b868',b:'#a8783a',u:'#2a4ab0',y:'#f6c744',f:'#d8a868',o:'#7affff'},
+   ph2:{at:.5,txt:_t('Zapomnění se rozlévá do celé propasti!'),fast:.6,mf:'ph2',add:[{on:'bar',every:2,at:1,do:'ring',n:18,spd:44}]},own:'oblivion'}},
+ // 13h chapter XVIII Knihovna osudu (danger circles and written lines go through the chapter layer KIT_MECH.lib: a bar of warning, then ink bursts out)
+ librarian:{name:_t('Knihovník'),...kitBoss(17,0,0),spd:17,r:18,pat:'kit',pal:{g:'#8a8a98',G:'#c8c8d4',s:'#e8c8a8',k:'#0a0610',y:'#ffe08a',c:'#3a2a4a',C:'#5a4470',w:'#ffffff'},rows:[
+  '......ggg','.....gGGG','....gGGGG','....gssss','....skkys','....sskks','.....ssss','...cccsss','..cCCCccc','.cCCCCCCC','cCCwCCCCC','cCCCCCCCC','.cCCCCCCC','..cCC.cCC','..kkk.kkk'],
+  kit:{move:'chase',moves:[{on:'beat',every:3,do:'ring',n:10,spd:38},{on:'bar',every:4,at:3,do:'summon',e:'flypage',n:5}],
+   ph2:{at:.5,txt:_t('Knihovník zavřel všechny dveře!'),fast:.6,add:[{on:'bar',every:2,do:'ring',n:14,spd:42}]},own:'librarian'}},
+ quillmaster:{name:_t('Mistr pera'),...kitBoss(17,1,0),spd:20,r:19,pat:'kit',pal:{q:'#f4ecd8',Q:'#ffffff',h:'#2a2a4a',H:'#4a4a7a',k:'#0a0a14',y:'#ffe08a',i:'#1a0a2a'},rows:[
+  '........q','.......qQ','......qQq','.....qQq.','....hhq..','...hHHHh.','..hHkkHH.','..hHkyHH.','..hHkkHH.','.hhHHHHHH','hHHHiHHHH','hHHHHHiHH','.hHHHHHHH','..hHH.hHH','..kkk.kkk'],
+  kit:{move:'keep',keep:[140,100],moves:[{on:'beat',every:2,do:'aimed',n:2,spd:56},{on:'bar',every:4,at:2,do:'summon',e:'scribe',n:2}],
+   ph2:{at:.5,txt:_t('Mistr pera píše dvěma rukama!'),fast:.6,add:[{on:'bar',every:2,at:1,do:'fan',n:7,spread:.25}]},own:'quillmaster'}},
+ blotking:{name:_t('Král kaněk'),...kitBoss(17,2,0),spd:15,r:21,pat:'kit',pal:{k:'#0a0612',p:'#24163a',P:'#3e2a5e',l:'#6a4a9a',w:'#ffffff',y:'#ffe866',g:'#c8962a'},rows:[
+  '...g.g.g.','...ggggg.','....ggggg','..kkkkkkk','.kpppPPPp','kppPPPPPp','kpPPPkwkP','kpPPPkykP','kpPPPPPPP','kppPPPPPp','kpppPlPPp','.kpppppPp','k.kppppkp','...kk.k.k'],
+  kit:{move:'chase',moves:[{on:'beat',every:2,do:'ring',n:10,spd:40},{on:'bar',every:4,at:3,do:'summon',e:'inkblot',n:3}],
+   ph2:{at:.5,txt:_t('Král kaněk se rozlil po celé síni!'),fast:.6,add:[{on:'bar',every:2,do:'ring',n:16,spd:44}]},own:'blotking'}},
+ censor:{name:_t('Cenzor'),...kitBoss(17,3,0),spd:22,r:19,pat:'kit',pal:{b:'#14141a',B:'#2a2a34',r:'#c8302a',R:'#ff5a4a',k:'#000000',y:'#ffe08a',s:'#c8c0b0'},rows:[
+  '.....bbbb','....bBBBB','...bBBBBB','...bBkkkk','...bBkyyk','...bBkkkk','...bbBBBB','..rrrrrrr','.bBBBBBBB','bBBRBBBBB','bBBBBBRBB','bBBBBBBBB','.bBBBBBBB','..bBB.bBB','..kkk.kkk'],
+  kit:{move:'dash',dash:3.4,moves:[{on:'bar',every:2,at:1,do:'fan',n:6,spread:.25},{on:'bar',every:4,at:3,do:'summon',e:'tome',n:1}],onDash:[{do:'ring',n:12,spd:40}],
+   ph2:{at:.5,txt:_t('Cenzor škrtá všechno!'),fast:.6,add:[{on:'beat',every:3,do:'aimed',n:2,spd:58}]},own:'censor'}},
+ chronicler:{name:_t('Kronikářka'),...kitBoss(17,4,1),spd:19,r:23,pat:'kit',big:1,pal:{w:'#e8dcc0',W:'#fff6e0',g:'#c8962a',G:'#ffd060',d:'#3a2a4a',D:'#5a4470',k:'#0a0610',e:'#7affff',i:'#1a0a2a'},rows:[
+  '......GGG','.....GgGG','....gggGg','....dDDDD','...dDkkkk','...dDkeek','...dDkkek','...dDDkkk','..ddDDDDD','.dDDwwwww','dDDDwWiWW','dDDDwWWiW','dDDDwWWWW','.dDDwwwww','..dDDDDDD','.dDDD.dDD','dDDD..dDD','.kkk..kkk'],
+  kit:{move:'keep',keep:[130,90],moves:[{on:'beat',every:2,do:'ring',n:12,spd:40},{on:'bar',every:2,at:1,do:'fan',n:7,spread:.3},{on:'bar',every:4,at:2,do:'summon',e:'scribe',n:2}],
+   ph2:{at:.5,txt:_t('Kronikářka obrací list!'),fast:.6,add:[{on:'bar',every:2,at:1,do:'ring',n:18,spd:44}]},own:'chronicler'}}, sphinx:{name:_t('Sfinga, strážkyně brány'),hp:11500,spd:22,dmg:20,r:17,pat:'sphinx',big:1,pal:{a:'#e0b868',b:'#a8783a',u:'#2a4ab0',y:'#f6c744',f:'#d8a868',o:'#7affff'},
   rows:['.....yyyy','....yuuyu','...yuuyyy','...uyffff','...yufoff','...uyffff','...yuffff','....yyfff','.....yyyy','...aaaaaa','.aaaaaaaa','aaaaaaaaa','aabaaaaba','aabaaaaba','.abaaaaba','.aaa.aaa.','.bb...bb.']}
 };
 // 12u (audit grafiky B1): úhoř a Stín pod ledem už nejsou kopie Červa
@@ -889,6 +919,9 @@ const C16G=['#3e5048','#44564c','#4a5c52','#506258','#56685e'],C16P=['#22262e','
 // 13h chapter XVII Potopené vzpomínky: sea floor teal, pale sand, blue-black trench cliffs, deep water instead of sky, seagrass, coral bits
 const C17G=['#1c3840','#203e46','#24444c','#284a52','#2c5058'],C17P=['#1a2224','#5e5a4a','#6e6a58','#7e7a66','#8e8a74'],C17CL=['#02060c','#061220','#0a1c2e','#10283e','#18364e','#224660','#2c5672'],C17SK=['#02060e','#05101e','#081a30','#0c2642'],
   C17M=['#24524a','#2a5a50','#306256','#366a5c'],C17F=['#ff8a6a','#ffd0a0','#a8f0ff'],C17B=[['#14303a','#a8f0ff'],['#14303a','#ff9a7a']],C17W=['#02060c','#060e18','#0a1622','#0e1e2c'];
+// 13h chapter XVIII Knihovna osudu: dark oak floor, parquet aisles, carpets (meadow), wooden galleries for cliffs, the void between the shelves instead of sky
+const C18G=['#3a2a22','#40302a','#46362e','#4c3c32','#524238'],C18P=['#1e140e','#6a4a30','#7a563a','#8a6244','#9a6e4e'],C18CL=['#0a0604','#140c08','#1e140e','#2a1c14','#38261a','#4a3222','#5e402c'],C18SK=['#06040a','#0c0814','#140e20','#1c142c'],
+  C18M=['#4a1c1c','#521e20','#5a2224','#622628'],C18F=['#e8dcc0','#ffd060','#c8a070'],C18B=[['#2a1c14','#e8dcc0'],['#2a1c14','#ffd060']],C18W=['#0a0604','#120c08','#1a120c','#221810'];
 // doors (kit.mech doors + the door props at the same spots): [x1,y1,x2,y2] relative to the map centre, entering one leaves through the other
 const C11_DOORS={ovci:[[-300,-150,300,200],[260,-250,-280,250]],mesic:[[-330,-60,320,80]],ukolebavka:[[-190,-210,190,210],[210,-190,-210,190]]};
 const c11Doors=id=>C11_DOORS[id].flatMap(([a,b,c,d])=>[{k:'c11_door',x:a,y:b,light:{r:70,col:'#ffe9a8',a:.8,dy:20}},{k:'c11_door',x:c,y:d,light:{r:70,col:'#ffe9a8',a:.8,dy:20}}]);
@@ -1282,7 +1315,8 @@ const MAP_TIER={
   hlubiny:[26,1.3,780,3.45,0.68],houby:[29,1.3,795,3.65,0.68],koreny:[26,1.3,810,3.48,0.68],svetluny:[35,1.3,825,3.93,0.68],praotec:[40,1.3,900,4.5,0.6],
   mosaz:[36,1.3,840,4.15,0.6],kola:[30,1.3,855,4.37,0.6],kotelna:[38,1.3,870,4.66,0.6],stroj:[33,1.3,885,4.61,0.6],orloj:[53,1.3,960,5,0.5],
   utesy:[32,1.3,900,4,0.53],mlyny:[33,1.3,915,4.2,0.53],hromy:[34,1.3,930,4.4,0.53],oblaka:[36,1.3,945,4.4,0.53],hnizdo:[44,1.3,1020,4.4,0.45],
-  zhrbitov:[30,1.3,960,4.4,0.47],zpoust:[28,1.3,975,4.5,0.47],zkovarna:[28,1.3,990,4.5,0.47],zpristav:[28,1.3,1005,4.6,0.4],zapomneni:[26,1.3,1080,4.4,0.28]}; // VII schod
+  zhrbitov:[30,1.3,960,4.4,0.47],zpoust:[28,1.3,975,4.5,0.47],zkovarna:[28,1.3,990,4.5,0.47],zpristav:[28,1.3,1005,4.6,0.4],zapomneni:[26,1.3,1080,4.4,0.28],
+  regaly:[21,1.3,1020,3.8,0.42],pisarna:[23,1.3,1035,4.0,0.42],kanky:[22,1.3,1050,3.9,0.42],archiv:[23,1.3,1065,4.1,0.36],osud:[23,1.3,1140,4.3,0.3]}; // VII schod
 // 13e chapter XI Mělký sen (maps added here so MAP_TIER/kitTier and the loop below see them)
 Object.assign(MAPS,{
  polstare:{name:_t('Polštářové kopce'),desc:_t('Mělký sen: pastelové kopce, polštáře a lampy, které nikomu nesvítí. Každé čtyři takty <b>sen mrkne</b>: takt předem uvidíš obrysy a nepřátelé pak skočí o kus blíž k tobě. Vydrž 5:30 a poraz Nočního hlídače.'),dur:330,size:1000,seed:1107,style:'kit',grade:'#ffc8e8',gradeA:.10,dark:.28,amb:'#2a2458',ambient:'mote',c1:'#8d7aba',
@@ -1707,6 +1741,71 @@ Object.assign(MAPS,{
   spawns:[{e:'angler',from:0,w:3},{e:'fishschool',from:0,w:4},{e:'urchin',from:1,w:1},{e:'drowndiver',from:1,w:2},{e:'golem',from:3,w:1}],
   elites:[{t:50,e:'angler'},{t:110,e:'drowndiver'},{t:170,e:'urchin'},{t:230,e:'golem'},{t:290,e:'angler'},{t:350,e:'drowndiver'},{t:400,e:'golem'}],
   events:[{t:80,type:'ring',e:'fishschool',n:32},{t:150,type:'ring',e:'angler',n:14},{t:220,type:'ring',e:'urchin',n:10},{t:300,type:'ring',e:'drowndiver',n:10},{t:380,type:'ring',e:'fishschool',n:34}]}});
+// 13h chapter XVIII Knihovna osudu: kit.mech lib = the chapter layer (boss circles and written lines), ink = blots that slow everyone (a kill inside wipes the blot and heals),
+// curse = every minute the library writes a line into the run (choose one of two, each has an upside; KIT_MECH.curse, CURSES)
+const C18_TIP_I=_t('Kaňky zpomalují, zabití v kaňce léčí.'),C18_LOOK={rim:1,cobble:7,edge:1,cliff:C18CL,sky:C18SK,relief:{cells:150,thr:[.52,.68],face:9,flat:150},meadow:{pal:C18M,fl:C18F,cells:100,thr:.64}};
+Object.assign(MAPS,{
+ regaly:{name:_t('Nekonečné regály'),desc:_t('Regály tu nemají konec a mezi nimi poletují vytržené stránky. Na podlaze se rozlévá <b>inkoust</b>: kaňky zpomalí tebe i nepřátele, ale kdo v kaňce zabije, vyléčí se. Jednou ti knihovna napíše do běhu <b>kletbu</b>. Vydrž 5:30 a poraz Knihovníka.'),dur:330,size:1000,seed:1801,style:'kit',grade:'#ffe8c0',gradeA:.12,dark:.4,amb:'#1a0e08',ambient:'page',c1:'#6a4a30',
+  speedMul:1,base:1,boss:'librarian',pools:0,kit:{ground:C18G,path:C18P,accent:['#3e2e26','#44342c'],wall:C18W,layout:'paths',paths:4,pathW:30,plaza:72,pathTurn:.15,bits:C18B,spark:'#ffd060',shadow:'#0a0604',
+   look:C18_LOOK,
+   decor:[{d:'mosaic',r:56,rays:8,pal:['#2a1a10','#ffd060','#6a4a30','#fff0c0']}],
+   set:[{k:'c18_tomeXL',x:-270,y:-250,light:{r:90,col:'#ffd060',a:.5,dy:30}},{k:'c18_globeL',x:280,y:-250},{k:'c18_statueL',x:-280,y:260},{k:'c18_inkL',x:280,y:270,light:{r:50,col:'#a87aff',a:.35,dy:30}}],
+   rows:[{k:['c18_shelf','c18_shelfL','c18_shelf'],along:'path',step:64,gap:34,skip:120,r:20},{k:'c18_candle',along:'path',step:150,gap:24,skip:110,r:10,light:{r:46,col:'#ffd060',a:.6,dy:24}}],
+   camp:{k:'c18_candle',light:{r:50,col:'#ffd060',a:.7,dy:24}},
+   props:[{k:['c18_books','c18_scroll','c18_books','c18_lect'],at:'grove',n:34,per:5,gr:40,out:210,r:16,sh:.3},{k:['c18_shelfw','c18_books'],at:'grove',n:12,per:2,gr:40,out:240,r:22,sh:.3}],
+   mech:[{id:'lib'},{id:'ink',n:3,every:8,max:5,r:30,slow:.8,eslow:.65,heal:.03,from:20,tip:C18_TIP_I},{id:'curse',from:90,every:60,max:1}]},
+  spawns:[{e:'flypage',from:0,w:4},{e:'inkblot',from:0,w:3},{e:'scribe',from:0,w:1},{e:'tome',from:1,w:2},{e:'golem',from:3,w:1}],
+  elites:[{t:60,e:'inkblot'},{t:130,e:'tome'},{t:200,e:'golem'},{t:270,e:'scribe'}],
+  events:[{t:90,type:'ring',e:'flypage',n:30},{t:170,type:'ring',e:'inkblot',n:12},{t:250,type:'ring',e:'tome',n:8}]},
+ pisarna:{name:_t('Písárna'),desc:_t('Tisíc stolů, tisíc pisátek a žádný písař nezvedne hlavu. Každou minutu ti knihovna napíše do běhu <b>kletbu</b>: vybereš si ze dvou a každá má i výhodu. Vydrž 5:30 a poraz Mistra pera.'),dur:330,size:1000,seed:1809,style:'kit',grade:'#fff0d0',gradeA:.12,dark:.38,amb:'#1a1008',ambient:'page',c1:'#7a5a3a',
+  speedMul:1,base:1,boss:'quillmaster',pools:0,kit:{ground:['#44342a','#4a3a2e','#504032','#564636','#5c4c3a'],path:C18P,accent:['#48382c','#4e3e30'],wall:C18W,layout:'paths',paths:2,pathW:36,plaza:96,pathTurn:.1,bits:C18B,spark:'#ffd060',shadow:'#0a0604',
+   look:C18_LOOK,
+   decor:[{d:'mosaic',r:80,rays:12,pal:['#2a1a10','#ffd060','#7a563a','#fff0c0']},{d:'rug',x:-260,y:0,w:150,h:260,pal:['#2a0e0e','#5a1e20','#6a2628','#7a3030']},{d:'rug',x:260,y:0,w:150,h:260,pal:['#2a0e0e','#5a1e20','#6a2628','#7a3030']}],
+   set:[{k:'c18_lectL',x:0,y:-310,light:{r:80,col:'#ffd060',a:.5,dy:30}},{k:'c18_globeL',x:-330,y:-320},{k:'c18_statueL',x:330,y:-320},{k:'c18_tomeXL',x:0,y:330,light:{r:80,col:'#ffd060',a:.45,dy:30}}],
+   rows:[{k:'c18_table',line:[-330,-110,-190,-110],step:70,r:20},{k:'c18_table',line:[-330,-10,-190,-10],step:70,r:20},{k:'c18_table',line:[-330,90,-190,90],step:70,r:20},
+     {k:'c18_table',line:[190,-110,330,-110],step:70,r:20},{k:'c18_table',line:[190,-10,330,-10],step:70,r:20},{k:'c18_table',line:[190,90,330,90],step:70,r:20},
+     {k:'c18_candle',arc:{x:0,y:0,r:180,n:8,a0:.39},r:10,light:{r:44,col:'#ffd060',a:.6,dy:24}},{k:['c18_shelfL','c18_shelf'],line:[-420,-400,420,-400],step:60,r:20}],
+   camp:{k:'c18_candle',light:{r:50,col:'#ffd060',a:.7,dy:24}},
+   props:[{k:['c18_books','c18_scroll','c18_candle'],at:'grove',n:26,per:4,gr:36,out:220,r:14,sh:.3},{k:['c18_shelf','c18_shelfw'],at:'grove',n:14,per:3,gr:44,out:300,r:22,sh:.3}],
+   mech:[{id:'lib'},{id:'curse',from:60,every:60,max:3}]},
+  spawns:[{e:'scribe',from:0,w:2},{e:'flypage',from:0,w:4},{e:'inkblot',from:0,w:2},{e:'tome',from:1,w:2},{e:'golem',from:3,w:1}],
+  elites:[{t:60,e:'scribe'},{t:130,e:'tome'},{t:200,e:'golem'},{t:270,e:'inkblot'}],
+  events:[{t:90,type:'ring',e:'flypage',n:32},{t:170,type:'ring',e:'scribe',n:10},{t:250,type:'ring',e:'tome',n:8}]},
+ kanky:{name:_t('Jezero kaněk'),desc:_t('Obří kalamář se tu převrhl a z jeho inkoustu je jezero. Kaňky padají ze stropu každé čtyři takty a <b>inkoust</b> zpomalí tebe i nepřátele. Zabij nepřítele v kaňce a smažeš ji. Vydrž 5:30 a poraz Krále kaněk.'),dur:330,size:1000,seed:1817,style:'kit',grade:'#e0d0ff',gradeA:.12,dark:.44,amb:'#0e0814',ambient:'page',c1:'#3e2a5e',
+  speedMul:1,base:1,boss:'blotking',pools:0,kit:{ground:['#342a2c','#3a3032','#403636','#463c3a','#4c423e'],path:C18P,accent:['#382e30','#3e3434'],wall:C18W,layout:'paths',paths:3,pathW:30,plaza:74,pathTurn:.4,bits:[['#1a1020','#a87aff'],['#1a1020','#e8dcc0']],spark:'#a87aff',shadow:'#06040a',
+   look:{rim:1,cobble:6,edge:1,cliff:C18CL,sky:C18SK,relief:{cells:160,thr:[.5,.66],face:9,flat:150},meadow:{pal:['#1a1426','#1e182c','#221c32','#262038'],fl:['#a87aff','#e8dcc0','#6a4a9a'],cells:110,thr:.6}},
+   decor:[{d:'mosaic',r:60,rays:8,pal:['#140e1e','#a87aff','#3e2a5e','#e0d0ff']}],
+   set:[{k:'c18_inkXL',x:-270,y:-260,light:{r:80,col:'#a87aff',a:.45,dy:40}},{k:'c18_shelfXL',x:290,y:-280},{k:'c18_tomeXL',x:-280,y:290,light:{r:70,col:'#ffd060',a:.4,dy:30}},{k:'c18_statueL',x:290,y:280}],
+   rows:[{k:['c18_shelf','c18_shelfw','c18_shelf'],along:'path',step:80,gap:34,skip:130,r:20},{k:'c18_candle',along:'path',step:160,gap:24,skip:110,r:10,light:{r:46,col:'#ffd060',a:.6,dy:24}}],
+   camp:{k:'c18_candle',light:{r:50,col:'#ffd060',a:.7,dy:24}},
+   props:[{k:['c18_books','c18_scroll','c18_books','c18_candle'],at:'grove',n:30,per:5,gr:40,out:210,r:16,sh:.3},{k:['c18_lect','c18_globe','c18_books'],at:'grove',n:12,per:3,gr:36,out:240,r:18,sh:.3}],
+   mech:[{id:'lib'},{id:'ink',n:7,every:4,max:12,r:38,slow:.72,eslow:.6,heal:.03,from:15,tip:C18_TIP_I}]},
+  spawns:[{e:'inkblot',from:0,w:4},{e:'flypage',from:0,w:3},{e:'scribe',from:0,w:1},{e:'tome',from:1,w:2},{e:'golem',from:3,w:1}],
+  elites:[{t:60,e:'inkblot'},{t:130,e:'scribe'},{t:200,e:'golem'},{t:270,e:'tome'}],
+  events:[{t:90,type:'ring',e:'inkblot',n:16},{t:170,type:'ring',e:'flypage',n:32},{t:250,type:'ring',e:'tome',n:8}]},
+ archiv:{name:_t('Zakázaný archiv'),desc:_t('Knihy, které se nesmí číst, tu leží za mřížemi a šeptají. Knihovna ti každou minutu napíše <b>kletbu</b> a po podlaze teče <b>inkoust</b>. Vydrž 5:30 a poraz Cenzora.'),dur:330,size:1000,seed:1823,style:'kit',grade:'#ffd8b0',gradeA:.14,dark:.52,amb:'#120806',ambient:'page',c1:'#5a2a20',
+  speedMul:1,base:1,boss:'censor',pools:0,kit:{ground:['#2e2422','#342a26','#3a302a','#40362e','#463c32'],path:['#140c08','#5a3e2a','#6a4a32','#7a563a','#8a6242'],accent:['#32282a','#382e2e'],wall:C18W,layout:'paths',paths:4,pathW:26,plaza:68,pathTurn:.2,bits:C18B,spark:'#ff7a5a',shadow:'#060404',
+   look:{rim:1,cobble:8,edge:1,cliff:C18CL,sky:C18SK,relief:{cells:140,thr:[.5,.66],face:8,flat:150},meadow:{pal:['#3a1414','#421818','#4a1c1c','#522020'],fl:C18F,cells:90,thr:.66}},
+   decor:[{d:'mosaic',r:60,rays:8,pal:['#140c08','#ff7a5a','#5a3e2a','#ffd8b0']}],
+   set:[{k:'c18_gateXL',x:0,y:-350,light:{r:90,col:'#ff9a6a',a:.4,dy:40}},{k:'c18_statueL',x:-90,y:-330},{k:'c18_statueL',x:90,y:-330},{k:'c18_tomeXL',x:-280,y:280,light:{r:70,col:'#ffd060',a:.4,dy:30}},{k:'c18_shelfXL',x:290,y:270}],
+   rows:[{k:['c18_shelfL','c18_shelf','c18_shelfL'],along:'path',step:60,gap:30,skip:110,r:20},{k:'c18_candle',along:'path',step:140,gap:22,skip:110,r:10,light:{r:44,col:'#ffb070',a:.6,dy:24}}],
+   camp:{k:'c18_candle',light:{r:50,col:'#ffd060',a:.7,dy:24}},
+   props:[{k:['c18_books','c18_scroll','c18_books'],at:'grove',n:28,per:5,gr:38,out:210,r:16,sh:.3},{k:['c18_shelf','c18_shelfw','c18_globe'],at:'grove',n:14,per:3,gr:44,out:240,r:22,sh:.3}],
+   mech:[{id:'lib'},{id:'ink',n:4,every:6,max:7,r:34,slow:.75,eslow:.62,heal:.03,from:20,tip:C18_TIP_I},{id:'curse',from:60,every:60,max:3}]},
+  spawns:[{e:'flypage',from:0,w:4},{e:'scribe',from:0,w:2},{e:'tome',from:1,w:2},{e:'inkblot',from:1,w:2},{e:'golem',from:3,w:1}],
+  elites:[{t:60,e:'tome'},{t:130,e:'scribe'},{t:200,e:'golem'},{t:270,e:'tome'}],
+  events:[{t:90,type:'ring',e:'flypage',n:32},{t:170,type:'ring',e:'tome',n:8},{t:250,type:'ring',e:'inkblot',n:14}]},
+ osud:{name:_t('Kniha osudu'),desc:_t('Finále kapitoly. Uprostřed knihovny leží kniha, do které se píše všechno, co se stane. Kronikářka ti píše <b>kletby</b>, po podlaze teče <b>inkoust</b> a v každé fázi boje přepíše jedno pravidlo. Vydrž 7 minut.'),dur:420,size:940,seed:1829,style:'kit',grade:'#ffe8c0',gradeA:.16,dark:.48,amb:'#140a10',ambient:'page',c1:'#5a4470',finale:1,
+  speedMul:1,base:1,boss:'chronicler',pools:0,kit:{ground:['#3a2a28','#40302c','#463630','#4c3c34','#524238'],tile:['#4a3a30','#524236','#5a4a3c','#625242','#6a5a48'],tileS:22,layout:'arena',R:300,accent:['#3e2e2a','#44342e'],wall:C18W,bits:C18B,spark:'#ffd060',shadow:'#060404',
+   look:{edge:1,cliff:C18CL,sky:C18SK},
+   decor:[{d:'mosaic',r:280,rays:16,pal:['#2a1c14','#3a2a20','#4a3a2c','#8a6a4a']},{d:'mosaic',r:70,rays:8,pal:['#2a1c14','#ffd060','#5a4470','#fff0c0']},{d:'trim',pal:['#1a100a','#ffd060']}],
+   set:[{k:'c18_gateXL',x:0,y:-350,light:{r:110,col:'#ffe8a8',a:.5,dy:40}},{k:'c18_tomeXL',x:-330,y:-160,light:{r:60,col:'#ffd060',a:.4,dy:30}},{k:'c18_globeL',x:330,y:-150},{k:'c18_inkL',x:-320,y:230,light:{r:50,col:'#a87aff',a:.35,dy:30}},{k:'c18_lectL',x:320,y:240,light:{r:60,col:'#ffd060',a:.4,dy:30}}],
+   rows:[{k:['c18_shelfL','c18_shelf'],arc:{r:330,n:14,a0:.22},r:18},{k:'c18_candle',arc:{r:280,n:10,a0:.31},r:10,light:{r:40,col:'#ffd060',a:.65,dy:24}}],
+   props:[{k:['c18_books','c18_scroll','c18_books'],at:'grove',n:30,per:5,gr:34,out:380,r:14,sh:.3},{k:['c18_shelfw','c18_books','c18_candle'],at:'grove',n:12,per:3,gr:30,out:390,r:16,sh:.3}],
+   mech:[{id:'lib'},{id:'ink',n:4,every:6,max:8,r:34,slow:.75,eslow:.62,heal:.03,from:20,tip:C18_TIP_I},{id:'curse',from:60,every:60,max:3}]},
+  spawns:[{e:'flypage',from:0,w:4},{e:'scribe',from:0,w:2},{e:'inkblot',from:1,w:2},{e:'tome',from:1,w:2},{e:'golem',from:3,w:1}],
+  elites:[{t:50,e:'scribe'},{t:110,e:'tome'},{t:170,e:'inkblot'},{t:230,e:'golem'},{t:290,e:'scribe'},{t:350,e:'tome'},{t:400,e:'golem'}],
+  events:[{t:80,type:'ring',e:'flypage',n:32},{t:150,type:'ring',e:'scribe',n:10},{t:220,type:'ring',e:'inkblot',n:14},{t:300,type:'ring',e:'tome',n:10},{t:380,type:'ring',e:'flypage',n:34}]}});
 // 11r: optional 5th number = boss health multiplier (bhm) for maps where the boss, not the waves, decides the run
 for(const id in MAPS){const T=MAP_TIER[id]||[1,0,0];MAPS[id].hpm=T[0];MAPS[id].spx=T[1];MAPS[id].gb=T[2];MAPS[id].dmm=T[3]||1;MAPS[id].bhm=T[4]||1;}
 // campaign: a chapter = one theme, five maps and one material; its last map is the finale with a special boss
@@ -1727,7 +1826,8 @@ const CHAPTERS=[
  {id:'c14',name:_t('Kořeny světa'),mat:'shard',col:'#c8ff8a',maps:['hlubiny','houby','koreny','svetluny','praotec']},
  {id:'c15',name:_t('Hodinový stroj'),mat:'shard',col:'#e0b040',maps:['mosaz','kola','kotelna','stroj','orloj']},
  {id:'c16',name:_t('Bouřné výšiny'),mat:'shard',col:'#a8c8ff',maps:['utesy','mlyny','hromy','oblaka','hnizdo']},
- {id:'c17',name:_t('Potopené vzpomínky'),mat:'shard',col:'#7affe0',maps:['zhrbitov','zpoust','zkovarna','zpristav','zapomneni']}];
+ {id:'c17',name:_t('Potopené vzpomínky'),mat:'shard',col:'#7affe0',maps:['zhrbitov','zpoust','zkovarna','zpristav','zapomneni']},
+ {id:'c18',name:_t('Knihovna osudu'),mat:'shard',col:'#ffd060',maps:['regaly','pisarna','kanky','archiv','osud']}];
 const MAP_IDS=CHAPTERS.flatMap(c=>c.maps),CH_OF={};CHAPTERS.forEach((c,i)=>{c.i=i;for(const m of c.maps)CH_OF[m]=c;});
 // 11z4 shorter runs (players: 7 min to the boss was too long): the boss comes by DUR_CAP (finale DUR_FIN). The run is not
 // thinned, it is squeezed: map.ts = old length / new length speeds up the spawn director, elites and events, and the
@@ -3636,17 +3736,17 @@ function audioWatch(){if(!ac||document.hidden)return;const t0=ac.currentTime;cle
    out, plus a "phone bass" path: the lows are saturated into harmonics around 200–600 Hz, which an iPhone speaker can play. */
 // 10h: every song is a 'bang' song unless it says bang:false; the denser arrangement is louder, BANG_TRIM brings each style back to the run level (zvuk.js ~-31 dB)
 const isBang=S=>!!S&&S.bang!==false;
-const BANG_TRIM={abyss:-2.7,gale:-2.7,steam:-2.7,roots:-2.7,clockw:-2.7,fear:-2.7,grave:-3.6,desert:-3.6,forge:-1.7,frost:-4.4,sea:-2,star:-2.7,void:-2.7,dawn:-2.7,gold:-2.7,crown:-2.7,dream:-2.7,title:-.8};
-const STYLE_TRIM={abyss:-1,gale:-1,steam:-1,roots:-1,clockw:-1,fear:-1,desert:1,forge:-3.6,frost:.9,sea:-1.4,star:-1,void:-1,dawn:-1,gold:-1,crown:-1,dream:-1,title:0};
+const BANG_TRIM={lore:-2.7,abyss:-2.7,gale:-2.7,steam:-2.7,roots:-2.7,clockw:-2.7,fear:-2.7,grave:-3.6,desert:-3.6,forge:-1.7,frost:-4.4,sea:-2,star:-2.7,void:-2.7,dawn:-2.7,gold:-2.7,crown:-2.7,dream:-2.7,title:-.8};
+const STYLE_TRIM={lore:-1,abyss:-1,gale:-1,steam:-1,roots:-1,clockw:-1,fear:-1,desert:1,forge:-3.6,frost:.9,sea:-1.4,star:-1,void:-1,dawn:-1,gold:-1,crown:-1,dream:-1,title:0};
 // 09z10: hlasitost nástrojů (dB) podle stylu – změřeno sólo (tests/tools/poslech-offline.js, rolecal): melodie, arpeggio a akordy
 // byly o 15–40 dB pod bicími, mix byl z 95 % basy 100–300 Hz → mono, tmavý, z telefonu skoro neslyšný.
 // Cíl vůči bicím: basa −3, melodie −4, arpeggio −9, akordy −10. Bicí všude −8 dB kvůli rezervě.
 const ROLE_DB={drums:-8,bass:-8,lead:-8,arp:-8,pad:-8,fx:0};
-const STYLE_ROLE={abyss:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},gale:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},steam:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},roots:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},clockw:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},fear:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},grave:{bass:0,lead:19.3,arp:20,pad:9},desert:{bass:4.8,lead:21.9,arp:19.7,pad:10.5},forge:{bass:8,lead:22,arp:22,pad:20.9},
+const STYLE_ROLE={lore:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},abyss:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},gale:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},steam:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},roots:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},clockw:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},fear:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},grave:{bass:0,lead:19.3,arp:20,pad:9},desert:{bass:4.8,lead:21.9,arp:19.7,pad:10.5},forge:{bass:8,lead:22,arp:22,pad:20.9},
   frost:{bass:1.5,lead:16.4,arp:19.4,pad:16},sea:{bass:6.4,lead:19.4,arp:22,pad:16.7},star:{bass:.3,lead:17.5,arp:22.8,pad:18.7},void:{bass:2.3,lead:16.4,arp:24.2,pad:15.3},dawn:{bass:2.9,lead:21.5,arp:23.5,pad:18.2},dream:{bass:2.9,lead:21.5,arp:22.5,pad:18.2},gold:{bass:2,lead:15.9,arp:27.9,pad:17.7},crown:{bass:2.3,lead:17,arp:26.6,pad:13},title:{bass:6.2,lead:20,arp:24,pad:23}};
 const MUSIC_LVL=1.9;                        // music level inside the mix
 const MASTER_PRE=.55;                       // music + effects into the master; the old soft-knee compressor took ~10 dB, this keeps the overall loudness                 // dB, measured so all chapters sit at the same loudness
-const STYLE_REV={abyss:.34,gale:.26,steam:.2,roots:.32,clockw:.24,fear:.4,grave:.22,desert:.16,forge:.1,frost:.28,sea:.15,star:.3,void:.3,dawn:.26,gold:.22,crown:.3,dream:.34,title:.3}; // reverb return per style
+const STYLE_REV={lore:.3,abyss:.34,gale:.26,steam:.2,roots:.32,clockw:.24,fear:.4,grave:.22,desert:.16,forge:.1,frost:.28,sea:.15,star:.3,void:.3,dawn:.26,gold:.22,crown:.3,dream:.34,title:.3}; // reverb return per style
 const ENERGY_GAIN=[.82,.92,1,1.3];           // M.int 0 calm intro, 1 run, 2 late run, 3 boss (≈ -1.7 / -0.7 / 0 / +2.3 dB; 10b: boss was only +1–2 dB over the run)
 // master: gentle glue compressor (hard knee, so quiet parts keep their dynamics and the boss is really louder) + a safety limiter.
 // The old one had the default 30 dB soft knee and squashed everything above ~-29 dB, which flattened calm vs boss.
@@ -4384,6 +4484,7 @@ function recalc(){
   milesApply(m); // 12z1
   if(!run.endless&&run.map&&run.map.ts===1&&run.map.rts>1)st.xpMul*=run.map.rts; // 12z1 kratší kapitola I: stejná úroveň u bosse
   if(hasMod('glass')){st.dmg*=1.5;st.max=Math.round(st.max*.5);}if(hasMod('horde'))st.xpMul+=.3;if(run.thm==='alch')st.xpMul+=.15;if(hasMod('noheal'))st.regen=0;
+  if(run.kcu){const C=run.kcu.on;if(C.noheal)st.dmg*=1.3;if(C.even)st.dmg*=2;if(C.fragile)st.cdMul*=.77;if(C.crowd)st.xpMul+=.5;if(C.heavy)st.speed*=.85;if(st.lg&&st.lg.slr2)st.dmg+=.03*run.kcu.L.length;} // 13h curses (KIT_MECH.curse)
   for(const id in run.W)run.W[id].xn=talentW(id),run.W[id]._p=null;
 }
 // the daily challenge runs on a seed of the day (map, spawns and level-up offers start out the same for everyone)
@@ -4442,8 +4543,8 @@ function chooseEnemy(){
 }
 function makeEnemy(id,x,y,elite){
   const d=ENEMY_DEFS[id],m=runMin(),sc=(1+m*.45)*(run.map.hpm||1)*(1+NM_HP*(run.nm||0))*(run.endless?1+.08*Math.max(0,m-EN_T0):1),sp=elite?eliteSprite(id):SPR.enemy[id];
-  const hp=d.hp*sc*(elite?7:1)*(run.pls?(elite?1.5:1.25):1);
-  return{id,d,x,y,hp,max:hp,spd:d.spd*run.map.speedMul*rnd(.9,1.1)*(hasMod('fast')?1.3:1),dmg:d.dmg*(1+m*.08)*(elite?1.5:1)*(run.map.dmm||1)*(1+NM_DMG*(run.nm||0))*(run.endless?1+.05*Math.max(0,m-EN_T0):1),r:d.r*(elite?2:1),spr:sp,w:sp.w,h:sp.h,
+  const hp=d.hp*sc*(elite?7:1)*(run.pls?(elite?1.5:1.25):1)*(run.kcu&&run.kcu.on.swift?.75:1);
+  return{id,d,x,y,hp,max:hp,spd:d.spd*run.map.speedMul*rnd(.9,1.1)*(hasMod('fast')?1.3:1)*(run.kcu&&run.kcu.on.swift?1.2:1),dmg:d.dmg*(1+m*.08)*(elite?1.5:1)*(run.map.dmm||1)*(1+NM_DMG*(run.nm||0))*(run.endless?1+.05*Math.max(0,m-EN_T0):1),r:d.r*(elite?2:1),spr:sp,w:sp.w,h:sp.h,
     kx:0,ky:0,flash:0,slowT:0,elite:!!elite,boss:false,phase:Math.random()*6.28,off:{x:rnd(-9,9),y:rnd(-9,9)},mode:0,mT:rnd(1,2.5),dx:0,dy:0,
     kbm:elite?.3:1,xp:d.xp*(elite?5:1),hc:{},shootT:rnd(1,2.5),dead:false,par:Math.random()<.5};
 }
@@ -4505,6 +4606,7 @@ const BOSS_INTRO={
  brassgolem:{line:_t('Vstup jen pro natažené. Ty jsi natažený?'),acc:'#e0b040'},boiler:{line:_t('Pššš! Pod tlakem jsem nejlepší.'),acc:'#ff6a2a'},gearspider:{line:_t('Každá noha je jedno kolečko. Mám jich hodně.'),acc:'#b0b0c0'},drummer:{line:_t('Raz, dva, raz, dva! Město jde do kroku.'),acc:'#c83a3a'},clocktower:{line:_t('Šest set let odbíjím Spáčovi hodiny. Teď odbiju tvoje.'),acc:'#ffd060'},
  stormcrow:{line:_t('Kráá! Hromy jsou moje. Ty jsi jen hromosvod na nožičkách.'),acc:'#ffe866'},millgiant:{line:_t('Melu mraky na déšť. Z tebe bude mouka.'),acc:'#f0d070'},rodwarden:{line:_t('Hlídám hromosvody. Ty vypadáš jako moc dobrý hromosvod.'),acc:'#a8c8ff'},kitequeen:{line:_t('Moji draci létají na provázku. Ty poletíš bez něj.'),acc:'#ff8a8a'},thunderbird:{line:_t('Každý můj hrom budí Spáče. Dokud létám, neusne.'),acc:'#ffe866'},
  drownsexton:{line:_t('Hroby kopu i pod vodou. Pro tebe mám jeden suchý.'),acc:'#7affd0'},sandray:{line:_t('Zahrabu se do písku a čekám. Šlápni na mě, no tak.'),acc:'#ffd0a0'},rustsmith:{line:_t('Moje kladivo zrezivělo. Moje nálada taky.'),acc:'#ff9a4a'},inkmother:{line:_t('Mám osm rukou a všechny tě chtějí obejmout.'),acc:'#c8a0ff'},oblivion:{line:_t('Spáč zapomněl, jak se usíná. Hlídám, aby si nikdy nevzpomněl.'),acc:'#7affff'},
+ librarian:{line:_t('Pssst! V knihovně se nebojuje. Tady se jen tiše umírá.'),acc:'#ffd060'},quillmaster:{line:_t('Krasopis je umění. Tvůj náhrobek napíšu krásně.'),acc:'#f4ecd8'},blotking:{line:_t('Jsem kaňka v dějinách. A ty budeš taky.'),acc:'#a87aff'},censor:{line:_t('Tohle se škrtá. A tohle. A tebe taky.'),acc:'#ff5a4a'},chronicler:{line:_t('V téhle knize stojí, kdy se Spáč probudí. Poslední stránku ti nedám.'),acc:'#ffd060'},
  mushking:{line:_t('Klaněj se! Nebo aspoň neklouzej.'),acc:'#ff7a6a'},rootworm:{line:_t('Pod zemí je tma. A já. Hlavně já.'),acc:'#ff7a9a'},mossbear:{line:_t('Spal jsem tu tisíc let. Kdo mě vzbudil?'),acc:'#c8ff8a'},sporequeen:{line:_t('Jeden nádech a budeš moje zahrádka.'),acc:'#d08aff'},rootfather:{line:_t('Pamatuju první sen. Spáč nesmí spát, jinak mi uschnou kořeny.'),acc:'#c8ff8a'},
  alarm:{line:_t('CRRRRR! Vstávat! Ty ne. Ty spíš navždy.'),acc:'#ff7a6a'},cuckclock:{line:_t('Kuku! Je čas… na tebe.'),acc:'#ffd040'},sandgiant:{line:_t('Každé zrnko je jedna vteřina. Mám jich miliardy.'),acc:'#e8c890'},pendknight:{line:_t('Tik. Tak. Tik. Tak. Konec.'),acc:'#ffd060'},clockmaker:{line:_t('Spáč se nesmí probudit, ale ani usnout. Natáhnu jeho sen dozadu, navždy.'),acc:'#c8e8ff'},
  clown:{line:_t('Chceš vidět kouzlo? Teď jsi tu, a teď…'),acc:'#ff5a5a'},bogey:{line:_t('Bububu! Ne, vážně. BUBUBU!'),acc:'#7ad07a'},spidma:{line:_t('Osm nohou, osm očí, nula slitování.'),acc:'#ff3a3a'},underbed:{line:_t('Spusť nohu z postele. Jen trošku.'),acc:'#ffe58a'},nmare:{line:_t('Ze všech strachů jsem největší. Spáč se mnou spí každou noc.'),acc:'#a0e4ff'},
@@ -4751,6 +4853,8 @@ function killEnemy(e){
   else if(e.d.die==='magma')run.fx.push({k:'magma',x:e.x,y:e.y+2,r:9,life:3,max:3,seed:Math.random()*9});
   else if(e.d.die==='split')voidSplit(e);
   else if(e.d.die==='spikes'){if(!isGuest())ring(e.x,e.y-3,e.elite?10:6,50,5*(1+runMin()*.08)*(run.map.dmm||1),Math.random()*6,srcOf(e));for(let i=0;i<8;i++)addP({x:e.x,y:e.y-4,vx:rnd(-60,60),vy:rnd(-60,-10),life:rnd(.3,.5),col:pick(['#f0d8f0','#a85aa0','#ffffff']),sz:1,g:80});}
+  else if(e.d.die==='blot'){if(!isGuest()){const sz=run.map.size;if(!e.mini&&run.enemies.length<168)for(let i=0;i<2;i++){const q=makeEnemy(e.id,clamp(e.x+rnd(-10,10),16,sz-16),clamp(e.y+rnd(-10,10),16,sz-16),false);q.hp=q.max=q.max*.35;q.mini=1;q.xp=Math.max(1,Math.round(q.xp*.5));run.enemies.push(q);}
+    if(run.kink&&!e.mini)KIT_MECH.ink.add(e.x,e.y,18,1);}for(let i=0;i<8;i++)addP({x:e.x,y:e.y-4,vx:rnd(-50,50),vy:rnd(-60,-10),life:rnd(.3,.5),col:pick(['#14081e','#3e2a5e','#a87aff']),sz:2,g:120});}
   else if(e.d.die==='burst'){if(!isGuest())ring(e.x,e.y-3,e.elite?8:5,46,5*(1+runMin()*.08)*(run.map.dmm||1),Math.random()*6,srcOf(e));for(let i=0;i<8;i++)addP({k:'ember',x:e.x,y:e.y-4,vx:rnd(-60,60),vy:rnd(-70,-10),life:rnd(.3,.5),col:pick(['#ffe27a','#ff9a1a','#ffffff']),sz:1,g:120});}
   else if(e.d.die==='snow'){if(!isGuest())ring(e.x,e.y-3,e.elite?6:4,42,4*(1+runMin()*.08),Math.random()*6,srcOf(e));for(let i=0;i<8;i++)addP({x:e.x+rnd(-4,4),y:e.y-4,vx:rnd(-50,50),vy:rnd(-70,-20),life:rnd(.4,.7),col:pick(['#ffffff','#dff0ff']),sz:2,gy:e.y+4});}
   if(e.elite&&st&&st.lg&&st.lg.skull&&!isGuest())allySpawn(e.x,e.y);
@@ -4767,6 +4871,7 @@ function hurtPlayer(d,src){
   if(st&&st.lg&&st.lg.awk_knight)run.awkT=run.t+M.stepDur*16;
   if(st&&st.lg&&st.lg.r_ncap&&run.t>(run.relNc||0)){run.relNc=run.t+M.stepDur*128;for(const e of run.enemies)if(!e.dead&&!e.boss&&Math.hypot(e.x-p.x,e.y-p.y)<80)sleepEnemy(e,M.stepDur*16);run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.5,max:80,col:'#9a8ae0'});}
   if(st.dodge&&Math.random()<st.dodge){p.inv=.3;run.nums.push({x:p.x,y:p.y-10,txt:_t('Úhyb'),life:.7,col:'#bfeaff'});sfx('ui');return;}
+  if(run.kcu)d*=run.kcu.tk; // 13h curses Křehkost / Olověné nohy
   const amt=Math.max(1,Math.round(d-st.armor-(run.relAr>run.t?3:0)));tmHit(src,amt);
   if(st.lg&&st.lg.mheart&&run.t-(run.mhT||-9)>2){run.mhT=run.t;explode(p.x,p.y,40,24+run.level*2);}
   if(st.af&&st.af.thorn&&run.t-(run.thT||-9)>1.5){run.thT=run.t;explode(p.x,p.y,38,st.af.thorn);}
@@ -4845,7 +4950,7 @@ const LOGIC={
  anchor:{fire(w,P0){const p=run.p,a0=Math.atan2(p.face.y,p.face.x),P=st&&st.lg&&st.lg.awk_sailor&&run.stepNow%16===0?Object.assign({},P0,{dmg:P0.dmg*2,rad:P0.rad*1.5}):P0;for(let i=0;i<P.n;i++)run.fx.push({k:'anchor',x:p.x,y:p.y,a0:a0+(i?Math.PI:0),t:-i*.2,life:.45,max:.45,rad:P.rad,dmg:P.dmg,hit:new Set()});sfx('shoot',2);}},
  stars:{fire(w,P){const p=run.p,S=run.stars||(run.stars=[]);const a=Math.random()*6.283,r=rnd(28,62),f={k:'star',x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r*.8,life:5,max:5};
    S.push(f);run.fx.push(f);while(S.length>P.n)S.shift().life=.25;sfx('coin');}},
- vines:{fire(w,P){const ts=nearest(P.n,160);if(!ts.length)return;for(let i=0;i<P.n;i++){const t=ts[i%ts.length],x=t.x+(i>=ts.length?rnd(-16,16):0),y=t.y+(i>=ts.length?rnd(-12,12):0);
+ vines:{fire(w,P0){const P=st&&st.lg&&st.lg.awk_reva?Object.assign({},P0,{n:P0.n*2,pin:(P0.pin||1)*1.5}):P0,ts=nearest(P.n,160);if(!ts.length)return;for(let i=0;i<P.n;i++){const t=ts[i%ts.length],x=t.x+(i>=ts.length?rnd(-16,16):0),y=t.y+(i>=ts.length?rnd(-12,12):0);
    run.fx.push({k:'vine',x,y,t:-i*.05,life:.8,max:.8,dly:.12,dmg:P.dmg,pin:P.pin,sd:Math.random()*9});}sfx('shoot',2);}},
  // 13e Luna: dream bubbles fly to enemies and put them to sleep; any hit pops the bubble (area damage, chains through other bubbles)
  gears:{fire(w,P){const p=run.p,ts=nearest(P.n,180);for(let i=0;i<P.n;i++){const t=ts[i],a=t?Math.atan2(t.y-p.y,t.x-p.x)+(i>=ts.length?i:0):Math.random()*6.283;
@@ -5033,6 +5138,9 @@ function fireAll(s){runeBeat(s);relBeat(s);if(st&&st.lg&&st.lg.wind)windStep(s);
   if(st.lg&&st.lg.sgl4&&s%64===24&&run.t>1&&run.p.moving&&nearest(1,170).length){const p=run.p;KIT_MECH.charge.chain(p.x,p.y-8,5,.1,'#a8c8ff');}
   if(st.lg&&st.lg.opearl&&s%64===40&&run.t>1){const p=run.p,bar=M.stepDur*16;let n=0;for(const e of run.enemies){if(e.dead||Math.hypot(e.x-p.x,e.y-p.y)>120)continue;if(e.boss)e.slowT=Math.max(e.slowT||0,bar);else sleepEnemy(e,bar);e.mk=Math.max(e.mk||0,run.t+bar*2);e.mkm=Math.max(e.mkm||1,1.3);n++;}
     if(n){run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.55,max:120,col:'#7affff',big:1});sfx('pop');}}
+  if(st.lg&&st.lg.fatepen&&s%32===24&&run.t>1){const p=run.p;let e=null,bh=0;for(const q of run.enemies){if(q.dead||q.d.noHit||Math.hypot(q.x-p.x,q.y-p.y)>150)continue;if(q.hp>bh){bh=q.hp;e=q;}}
+    if(e){if(e.boss||e.elite)hurtEnemy(e,KIT_MECH.charge.dm(e,.05,40+run.level*6),0,0);else hurtEnemy(e,(e.hp+1)/Math.max(.1,st.dmg),0,0);for(let i=-6;i<=6;i++)addP({x:e.x+i*1.5,y:e.y-6,vx:0,vy:-6,life:.4,col:i%2?'#14081e':'#a8302a',sz:2,g:0});sfx('hit');}}
+  if(st.lg&&st.lg.slr4&&s%64===24&&run.t>1){const p=run.p,e=nearest(1,170)[0];if(e){spearHit(p.x,p.y-4,Math.atan2(e.y-p.y,e.x-p.x),160,18+run.level*3);if(run.kink)KIT_MECH.ink.add(e.x,e.y,22,1);}}
   if(st.lg&&st.lg.sdw4&&s%64===56&&run.t>1){const p=run.p,k=dreamBlow(p.x,p.y-6,2,14+run.level*3,26,0,1);if(k&&run.kbr)run.kbr.v=Math.min(1,run.kbr.v+.05*k);}
   if(st.lg&&st.lg.mainspring&&run.t>1){const p=run.p;if(!p.moving)run.msW=Math.min(16,(run.msW||0)+1);else if(run.msW>=16){run.msW=0;run.msT=run.t+M.stepDur*16;run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.4,max:30,col:'#e0b040'});sfx('zap');}}
   if(st.lg&&st.lg.srt4&&s%64===48&&run.t>1){const p=run.p;p.hp=Math.min(p.max,p.hp+Math.max(1,Math.round(p.max*.03)));explode(p.x,p.y,40,16+run.level*3);run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.4,max:40,col:'#c8ff8a'});}
@@ -5057,8 +5165,10 @@ function fireAll(s){runeBeat(s);relBeat(s);if(st&&st.lg&&st.lg.wind)windStep(s);
   if(s%64===48&&run.t>2&&!isGuest()&&Object.keys(run.W).some(id=>ULT_DROP[id]))ultRiser();
   let dropN=0;if(s%64===0&&run.t>2)for(const id in run.W){const D=ULT_DROP[id];if(D){const w=run.W[id];D(w,wP(id,w));ultDropSfx(id,!dropN++&&run.dropAt!==s);run.flashScr=Math.max(run.flashScr,.22);run.flashCol=ULT_COL[id];run.hitstop=Math.max(run.hitstop||0,.09);run.shake=Math.max(run.shake,3.5);const p=run.p;run.fx.push({k:'shock',x:p.x,y:p.y,r:4,max:150,life:.45,t:0,col:ULT_COL[id]||'#ffffff',big:1});}}
   if(dropN)run.dropAt=s;
-  run.stepNow=s;const FG=run.kdp&&run.kdp.fg&&run.kdp.fg.on?run.kdp.fg.w:null;for(const id in run.W){const L=LOGIC[id];if(!L.fire||id===FG)continue;const w=run.W[id],P=wP(id,w);
-    if((s+(W_OFF[id]||0))%qsteps((P.cd||P.tick)*st.cdMul)===0)L.fire(w,P);}
+  run.stepNow=s;const FG=run.kdp&&run.kdp.fg&&run.kdp.fg.on?run.kdp.fg.w:null,EV=run.kcu&&run.kcu.on.even,EVo=EV&&((s>>2)&1)===0;
+  if(EV&&!EVo&&s%4===0&&run.kcu.q){const Q=run.kcu.q;run.kcu.q=null;for(const id in Q){const L=LOGIC[id],w=run.W[id];if(L&&L.fire&&w&&id!==FG)L.fire(w,wP(id,w));}} // 13h curse Sudé doby
+  for(const id in run.W){const L=LOGIC[id];if(!L.fire||id===FG)continue;const w=run.W[id],P=wP(id,w);
+    if((s+(W_OFF[id]||0))%qsteps((P.cd||P.tick)*st.cdMul)===0){if(EVo)(run.kcu.q||(run.kcu.q={}))[id]=1;else L.fire(w,P);}}
 }
 function gameStep(s){
   run.beatNow=run.beatNow||s%4===0;run.barNow=run.barNow||s%16===0;
@@ -5271,6 +5381,8 @@ const TOWERS={
   rows:['.......y','......yY','.......k','.......g','.....g.g','......gg','.......g','.....ggg','.......g','.......g','......gG','.....gGG','..aaaaaa','.acaaaca','aaaaaaaa','dddddddd']},
  bubtower:{name:_t('Bublinová věž'),cost:45,range:84,dmg:9,cd:1.5,hp:110,ch:'c17',pal:{b:'#a8f0ff',B:'#e0fcff',w:'#ffffff',s:'#e8d8c8',S:'#c8a890',g:'#3a6a6a',G:'#5a8a88',a:'#6a5a8a',c:'#8a7aa8',d:'#3a2a4a'},
   rows:['......b.','.....b.b','......b.','....bb..','...bwB..','...bBB..','....bb..','..ssssss','.sSsSsSs','.sssssss','...ggggg','...gGggg','..aaaaaa','.acaaaca','aaaaaaaa','dddddddd']},
+ inkwell:{name:_t('Kalamář'),cost:45,range:86,dmg:10,cd:1.6,hp:110,ch:'c18',pal:{q:'#f4ecd8',Q:'#ffffff',k:'#0a0612',P:'#3e2a5e',l:'#a87aff',g:'#c8962a',a:'#6a5a8a',c:'#8a7aa8',d:'#3a2a4a'},
+  rows:['........','.....q..','....qQ..','....qQ..','...qQ...','...q....','..kkkkkk','.kPPPPPP','.kPlPPPP','.kPPPPPP','..kkkkkk','...ggggg','..aaaaaa','.acaaaca','aaaaaaaa','dddddddd']},
  mushtower:{name:_t('Houbová věž'),cost:45,range:76,dmg:5,cd:2,hp:110,ch:'c14',pal:{r:'#c83a5a',R:'#ff7a9a',w:'#fff0f4',s:'#e8d8c0',a:'#6a5a8a',c:'#8a7aa8',d:'#3a2a4a'},
   rows:['........','.....rrr','...rrRRR','..rRwRRw','..rrrrrr','......ss','......ss','......ss','......ss','.....sss','.....sss','....ssss','..aaaaaa','.acaaaca','aaaaaaaa','dddddddd']},
  metronome:{name:_t('Metronom'),cost:45,range:80,dmg:6,cd:1,hp:90,ch:'c13',pal:{w:'#7a5228',W:'#a87a40',g:'#ffd060',k:'#2a1a08',a:'#6a5a8a',c:'#8a7aa8',d:'#3a2a4a'},
@@ -5284,7 +5396,7 @@ const TOWERS={
 };
 const T_IDS=Object.keys(TOWERS),T_BASE=['arrow','fire','frost','tesla'];
 // Arsenal: towers you take into a run (4, the Builder 5), each with a menu level 1–5 (gold + material); levels 3 and 5 add a perk
-const TW_UNL={crypt:'bazina',bell:'zvonice',obelisk:'kanon',sandpit:'hrobka',oasis:'brana',forge:'kovarna',ram:'krystaly',hearth:'pevnost',icelance:'soutezka',cannon:'pristav',harpoon:'vir',scope:'mlhovina',gwell:'souhvezdi',espire:'ozveny',lantern:'svetlo',prism:'hodiny',hive:'zahrada',gmirror:'predmesti',mint:'mincovna',anvil:'hkovarna',sanctum:'vecnost',musicbox:'ovci',dreamcatcher:'mesic',nightlamp:'skrine',metronome:'kyvadla',mushtower:'houby',steamcan:'kola',winder:'stroj',lrod:'hromy',bubtower:'zkovarna'},TW_SOON=[];
+const TW_UNL={crypt:'bazina',bell:'zvonice',obelisk:'kanon',sandpit:'hrobka',oasis:'brana',forge:'kovarna',ram:'krystaly',hearth:'pevnost',icelance:'soutezka',cannon:'pristav',harpoon:'vir',scope:'mlhovina',gwell:'souhvezdi',espire:'ozveny',lantern:'svetlo',prism:'hodiny',hive:'zahrada',gmirror:'predmesti',mint:'mincovna',anvil:'hkovarna',sanctum:'vecnost',musicbox:'ovci',dreamcatcher:'mesic',nightlamp:'skrine',metronome:'kyvadla',mushtower:'houby',steamcan:'kola',winder:'stroj',lrod:'hromy',bubtower:'zkovarna',inkwell:'kanky'},TW_SOON=[];
 const TW_INFO={arrow:[_t('Rychle střílí šípy na jednoho nepřítele.'),_t('Dva šípy naráz.'),_t('Každý šíp prorazí o jednoho nepřítele víc.')],
  fire:[_t('Hází ohnivé koule, které vybuchnou.'),_t('Výbuch o 30 % větší.'),_t('Dvě koule naráz.')],
  frost:[_t('Mrazivá vlna zraní a zpomalí nepřátele kolem.'),_t('Vlna dosáhne o 15 % dál.'),_t('Vlna nepřátele na chvíli zmrazí.')],
@@ -5308,6 +5420,7 @@ const TW_INFO={arrow:[_t('Rychle střílí šípy na jednoho nepřítele.'),_t('
  musicbox:[_t('Jednou za takt zahraje ukolébavku: nepřátelé kolem usnou na takt (bossové ne). Spícího probudí až rána.'),_t('Spánek trvá o půl taktu déle.'),_t('Melodie spící nepřátele i zraní.')],
  steamcan:[_t('Pomalu, ale silně střílí parní koule, které vybuchnou a odhodí nepřátele.'),_t('Výbuch o 30 % větší.'),_t('Výbuch nechá oblak páry, který chvíli zraňuje.')],
  winder:[_t('Natahuje věže v dosahu: střílí o čtvrtinu častěji.'),_t('Dosah o 25 % větší.'),_t('Natažené věže dávají o 20 % větší poškození.')],
+ inkwell:[_t('Stříká inkoust na nejhustší skupinu nepřátel: kaňka je dva takty zraňuje a zpomaluje.'),_t('Kaňka o 30 % větší.'),_t('V knihovně po zásahu občas zůstane skutečná kaňka.')],
  bubtower:[_t('Vyfukuje bubliny: zavře nepřítele do bubliny, která při zásahu praskne a zraní okolí. Kdo stojí u věže, nabírá pod vodou dech.'),_t('Dvě bubliny naráz.'),_t('Prasklá bublina zraní víc a u věže nabíráš dech dvakrát rychleji.')],
  lrod:[_t('Sbírá náboj a každý čtvrtý výboj svolá blesk z nebe do nejhustší skupiny nepřátel. V bouři chytá blesky, které míří na tebe.'),_t('Blesk z nebe je o 30 % větší.'),_t('Blesk z nebe přeskočí na tři další nepřátele.')],
  mushtower:[_t('Vypustí mrak výtrusů na nejhustší skupinu nepřátel. Mrak chvíli zraňuje.'),_t('Mrak je o 30 % větší.'),_t('Mrak navíc zpomaluje.')],
@@ -5510,6 +5623,9 @@ function towerFire(t){
     case'steamcan':{const c=enemiesNear(t.x,t.y,range);if(!c.length)return;const e=c[0],R=p3?36:28;t.kick=1;explode(e.x,e.y,R,dmg);for(const q of enemiesNear(e.x,e.y,R)){if(q.boss)continue;const dx=q.x-e.x,dy=q.y-e.y,d=Math.hypot(dx,dy)||1;q.kx=(q.kx||0)+dx/d*120;q.ky=(q.ky||0)+dy/d*120;}
       run.fx.push({k:'shock',x:e.x,y:e.y,r:4,t:0,life:.4,max:R,col:'#f0f0f0'});if(p5)run.fx.push({k:'burn',x:e.x,y:e.y,r:R*.7,life:2,max:2,tick:.3,dmg:dmg*.15});sfx('boom');break;}
     case'winder':{const R=range*(p3?1.25:1);for(const q of run.towers){if(q===t||q.k==='winder'||Math.hypot(q.x-t.x,q.y-t.y)>R)continue;q.wnd=run.t+1.2;q.wndD=p5?1.2:1;}t.kick=1;break;}
+    case'inkwell':{const c=enemiesNear(t.x,t.y,range);if(!c.length)return;let e=c[0],bn=-1;for(const q of c){let n=0;for(const o of c)if(Math.hypot(o.x-q.x,o.y-q.y)<34)n++;if(n>bn){bn=n;e=q;}}
+      t.kick=1;const R=p3?30:23,bar=M.stepDur*16;run.fx.push({k:'burn',x:e.x,y:e.y,r:R,life:bar*2,max:bar*2,tick:.3,dmg:dmg*.3});for(const q of enemiesNear(e.x,e.y,R))if(!q.boss)q.slowT=Math.max(q.slowT||0,bar*2);
+      if(p5&&run.kink&&Math.random()<.35)KIT_MECH.ink.add(e.x,e.y,20,1);for(let i=0;i<8;i++)addP({x:e.x,y:e.y-3,vx:rnd(-40,40),vy:rnd(-50,-10),life:rnd(.3,.5),col:pick(['#14081e','#3e2a5e','#a87aff']),sz:2,g:120});sfx('pop');break;}
     case'bubtower':{const p=run.p;if(run.kbr&&p&&!p.down&&Math.hypot(p.x-t.x,p.y-t.y)<range){run.kbr.v=Math.min(1,run.kbr.v+(p5?.1:.05));t.kick=1;}
       if(!enemiesNear(t.x,t.y,range).length)return;t.kick=1;dreamBlow(t.x,t.y-t.spr.h+6,p3?2:1,dmg*(p5?2.6:2),24,0,1);break;}
     case'lrod':{const c=enemiesNear(t.x,t.y,range);if(!c.length)return;t.kick=1;t.chg=(t.chg||0)+1;const ty=t.y-t.spr.h+3;
@@ -5586,7 +5702,7 @@ function repairCrystal(){
 
 /* ============ chapters: new enemy and boss behaviour, player effects, allies, map feature hooks ============ */
 // every map style can hook into a run: init/update (host), gupdate (guest), ground/top/over drawing, lights/glows, move/psp (player), espd, dmgMul, snap/apply (co-op)
-const hasMod=id=>!!(run&&run.mods&&run.mods.includes(id));
+const hasMod=id=>!!(run&&((run.mods&&run.mods.includes(id))||(id==='noheal'&&run.kcu&&run.kcu.on.noheal))); // 13h: the library curse Bez léčení works like the daily mod
 const mfCall=(k,a,b,c)=>{const f=run&&run.map&&MF[run.map.style];return f&&f[k]?f[k](a,b,c):undefined;};
 function summonAt(id,x,y,n,r){const sz=run.map.size;for(let i=0;i<n;i++){const a=Math.random()*6.283,q=makeEnemy(id,clamp(x+Math.cos(a)*(r||24),16,sz-16),clamp(y+Math.sin(a)*(r||24),16,sz-16),false);run.enemies.push(q);dirtPuff(q.x,q.y);}}
 function dirtPuff(x,y,col){for(let i=0;i<6;i++)addP({k:'smoke',x:x+rnd(-4,4),y:y+2,vx:rnd(-20,20),vy:rnd(-14,-4),life:.5,max:.5,sz:1.5,grow:4,drag:3,g:0,col:col||'#5a4630',a:.5});}
@@ -5799,7 +5915,7 @@ function updateSpawns0(dt){
   run.spawnT-=dt;
   if(run.spawnT<=0&&run.beatNow&&!(run.bossSpawned&&run.boss===null)){
     run.spawnT=Math.max(.32,map.base-m*.13)/ts*(run.boss&&!run.endless?BOSS_HORDE:1);
-    const n=Math.round((1+Math.floor(m*1.15+(run.map.spx||0)))*(run.pls?1.7:1)*(hasMod('horde')?1.6:1)*(1+.15*(run.nm||0))*(run.endless||run.hall?.6:1));
+    const n=Math.round((1+Math.floor(m*1.15+(run.map.spx||0)))*(run.pls?1.7:1)*(hasMod('horde')?1.6:1)*(1+.15*(run.nm||0))*(run.endless||run.hall?.6:1)*(run.kcu&&run.kcu.on.crowd?1.5:1));
     for(let i=0;i<n;i++)spawnEnemy(chooseEnemy());
   }
   if(run.beatNow&&run.built.pools&&run.built.pools.length&&!isGuest())lavaSpit(); // 12u: láva prskne na každou druhou dobu
@@ -5837,7 +5953,7 @@ function update(dt){
   const tx=clamp(p.x-VW/2,0,Math.max(0,sz-VW)),ty=clamp(p.y-VH/2,0,Math.max(0,sz-VH));
   run.cam.x=tx;run.cam.y=ty; // locked to the player (a lagging camera + rounding made diagonal movement judder)
   run.beatNow=run.barNow=false;
-  if(!run.over&&run.pending>0&&!ultHold(dt))openLevelUp();
+  if(!run.over&&run.pending>0&&!ultHold(dt))openLevelUp();else if(!run.over&&run.kcu&&run.kcu.due&&!ultHold(dt))curseOpen(); // 13h: the library writes a curse
 }
 // 09z5: nabídka nové úrovně nepřeruší velký úder ultimátky – když už běží náběh (poslední takt před úderem), počká do úderu (max ~3 s)
 function ultHold(dt){const s=M.step%64,has=run.t>2&&!run.coop&&Object.keys(run.W).some(id=>ULT_DROP[id]); // M.step = další krok; úder je krok 0
@@ -5858,11 +5974,11 @@ function envPl(dt){
 }
 function updateAmbient(dt){
   const kind=run.map.ambient;if(!kind)return;const A=run.amb,c=run.cam;
-  const cap=kind==='bubble'?20:kind==='dust'?26:kind==='ember'?34:kind==='wisp'?12:kind==='leaf'?18:kind==='mote'?30:kind==='snow'?46:kind==='rain'?64:22;
+  const cap=kind==='page'?14:kind==='bubble'?20:kind==='dust'?26:kind==='ember'?34:kind==='wisp'?12:kind==='leaf'?18:kind==='mote'?30:kind==='snow'?46:kind==='rain'?64:22;
   while(A.length<cap){const x=c.x+rnd(-20,VW+20),y=c.y+rnd(-20,VH+20);
     A.push(kind==='firefly'||kind==='mote'?{x,y,vx:rnd(-6,6),vy:rnd(-6,6),life:rnd(3,7),ph:Math.random()*6}
       :kind==='wisp'?{x,y,vx:rnd(-4,4),vy:rnd(-3,3),life:rnd(5,9),ph:Math.random()*6}
-      :kind==='leaf'?{x,y:c.y-rnd(0,30),vx:rnd(8,20),vy:rnd(10,20),life:rnd(5,9),ph:Math.random()*6,col:Math.random()<.5?'#d8822e':'#b8541e'}
+      :kind==='leaf'||kind==='page'?{x,y:c.y-rnd(0,30),vx:rnd(8,20),vy:rnd(10,20),life:rnd(5,9),ph:Math.random()*6,col:kind==='page'?(Math.random()<.5?'#e8dcc0':'#f4ecd8'):Math.random()<.5?'#d8822e':'#b8541e'}
       :kind==='soul'?{x,y:c.y+VH+rnd(0,20),vx:rnd(-4,4),vy:rnd(-18,-8),life:rnd(4,7),ph:Math.random()*6}
       :kind==='dust'?{x:c.x-rnd(0,40),y,vx:rnd(60,110),vy:rnd(-6,6),life:rnd(2,4),ph:0}
       :kind==='rain'?{x:x+30,y,vx:rnd(-50,-38),vy:rnd(170,210),life:rnd(1,1.8),ph:0}
@@ -5874,7 +5990,7 @@ function updateAmbient(dt){
     if(kind==='wisp'){a.vx+=Math.sin(a.ph*.9)*5*dt;a.vy+=Math.cos(a.ph*.7)*5*dt;}
     if(kind==='mote'){a.vx+=Math.sin(a.ph*1.1)*3*dt;a.vy+=Math.cos(a.ph*.9)*3*dt;}
     if(kind==='bubble')a.vx=Math.sin(a.ph*2.4)*6;
-    if(kind==='leaf')a.vx+=Math.sin(a.ph*2.2)*26*dt;
+    if(kind==='leaf'||kind==='page')a.vx+=Math.sin(a.ph*2.2)*26*dt;
     if(kind==='snow')a.vx+=Math.sin(a.ph*1.6)*10*dt;
     a.x+=a.vx*dt;a.y+=a.vy*dt;
     if(a.x<c.x-60||a.x>c.x+VW+60||a.y<c.y-60||a.y>c.y+VH+60)a.life=0;}
@@ -6045,6 +6161,33 @@ const KIT_ART={};
    {b:[[42,58,20,30]],pal:['#5a3a10','#a8702a','#e8b058','#ffe8a8','#fffbe8'],cap:6},{r:[[22,58,40,42,'#e8b058'],[24,60,36,40,'#ffe8a8'],[28,64,6,30,'#a8702a'],[36,62,6,32,'#5a3a10'],[44,66,6,28,'#a8702a'],[52,63,5,31,'#5a3a10'],[22,98,40,2,'#a8702a'],
    [8,90,10,4,'#32784a'],[64,60,8,3,'#24643c'],[30,10,4,3,'#32784a']]}]};
  for(const [k,of,sc] of [['c17_chapelXL','c17_chapel',2.1],['c17_chapelL','c17_chapel',1.5],['c17_pyrXL','c17_pyr',2.5],['c17_pyrL','c17_pyr',1.8],['c17_obelL','c17_obel',1.8],['c17_anvilL','c17_anvil',2.2],['c17_chimXL','c17_chim',2.6],['c17_chimL','c17_chim',2],['c17_wreckXL','c17_wreck',2.3],['c17_wreckL','c17_wreck',1.7],['c17_gateXL','c17_gate',1.9]])A[k]={of,sc};
+})();
+// 13h chapter XVIII props (painted): bookshelves full of spines, stacks of books and scrolls, candelabra (the lights), a lectern, a globe, reading tables, a giant inkwell with a quill,
+// a giant open book on a pedestal, a scholar's statue and the archive gate with a glowing page. Everything stands on the floor (shadow at the foot).
+(()=>{const A=KIT_ART,ST=['#2a2a30','#3a3a42','#4e4e58','#66666e','#82828a'],BK=['#8a2a24','#2a4a6a','#c8962a','#3a5a2a','#6a2a4a','#d8c8a0','#4a2a6a','#a8502a'];
+ const fr=v=>{v=Math.sin(v)*43758.5453;return v-Math.floor(v);};
+ const spines=(x0,x1,yb,hm,sd)=>{const out=[];let x=x0,i=0;while(x<x1-1){const w=Math.min(x1-x,2+((fr(sd+i*3.1)*3)|0)),h=hm-((fr(sd+i*7.7)*4)|0),c=BK[(fr(sd+i*1.3)*BK.length)|0];out.push([x,yb-h,w,h,c]);if(w>2&&fr(sd+i*5.3)>.5)out.push([x,yb-h+2,w,1,'#ffd060']);x+=w;i++;}return out;};
+ const shelf=(W,H,n,sd)=>{const r=[[1,H-4,W-2,4,'#0a0604'],[2,4,W-4,H-8,'#1a0e08'],[2,4,3,H-8,'#5a3a22'],[W-5,4,3,H-8,'#2a1a0e'],[0,1,W,5,'#5a3a22'],[0,1,W,2,'#7a5232']],sp=(H-12)/n;
+   for(let k=0;k<n;k++){const yb=Math.round(6+sp*(k+1));r.push(...spines(5,W-5,yb,Math.round(sp)-3,sd+k*11));r.push([4,yb,W-8,3,'#5a3a22'],[4,yb,W-8,1,'#7a5232']);}return r;};
+ A.c18_shelf={W:44,H:72,seed:191,parts:[{r:shelf(44,72,4,1)}]};
+ A.c18_shelfw={W:70,H:44,seed:192,parts:[{r:shelf(70,44,2,7)}]};
+ A.c18_books={W:26,H:20,seed:193,parts:[{r:[[1,17,24,3,'#0a0604'],[3,13,20,4,'#8a2a24'],[3,13,20,1,'#c8504a'],[5,9,17,4,'#2a4a6a'],[5,9,17,1,'#5a7a9a'],[4,5,15,4,'#3a5a2a'],[4,5,15,1,'#6a8a5a'],[7,2,11,3,'#c8962a'],[7,2,11,1,'#ffd060'],[22,14,1,2,'#e8dcc0'],[21,10,1,2,'#e8dcc0']]}]};
+ A.c18_scroll={W:28,H:16,seed:194,parts:[{r:[[1,13,26,3,'#0a0604']]},{b:[[9,10,7,3],[19,10,7,3],[14,6,7,3]],pal:['#8a7a5a','#a89878','#c8b898','#e8dcc0','#fff6e0'],cap:4},{r:[[2,9,2,3,'#a8302a'],[24,9,2,3,'#a8302a'],[7,5,2,3,'#a8302a'],[20,5,2,3,'#c8962a']]}]};
+ A.c18_candle={W:14,H:36,seed:195,parts:[{r:[[1,33,12,3,'#0a0604'],[3,30,8,3,'#7a5a1a'],[3,30,8,1,'#c8962a'],[6,12,2,18,'#8a6a2a'],[6,12,1,18,'#c8962a'],[2,12,10,2,'#8a6a2a'],[2,8,2,4,'#e8dcc0'],[6,7,2,5,'#e8dcc0'],[10,8,2,4,'#e8dcc0'],[2,6,2,2,'#ffd060'],[6,4,2,3,'#ffd060'],[10,6,2,2,'#ffd060'],[6,3,1,1,'#ffffff']]}]};
+ A.c18_lect={W:28,H:38,seed:196,parts:[{r:[[3,35,22,3,'#0a0604'],[6,31,16,4,'#3a2414'],[6,31,16,1,'#7a5232'],[12,16,4,15,'#5a3a22'],[12,16,1,15,'#7a5232'],[3,10,22,7,'#3a2414'],[3,10,22,1,'#7a5232'],[4,4,10,7,'#e8dcc0'],[14,4,10,7,'#f4ecd8'],[13,4,2,8,'#a89878'],[5,6,7,1,'#6a5a4a'],[5,8,6,1,'#6a5a4a'],[16,6,7,1,'#6a5a4a'],[16,8,5,1,'#6a5a4a'],[21,2,1,3,'#a8302a']]}]};
+ A.c18_globe={W:26,H:36,seed:197,parts:[{r:[[3,33,20,3,'#0a0604'],[6,29,14,4,'#3a2414'],[6,29,14,1,'#7a5232'],[12,22,2,7,'#8a6a2a']]},{b:[[13,12,10,10]],pal:['#1a3a5a','#2a5a7a','#3a7a9a','#5a9aba','#8ac0da'],cap:5},{r:[[8,8,5,4,'#3a7a3a'],[14,12,6,5,'#3a7a3a'],[9,16,3,3,'#4a8a3a'],[2,11,2,2,'#c8962a'],[22,11,2,2,'#c8962a'],[12,1,2,2,'#c8962a']]}]};
+ A.c18_table={W:66,H:34,seed:198,parts:[{r:[[2,30,62,4,'#0a0604'],[4,14,58,6,'#5a3a22'],[4,14,58,2,'#7a5232'],[6,20,4,12,'#3a2414'],[56,20,4,12,'#3a2414'],[30,20,6,10,'#2a1a0e'],[10,8,14,6,'#e8dcc0'],[11,8,6,6,'#f4ecd8'],[17,8,1,6,'#a89878'],[12,10,4,1,'#6a5a4a'],[19,10,4,1,'#6a5a4a'],[30,6,10,8,'#8a2a24'],[30,6,10,2,'#c8504a'],[44,4,3,10,'#e8dcc0'],[44,2,3,2,'#ffd060'],[45,1,1,1,'#ffffff'],[50,9,6,5,'#0a0612'],[51,8,4,1,'#3e2a5e'],[53,1,1,8,'#f4ecd8']]}]};
+ A.c18_ink={W:40,H:46,seed:199,parts:[{r:[[2,42,36,4,'#0a0604']]},{b:[[20,32,16,11]],pal:['#06040a','#140a1e','#24163a','#3e2a5e','#6a4a9a'],cap:5},{r:[[13,16,14,6,'#24163a'],[11,14,18,3,'#3e2a5e'],[11,14,18,1,'#6a4a9a'],[12,24,3,6,'#6a4a9a'],
+   [22,2,3,16,'#f4ecd8'],[25,0,3,12,'#ffffff'],[19,4,3,10,'#e8dcc0'],[23,12,1,8,'#a89878'],[4,40,10,3,'#140a1e'],[28,41,9,2,'#140a1e']]}]};
+ A.c18_tome={W:96,H:64,seed:200,parts:[{r:[[6,58,84,6,'#0a0604'],[30,40,36,20,'#3a3a42'],[30,40,36,2,'#66666e'],[26,54,44,6,'#4e4e58'],[26,54,44,1,'#82828a'],
+   [6,26,42,16,'#4a1a14'],[48,26,42,16,'#4a1a14'],[8,10,40,24,'#e8dcc0'],[48,10,40,24,'#f4ecd8'],[46,8,4,28,'#a89878'],[8,10,40,2,'#fff6e0'],
+   [12,15,30,1,'#6a5a4a'],[12,18,28,1,'#6a5a4a'],[12,21,30,1,'#6a5a4a'],[12,24,24,1,'#6a5a4a'],[12,27,29,1,'#6a5a4a'],[54,15,28,1,'#6a5a4a'],[54,18,30,1,'#6a5a4a'],[54,21,22,1,'#6a5a4a'],
+   [60,24,14,8,'#a8302a'],[62,26,10,4,'#ffd060'],[34,4,2,10,'#a8302a'],[34,14,2,2,'#c8504a']]}]};
+ A.c18_statue={W:32,H:78,seed:201,parts:[{r:[[2,74,28,4,'#0a0604'],[4,62,24,12,'#3a3a42'],[4,62,24,2,'#66666e']]},{b:[[16,14,6,7]],pal:ST,cap:5},{b:[[16,40,10,20]],pal:ST,cap:6},{r:[[10,28,4,10,'#66666e'],[20,32,8,8,'#e8dcc0'],[21,33,6,1,'#a89878'],[21,35,5,1,'#a89878'],[13,12,2,2,'#1a1a20'],[18,12,2,2,'#1a1a20'],[12,20,8,2,'#82828a']]}]};
+ A.c18_gate={W:88,H:110,seed:202,parts:[{r:[[2,104,84,6,'#0a0604'],[4,30,18,76,'#3a2414'],[5,30,4,76,'#7a5232'],[66,30,18,76,'#2a1a0e'],[80,30,4,76,'#1a0e08'],[0,20,88,12,'#5a3a22'],[0,20,88,2,'#7a5232'],[10,12,68,8,'#3a2414'],[28,4,32,8,'#3a2414'],[28,4,32,2,'#7a5232']]},
+   {b:[[44,66,20,32]],pal:['#5a3a10','#a8702a','#e8b058','#ffe8a8','#fffbe8'],cap:6},{r:[[26,40,36,62,'#f4ecd8'],[28,42,32,58,'#fff6e0'],[32,48,24,1,'#a89878'],[32,52,22,1,'#a89878'],[32,56,24,1,'#a89878'],[32,60,18,1,'#a89878'],[32,64,24,1,'#a89878'],[32,68,20,1,'#a89878'],[36,80,16,12,'#ffd060'],[40,84,8,4,'#a8302a'],
+   [6,96,12,4,'#2a1a0e'],[70,96,12,4,'#2a1a0e']]}]};
+ for(const [k,of,sc] of [['c18_shelfL','c18_shelf',1.5],['c18_shelfXL','c18_shelf',2.1],['c18_tomeXL','c18_tome',2],['c18_inkL','c18_ink',1.8],['c18_inkXL','c18_ink',2.6],['c18_globeL','c18_globe',1.6],['c18_lectL','c18_lect',1.6],['c18_statueL','c18_statue',1.6],['c18_gateXL','c18_gate',1.9]])A[k]={of,sc};
 })();
 function kitArt(k){const A=KIT_ART[k];if(A.of){const s=kitArt(A.of);return{c:s.c,w:s.w*A.sc,h:s.h*A.sc};}const s0=artSprite(A.W,A.H,g=>{for(const P of A.parts){if(P.b){const m=new Uint8Array(A.W*A.H);for(const [cx,cy,rx,ry] of P.b)for(let y=Math.max(0,Math.floor(cy-ry));y<=Math.min(A.H-1,cy+ry);y++)for(let x=Math.max(0,Math.floor(cx-rx));x<=Math.min(A.W-1,cx+rx);x++){const dx=(x-cx)/rx,dy=(y-cy)/ry;if(dx*dx+dy*dy<=1)m[y*A.W+x]=1;}
       shadeMask(g,m,A.W,A.H,P.pal,A.seed||1,P.cap||7);}
@@ -6335,6 +6478,24 @@ MF.kit={init(){kitEach('init');},boss(e){kitEach('boss',e);},update(dt){kitEach(
  snap(){const o={};for(const m of kitM()){const M2=KIT_MECH[m.id];if(M2&&M2.snap){const v=M2.snap(m);if(v)o[m.id]=v;}}return Object.keys(o).length?o:null;},
  apply(a){a=a||{};for(const m of kitM()){const M2=KIT_MECH[m.id];if(M2&&M2.apply)M2.apply(m,a[m.id]);}}};
 
+// 13h chapter XVIII: library curses. Each line hurts and helps; the window reuses the level-up screen (cards with data-cu, timer, ultHold in update()).
+const CURSES={noheal:{ic:'heart',name:_t('Bez léčení'),bad:_t('Žádné léčení.'),good:_t('Poškození +30 %.')},
+ even:{ic:'drum',name:_t('Sudé doby'),bad:_t('Zbraně střílí jen na 2. a 4. dobu.'),good:_t('Poškození ×2.')},
+ fragile:{ic:'haste',name:_t('Křehkost'),bad:_t('Bereš o 40 % víc poškození.'),good:_t('Útoky o 30 % rychlejší.')},
+ crowd:{ic:'skull',name:_t('Dav'),bad:_t('O 50 % víc nepřátel.'),good:_t('Zkušenosti +50 %.')},
+ heavy:{ic:'shield',name:_t('Olověné nohy'),bad:_t('Jsi o 15 % pomalejší.'),good:_t('Bereš o 30 % méně poškození.')},
+ swift:{ic:'boots',name:_t('Spěch'),bad:_t('Nepřátelé jsou o 20 % rychlejší.'),good:_t('Mají o 25 % méně zdraví.')}};
+function curseRe(){const R=run.kcu;R.tk=(R.on.fragile?1.4:1)*(R.on.heavy?.7:1);R.fl=run.t+M.stepDur*16;recalc();run.p.max=st.max;run.p.hp=Math.min(run.p.hp,run.p.max);}
+function curseApply(id){const R=run.kcu;if(!R||R.on[id])return;R.on[id]=1;R.L.push(id);curseRe();if(run.qc)run.qc.kcurse=(run.qc.kcurse||0)+1;}
+function curseOpen(){const R=run.kcu;R.due=0;const free=Object.keys(CURSES).filter(k=>!R.on[k]);if(!free.length)return;
+  const two=withRng('u',()=>{const a=free.slice();for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,2);});
+  if(run.pls||isGuest()){curseApply(two[0]);toast(_t('Knihovna píše: ')+CURSES[two[0]].name,2600);return;} // co-op: no window, the library picks
+  $('#luTitle').textContent=_t('Knihovna píše…');const list=$('#luList');list.innerHTML='';
+  two.forEach((id,idx)=>{const C=CURSES[id],b=luCard({icon:C.ic,name:C.name,desc:''},idx,false),nb=t=>t.replace(/ (%|×)/g,' $1');b.dataset.cu=id;b.querySelector('.st').innerHTML='<span>'+nb(C.bad)+'</span> <span><b>'+nb(C.good)+'</b></span>';
+   b.addEventListener('click',()=>{if(state!=='levelup')return;run.luT=0;sfx('ui');curseApply(id);toast(_t('Kletba: ')+C.name,1800);if(run.pending>0)openLevelUp();else setState('play');});list.appendChild(b);});
+  const H=$('#luHint');if(H){H.hidden=false;H.innerHTML=_t('Vyber kletbu. Každá má i výhodu.');}
+  run.luT=!luEasy()?LU_TIME:0;run.luTick=3;$('#luTime').hidden=!run.luT;$('#luTime').className='lutime';luBar();
+  sfx('level');setState('levelup');luPaint();}
 // ----- boss kit: movement + moves on beats/bars + phase 2 + one own attack (KIT_OWN) -----
 // kit:{move:'chase'|'keep'|'dash', keep:[far,near], dash:3.4, moves:[{on:'beat'|'bar',every:n,do:'ring'|'fan'|'summon'|'puddle'|'strike'|'aimed',...}], ph2:{at:.5,txt,fast:.6,add:[...],mf:'hookName'}, own:'name'}
 const KIT_OWN={};
@@ -6408,6 +6569,22 @@ KIT_OWN.oblivion=(e,dt,c,ph)=>{const R=run.kdp;
 // the urchin rolls closer only while it is far, near the hero it stands still (spikes burst when it dies); the school waves as one body
 BEH.urchin=(e,dt,c)=>c.dist>170?[c.cx*c.sp,c.cy*c.sp]:[0,0];
 BEH.school=(e,dt,c)=>{const w=Math.sin(run.t*3.2);return[(c.cx-c.cy*w*.9)*c.sp,(c.cy+c.cx*w*.9)*c.sp];};
+// 13h chapter XVIII bosses (danger circles and written lines through the chapter layer KIT_MECH.lib; without it they throw rings and fans)
+const c18Mark=(e,x,y,r,k)=>{if(run.klib)KIT_MECH.lib.mark(x,y,r,e.dmg*(k||.6),srcOf(e));else ring(x,y,6,30,e.dmg*.35,0,srcOf(e));};
+const c18Line=(e,x1,y1,x2,y2,w,k)=>{if(run.klib)KIT_MECH.lib.line(x1,y1,x2,y2,w,e.dmg*(k||.6),srcOf(e));else fan(x1,y1,Math.atan2(y2-y1,x2-x1),3,.12,60,e.dmg*.35,srcOf(e));};
+KIT_OWN.librarian=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===2){const tp=c.tp,n=ph===2?5:3;for(let i=0;i<n;i++){const a=i/n*6.283+Math.random(),d=i?rnd(40,80):0;c18Mark(e,tp.x+Math.cos(a)*d,tp.y+Math.sin(a)*d,26);}sfx('pop');}};
+KIT_OWN.quillmaster=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===1){const tp=c.tp,a=Math.atan2(tp.y-e.y,tp.x-e.x),L=260,ca=Math.cos(a),sa=Math.sin(a);
+  for(const o of ph===2?[-50,0,50]:[-36,36]){const cx=tp.x-sa*o,cy=tp.y+ca*o;c18Line(e,cx-ca*L/2,cy-sa*L/2,cx+ca*L/2,cy+sa*L/2,14);}sfx('shoot',2);}};
+KIT_OWN.blotking=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%2===1){const tp=c.tp;if(run.kink){const a=Math.random()*6.283,d=rnd(30,90);KIT_MECH.ink.add(tp.x+Math.cos(a)*d,tp.y+Math.sin(a)*d,30,0);}
+  if(e.kbar%4===3){const n=ph===2?4:3;for(let i=0;i<n;i++)c18Mark(e,tp.x+rnd(-60,60),tp.y+rnd(-60,60),28);}sfx('pop');}};
+KIT_OWN.censor=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===1){const tp=c.tp;c18Line(e,tp.x-220,tp.y,tp.x+220,tp.y,24,.8);if(ph===2)c18Line(e,tp.x,tp.y-220,tp.x,tp.y+220,24,.8);sfx('zap');}};
+// Kronikářka: at the start of the fight and at 2/3 and 1/3 of her health she rewrites one of your curses (KIT_MECH.curse.rewrite); lines like rays around her, circles at you
+KIT_OWN.chronicler=(e,dt,c,ph)=>{const fr=e.hp/e.max,TH=[1.01,.67,.34];e.krw=e.krw||0;if(e.krw<3&&fr<TH[e.krw]&&run.kcu){e.krw++;KIT_MECH.curse.rewrite();}
+  if(run.barNow&&e.kbar%4===1){const n=ph===2?8:6,o=e.kbar*.3;for(let i=0;i<n;i++){const a=o+i/n*6.283;c18Line(e,e.x+Math.cos(a)*30,e.y+Math.sin(a)*30,e.x+Math.cos(a)*230,e.y+Math.sin(a)*230,12);}sfx('zap');}
+  if(run.barNow&&e.kbar%4===3){const tp=c.tp,n=ph===2?4:3;for(let i=0;i<n;i++){const a=i/n*6.283+e.kbar;c18Mark(e,tp.x+Math.cos(a)*50,tp.y+Math.sin(a)*50,24);}sfx('pop');}};
+// the scribe keeps its distance and every 2nd bar writes a line at you (a bar of warning); the tome stands still like a book on a shelf until you come within 150 (or hit it), then hunts you faster
+BEH.scribe=(e,dt,c)=>{const w=c.dist>140?1:c.dist<100?-.8:0;if(e.wl==null)e.wl=Math.random()<.5?0:1;if(run.barNow&&c.dist<260&&!run.over&&(++e.wl)%2===0){const a=Math.atan2(c.tp.y-e.y,c.tp.x-e.x),L=Math.min(240,c.dist+60);c18Line(e,e.x+Math.cos(a)*10,e.y+Math.sin(a)*10,e.x+Math.cos(a)*L,e.y+Math.sin(a)*L,10,.8);e.flash=.08;}return[c.cx*c.sp*w,c.cy*c.sp*w];};
+BEH.tome=(e,dt,c)=>{if(!e.awake){if(c.dist<150||e.hp<e.max-1)e.awake=1;else{e.kx=0;e.ky=0;return[0,0];}}return[c.cx*c.sp*1.1,c.cy*c.sp*1.1];};
 KIT_OWN.astrolab=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===2){const n=ph===2?20:14,o=(e.kbeat||0)*.21;for(let i=0;i<n;i++){const a=o+i/n*6.283;run.eshots.push({x:e.x,y:e.y,vx:Math.cos(a)*36,vy:Math.sin(a)*36,dmg:e.dmg*.45,r:3,life:5,src:srcOf(e)});}sfx('zap');}};
 KIT_OWN.nebula=(e,dt,c,ph)=>{if(run.barNow&&e.kbar%4===0&&e.kbar>0){const tp=c.tp,a=Math.random()*6.283,d=rnd(60,90);
    for(let i=0;i<14;i++)addP({x:e.x+rnd(-8,8),y:e.y+rnd(-8,8),vx:rnd(-40,40),vy:rnd(-40,40),life:.5,col:pick(['#b07ae8','#fff6d8']),sz:2,g:0});
@@ -6484,6 +6661,58 @@ Object.assign(KIT_MECH,{
   ground(o,g,ox,oy){const R=run.kst2;if(!R)return;const k=M.pulse||0;for(const v of R.L){const x=Math.round(v.x+ox),y=Math.round(v.y+oy);if(x<-60||y<-60||x>VW+60||y>VH+60)continue;
     ringPix(g,x,y,52,'#f0f0f0',.14+.1*k);g.fillStyle='#1a140e';g.fillRect(x-9,y-6,18,12);g.fillStyle='#6a4a10';g.fillRect(x-8,y-5,16,10);g.fillStyle='#1a140e';for(let i=-6;i<=6;i+=4)g.fillRect(x+i,y-4,2,8);if(v.b>0)circ(g,x,y-6,12*v.b/.4+4,'#ffffff',.4*v.b/.4);}},
   top(o,g,ox,oy){const p=run.p;if(!p||!(p.stm>run.t))return;const x=p.x+ox,y=p.y+oy;ringPix(g,x,y-5,12+(M.pulse||0)*2,'#f0f0f0',.7);}},
+ // 13h lib (chapter XVIII, every map of the chapter): danger circles mark(x,y,r,dmg,src) and written lines line(x1,y1,x2,y2,w,dmg,src) of the bosses and scribes:
+ // a bar of warning (an ink outline that fills up), then ink bursts out and hurts whoever stands inside.
+ lib:{init(o){run.klib={mk:[],ln:[],fl:[]};},
+  mark(x,y,r,dmg,src){const R=run.klib;if(!R||R.mk.length>=40)return;const sz=run.map.size,t=M.stepDur*16;R.mk.push({x:clamp(x,20,sz-20),y:clamp(y,20,sz-20),r,t,max:t,dmg,src});},
+  line(x1,y1,x2,y2,w,dmg,src){const R=run.klib;if(!R||R.ln.length>=24)return;const sz=run.map.size,t=M.stepDur*16,c=v=>clamp(v,10,sz-10);R.ln.push({x1:c(x1),y1:c(y1),x2:c(x2),y2:c(y2),w,t,max:t,dmg,src});},
+  segD(q,x,y){const vx=q.x2-q.x1,vy=q.y2-q.y1,l2=vx*vx+vy*vy||1,t=clamp(((x-q.x1)*vx+(y-q.y1)*vy)/l2,0,1);return Math.hypot(q.x1+vx*t-x,q.y1+vy*t-y);},
+  update(o,dt){const R=run.klib;if(!R)return;
+   for(let i=R.mk.length-1;i>=0;i--){const q=R.mk[i];q.t-=dt;if(q.t>0)continue;R.mk.splice(i,1);run.fx.push({k:'shock',x:q.x,y:q.y,r:3,t:0,life:.35,max:q.r*1.2,col:'#a87aff'});
+    for(let j=0;j<8;j++)addP({x:q.x+rnd(-q.r*.6,q.r*.6),y:q.y,vx:rnd(-30,30),vy:-rnd(20,70),life:rnd(.3,.6),col:pick(['#14081e','#3e2a5e','#a87aff']),sz:2,g:120});
+    if(!run.over)for(const pl of players())if(!pl.down&&Math.hypot(pl.x-q.x,pl.y-q.y)<q.r)kitHit(pl,q.dmg,q.src);}
+   for(let i=R.ln.length-1;i>=0;i--){const q=R.ln[i];q.t-=dt;if(q.t>0)continue;R.ln.splice(i,1);R.fl.push(Object.assign({},q,{life:.3}));
+    if(!run.over)for(const pl of players())if(!pl.down&&KIT_MECH.lib.segD(q,pl.x,pl.y)<q.w/2+3)kitHit(pl,q.dmg,q.src);sfx('zap');}
+   for(let i=R.fl.length-1;i>=0;i--){R.fl[i].life-=dt;if(R.fl[i].life<=0)R.fl.splice(i,1);}},
+  gupdate(o,dt){const R=run.klib;if(R){for(const q of R.mk)q.t-=dt;for(const q of R.ln)q.t-=dt;}},
+  strip(g,q,ox,oy,st,col,a,full){const L=Math.hypot(q.x2-q.x1,q.y2-q.y1)||1,ux=(q.x2-q.x1)/L,uy=(q.y2-q.y1)/L,nx=-uy,ny=ux,hw=q.w/2;g.globalAlpha=a;g.fillStyle=col;
+   for(let d=0;d<L*full;d+=st){const bx=q.x1+ux*d+ox,by=q.y1+uy*d+oy;if(bx<-20||by<-20||bx>VW+20||by>VH+20)continue;for(let k=-hw;k<=hw;k+=st)g.fillRect(Math.round(bx+nx*k),Math.round(by+ny*k),st>2?3:2,st>2?3:2);}g.globalAlpha=1;},
+  ground(o,g,ox,oy){const R=run.klib;if(!R)return;
+   for(const q of R.mk){const x=q.x+ox,y=q.y+oy;if(x<-q.r||y<-q.r||x>VW+q.r||y>VH+q.r)continue;const f=1-clamp(q.t/q.max,0,1);
+    circ(g,x,y,q.r,'#14081e',.2+.15*f);circ(g,x,y,q.r*f,'#3e2a5e',.35);ringPix(g,x,y,q.r,'#ffd060',.45+.4*f);}
+   for(const q of R.ln){const f=1-clamp(q.t/q.max,0,1);KIT_MECH.lib.strip(g,q,ox,oy,4,'#14081e',.18+.16*f,1);KIT_MECH.lib.strip(g,Object.assign({},q,{w:0}),ox,oy,2,'#ffd060',.5+.4*f,f);
+    const L=Math.hypot(q.x2-q.x1,q.y2-q.y1)||1,nx=-(q.y2-q.y1)/L*q.w/2,ny=(q.x2-q.x1)/L*q.w/2;for(const s2 of [-1,1])KIT_MECH.lib.strip(g,{x1:q.x1+nx*s2,y1:q.y1+ny*s2,x2:q.x2+nx*s2,y2:q.y2+ny*s2,w:0},ox,oy,3,'#ffd060',.35+.3*f,1);}
+   for(const q of R.fl){const a=clamp(q.life/.3,0,1);KIT_MECH.lib.strip(g,q,ox,oy,2,'#14081e',.85*a,1);KIT_MECH.lib.strip(g,Object.assign({},q,{w:0}),ox,oy,2,'#a87aff',a,1);}}},
+ // 13h ink (chapter XVIII): blots slow the hero (o.slow) and ground foes (o.eslow); a foe killed inside a blot wipes it and heals the hero o.heal of max health.
+ // o.n blots at the start, then every o.every bars one more drips near the hero (a bar of warning: a blinking ring), up to o.max. Kaňka leaves a small blot when it dies (add).
+ ink:{init(o){run.kink={L:[],n:0,o};const sz=run.map.size,C=sz/2;for(let i=0;i<(o.n||3);i++){const a=Math.random()*6.283,d=rnd(160,sz*.4);KIT_MECH.ink.add(C+Math.cos(a)*d,C+Math.sin(a)*d,o.r||32,1);}},
+  add(x,y,r,now){const R=run.kink;if(!R||R.L.length>=(R.o.max||8)+4)return;const sz=run.map.size;R.L.push({x:clamp(x,24,sz-24),y:clamp(y,24,sz-24),r,w:now?0:run.t+M.stepDur*16,sd:Math.random()*99,b:0});},
+  inB(x,y,pad){const R=run.kink;if(!R)return null;for(const q of R.L)if(q.w<=run.t&&Math.hypot(x-q.x,y-q.y)<q.r*.9+(pad||0))return q;return null;},
+  update(o,dt){const R=run.kink;if(!R||run.over)return;const p=run.p;for(const q of R.L)q.b=Math.max(0,q.b-dt);
+   if(run.barNow&&run.t>=(o.from||20)){R.n++;if(R.n%(o.every||6)===0&&R.L.length<(o.max||8)&&p){const a=Math.random()*6.283,d=rnd(60,170);KIT_MECH.ink.add(p.x+Math.cos(a)*d,p.y+Math.sin(a)*d,o.r||32,0);}}
+   if(run.beatNow)for(const q of R.L)if(q.w<=run.t)q.b=.25;
+   if(p&&!p.down&&o.tip&&!run.kinkTip&&KIT_MECH.ink.inB(p.x,p.y)){run.kinkTip=1;toast(o.tip,3000);}},
+  psp(o,p){return p===run.p&&KIT_MECH.ink.inB(p.x,p.y)?(o.slow||.75):1;},
+  espd(o,e){return e.boss||e.d.fly?1:KIT_MECH.ink.inB(e.x,e.y,e.r)?(o.eslow||.62):1;},
+  kill(o,e){const R=run.kink;if(!R||e.d.noHit)return;const q=KIT_MECH.ink.inB(e.x,e.y,e.r);if(!q)return;R.L.splice(R.L.indexOf(q),1);
+   for(let j=0;j<10;j++)addP({x:q.x+rnd(-q.r*.6,q.r*.6),y:q.y+rnd(-q.r*.4,q.r*.4),vx:rnd(-30,30),vy:-rnd(30,80),life:rnd(.3,.6),col:pick(['#e8dcc0','#ffd060','#a87aff']),sz:2,g:100});
+   run.fx.push({k:'shock',x:q.x,y:q.y,r:4,t:0,life:.35,max:q.r,col:'#ffd060'});if(run.qc)run.qc.kink=(run.qc.kink||0)+1;
+   const p=run.p;if(p&&!p.down&&!hasMod('noheal')){const h=Math.max(1,Math.round(p.max*(o.heal||.03)));p.hp=Math.min(p.max,p.hp+h);run.nums.push({x:p.x,y:p.y-12,txt:'+'+h,life:.7,col:'#7cf0a0'});}},
+  ground(o,g,ox,oy){const R=run.kink;if(!R)return;const fr=v=>{v=Math.sin(v)*43758.5453;return v-Math.floor(v);};
+   for(const q of R.L){const x=Math.round(q.x+ox),y=Math.round(q.y+oy),r=q.r;if(x<-r-8||y<-r-8||x>VW+r+8||y>VH+r+8)continue;
+    if(q.w>run.t){ringPix(g,x,y,r,'#a87aff',(run.t*4|0)%2?.75:.25);circ(g,x,y,r*.3*(1-(q.w-run.t)/(M.stepDur*16)),'#14081e',.6);continue;}
+    for(let i=0;i<6;i++){const a=q.sd+i*1.7,d=r*(.2+.3*fr(q.sd+i*3.3)),rr=r*(.3+.2*fr(q.sd+i*5.9));circ(g,x+Math.cos(a)*d,y+Math.sin(a)*d*.75,rr,'#14081e',.85);}
+    circ(g,x,y,r*.68,'#14081e',.9);circ(g,x-r*.22,y-r*.2,r*.2,'#3e2a5e',.65);g.fillStyle='#a87aff';g.fillRect(x-Math.round(r*.3),y-Math.round(r*.3),2,1);
+    if(q.b>0)ringPix(g,x,y,r*(1.08-q.b*.6),'#a87aff',.55*q.b/.25);}}},
+ // 13h curse (chapter XVIII): from o.from s every o.every s (up to o.max lines) the library writes a curse into the run: the level-up window offers two (CURSES),
+ // each one hurts and helps; they stack (run.kcu.on, effects in recalc/makeEnemy/hurtPlayer/updateSpawns/fireAll). The finale's Kronikářka rewrites one in every phase.
+ curse:{init(o){run.kcu={on:{},L:[],next:o.from||60,max:o.max||3,tk:1,due:0,fl:0,q:null};},
+  update(o,dt){const R=run.kcu;if(!R||run.over)return;if(run.t>=R.next&&R.L.length<R.max){R.next+=o.every||60;R.due=1;}},
+  rewrite(){const R=run.kcu;if(!R)return;const free=Object.keys(CURSES).filter(k=>!R.on[k]);if(!free.length)return;const nw=free[(Math.random()*free.length)|0];
+   if(R.L.length){const i=(Math.random()*R.L.length)|0,old=R.L[i];delete R.on[old];R.L[i]=nw;R.on[nw]=1;toast(_t('Kronikářka přepsala: ')+CURSES[old].name+' → '+CURSES[nw].name,2800);}
+   else{R.L.push(nw);R.on[nw]=1;toast(_t('Kronikářka píše: ')+CURSES[nw].name,2800);}curseRe();sfx('boss');},
+  over(o,g){const R=run.kcu;if(!R||!R.L.length)return;const fl=R.fl>run.t&&(run.t*6|0)%2;
+   R.L.forEach((id,i)=>{const ic=SPR.icon[CURSES[id].ic];if(!ic)return;const x=4,y=134+i*13;g.fillStyle=fl?'#ffd060':'#5a1a20';g.fillRect(x-1,y-1,ic.w+4,ic.h+4);g.fillStyle='#14081e';g.fillRect(x,y,ic.w+2,ic.h+2);g.drawImage(ic.c,x+1,y+1,ic.w,ic.h);});}},
  // 13h deep (chapter XVII, on every map of the chapter): the bosses' danger circles (a bar of warning, then a burst), the angler's bubble-like lure glow,
  // and the weapon Zapomnění makes you forget (fg = {w, on, at, until}; fireAll skips fg.w while on).
  deep:{init(o){run.kdp={mk:[],fg:null};},
@@ -6956,6 +7185,11 @@ function relBeat(s){const L=st&&st.lg;if(!L||run.t<=1)return;const p=run.p;if(!p
   if(L.r_rustnail&&s%64===48){const e=nearest(1,150)[0];if(e){hurtEnemy(e,16+run.level*3,0,0);if(!e.boss)e.pin=run.t+M.stepDur*16;run.fx.push({k:'pop',x:e.x,y:e.y-3,r:2,max:10,t:0,life:.2,col:'#d8904a'});sfx('anvil');}}
   if(L.r_inkdrop&&s%128===88){const bar=M.stepDur*16;let n=0;for(const e of run.enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<100){e.slowT=Math.max(e.slowT||0,bar*2);n++;}if(n){run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.5,max:100,col:'#6a3a80',big:1});sfx('pop');}}
   if(L.r_memshell&&s%256===128){run.msT=run.t+M.stepDur*16;run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.5,max:40,col:'#7affff'});sfx('zap');}
+  if(L.r_bookmark&&s%128===56){const bar=M.stepDur*16;let n=0;for(const e of run.enemies){if(e.dead||e.boss||e.d.noHit||Math.hypot(e.x-p.x,e.y-p.y)>90)continue;e.pin=run.t+bar;n++;}if(n){run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.45,max:90,col:'#ffd060'});sfx('pop');}}
+  if(L.r_nib&&s%64===32&&nearest(1,150).length){for(let i=0;i<4;i++)spearHit(p.x,p.y-4,i*1.5708+.785,110,14+run.level*3);}
+  if(L.r_blotter&&s%64===8){const e=nearest(1,160)[0];if(e){const bar=M.stepDur*16;run.fx.push({k:'burn',x:e.x,y:e.y,r:22,life:bar*2,max:bar*2,tick:.3,dmg:6+run.level});e.slowT=Math.max(e.slowT||0,bar*2);sfx('pop');}}
+  if(L.r_redline&&s%128===104){const e=nearest(1,200)[0];if(e){spearHit(p.x,p.y-4,Math.atan2(e.y-p.y,e.x-p.x),220,26+run.level*4);run.shake=Math.max(run.shake,2);}}
+  if(L.r_lastpage&&s%128===0&&run.t>2){p.inv=Math.max(p.inv,M.stepDur*16);run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.5,max:40,col:'#fff0c0'});sfx('zap');}
   if(L.r_hglass&&s%128===0){let n=0;for(const e of run.enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<220){e.slowT=Math.max(e.slowT||0,M.stepDur*16);n++;}
     if(n){run.fx.push({k:'shock',x:p.x,y:p.y,r:4,t:0,life:.6,max:220,col:'#e8c890'});sfx('pop');}}}
 // 13e music: the dream style (chapter XI) – a lullaby: music-box arpeggio (sine + bell partials), soft round bass, felt kick and brush snare,
@@ -7102,6 +7336,33 @@ Object.assign(SONGS,{
  zkovarna:songKit({bpm:120,root:48,scale:'harm',style:'abyss',bossDb:1.6,motif:[0,null,0,2,null,3,null,4],answer:[6,null,4,3,null,2,null,0],boss:[7,7,null,6,null,4,3,null]}),
  zpristav:songKit({bpm:118,root:53,scale:'dorian',style:'abyss',bossDb:1.6,motif:[2,null,4,5,null,4,2,null],answer:[0,null,2,null,3,2,0,null],boss:[9,null,7,5,null,7,9,null]}),
  zapomneni:songKit({bpm:124,root:47,scale:'minor',style:'abyss',bossDb:2.0,motif:[0,null,5,null,3,2,3,null],answer:[7,null,8,7,null,5,3,null],boss:[7,null,10,8,null,7,5,null],bossAnswer:[3,5,null,7,8,null,10,null]})});
+// 13h music: the lore style (chapter XVIII) – a library: harpsichord plucks (square, quick decay) for the arpeggio, a dry wooden kick, a page-flip snare (short noise),
+// clock-like ticks for hats, a bowed bass and a small organ pad
+STYLES.lore={
+ drums(x){const {s16,t,E,bs}=x,B=M.musicBus;
+  if(E>=1){if(s16===0||s16===8||(E>=2&&s16===11)||(E>=3&&s16%4===0))tone('sine',62,t,.2,.72,{slide:36});
+    if(s16===4||s16===12){noiz(t,.1,E>=3?.2:.13,B,'bandpass',1800);noiz(t,.03,.05,B,'highpass',6000);}
+    if(s16%2===0&&E>=2)tone('sine',2400,t,.02,.025);
+    if(s16===0&&bs===0&&E>=2)noiz(t,.8,.04,B,'lowpass',300);
+    if(bs===3&&s16>=12&&E<3)noiz(t,.04,.04,B,'highpass',3000);}
+  else{if(s16===0||s16===8)tone('sine',60,t,.24,.32,{slide:34});if(s16%4===2)tone('sine',2200,t,.02,.015);}},
+ bass(x){const {s16,t,c,E,I,sd}=x;if(s16%2&&E<3)return;if(E===0&&s16%8)return;const n=E>=3&&s16%2?12:E>=2||I>=2?[0,7,0,3,0,7,5,3][s16>>1]:(s16%8?7:0);
+  const f=NOTE(c.root-12+n);tone('sawtooth',f,t,sd*1.4,.05,{lp:650,a:.02});tone('sine',f,t,sd*1.6,.2);},
+ pad(x){const {s16,t,c,sd,E}=x;
+  if(E>=3&&(s16===0||s16===8)){for(const k of c.tones){const f=NOTE(c.root+12+k);tone('square',f,t,sd*6,.016,{lp:1500,a:.04});tone('triangle',f*2,t,sd*6,.012,{det:6});}return;}
+  if(s16!==0)return;const v=E===0?.02:.013;for(const k of c.tones){const f=NOTE(c.root+k);tone('square',f,t,sd*15,v*.7,{lp:900,a:.8});tone('sine',f*2,t,sd*15,v*.8,{a:.8,det:5});}},
+ arp(x){const {s16,t,c,sd,cyc,E}=x;if(s16%2&&!(E>=3))return;const P=[[0,2,1,2],[0,1,2,3],[2,1,0,1]][cyc%3],k=P[(s16>>1)&3],f=NOTE(c.root+24+(k===3?12:c.tones[k%3]));
+  tone('square',f,t,sd*.35,.03,{lp:3200});tone('triangle',f,t,sd*.5,.03);},
+ lead(f,t,dur,v){tone('square',f,t,dur*.8,.03*v,{lp:2400,a:.01});tone('triangle',f,t,dur,.05*v,{vib:4});tone('sine',f*2,t,dur*.4,.012*v);}};
+STYLES.lore.bang=bangKit({kick:60,snare:1800,hat:7000,push:6,bass:{calm:{0:0,8:7},run:[0,7,0,3,0,7,5,3],full:[0,12,7,0,3,12,5,3,0,12,7,0,7,10,5,3]},
+  voice:(f,t,d,a,E)=>{tone('square',f,t,d*.9,.035*a,{lp:E>=3?1400:800});tone('sine',f,t,d*1.2,.2*a);},
+  extra:x=>{const {s16,t,E}=x;if(E>=2&&s16===14)tone('sine',2600,t,.03,.02);}});
+Object.assign(SONGS,{
+ regaly:songKit({bpm:114,root:50,scale:'minor',style:'lore',bossDb:1.6,motif:[0,2,null,3,5,null,3,2],answer:[5,null,7,5,null,3,2,null],boss:[7,null,5,7,null,8,7,null]}),
+ pisarna:songKit({bpm:118,root:52,scale:'dorian',style:'lore',bossDb:1.6,motif:[4,null,4,5,null,7,5,4],answer:[2,null,0,2,null,4,null,2],boss:[9,null,7,9,null,11,9,null]}),
+ kanky:songKit({bpm:110,root:49,scale:'harm',style:'lore',bossDb:1.6,motif:[0,null,1,null,4,3,1,null],answer:[6,null,4,null,3,1,0,null],boss:[7,8,null,7,null,4,3,null]}),
+ archiv:songKit({bpm:120,root:51,scale:'hijaz',style:'lore',bossDb:1.6,motif:[0,1,null,4,null,1,0,null],answer:[4,null,5,null,4,1,null,0],boss:[7,null,8,7,null,5,4,null]}),
+ osud:songKit({bpm:126,root:48,scale:'minor',style:'lore',bossDb:2.0,motif:[0,null,3,null,7,5,3,null],answer:[8,null,7,5,null,3,2,null],boss:[7,null,10,null,8,7,5,null],bossAnswer:[3,null,5,7,null,8,10,null]})});
 Object.assign(SONGS,{
  utesy:songKit({bpm:118,root:50,scale:'minor',style:'gale',bossDb:1.6,motif:[0,null,3,5,null,7,5,null],answer:[8,null,7,5,null,3,2,null],boss:[7,null,10,8,null,7,5,null]}),
  mlyny:songKit({bpm:112,root:52,scale:'dorian',style:'gale',bossDb:1.6,motif:[4,null,2,null,0,2,4,5],answer:[7,null,5,4,null,2,null,0],boss:[9,null,7,null,5,7,9,null]}),
@@ -8137,7 +8398,7 @@ function drawHarp(g,f,ox,oy){const x0=f.x+ox,y0=f.y+oy,x1=f.ex+ox,y1=f.ey+oy,L=M
   const a=Math.atan2(y1-y0,x1-x0),c=Math.cos(a),s=Math.sin(a);g.fillStyle='#4a3424';for(let i=1;i<6;i++)g.fillRect(RZ(x1-c*i),RZ(y1-s*i),.5,.5);
   g.fillStyle='#d8dce4';g.fillRect(RZ(x1),RZ(y1),1,1);g.fillRect(RZ(x1+c),RZ(y1+s),.5,.5);g.fillStyle='#9aa0ac';g.fillRect(RZ(x1-c*1.5-s*1.5),RZ(y1-s*1.5+c*1.5),.5,.5);g.fillRect(RZ(x1-c*1.5+s*1.5),RZ(y1-s*1.5-c*1.5),.5,.5);}
 function towerXray(g,u,x,y){const s=u.spr,o=outlineOf(s.c,'#fff6d8'),top=y-s.h/2;g.globalAlpha=.5;g.drawImage(o,RZ(x-s.w/2)-1,RZ(top)-1,s.w+2,s.h+2);g.globalAlpha=1;}
-const TW_FLAG={bubtower:'#a8f0ff',lrod:'#ffe866',steamcan:'#f0f0f0',winder:'#e0b040',mushtower:'#ff7a9a',metronome:'#ffd060',nightlamp:'#ffe58a',musicbox:'#ff9ac0',dreamcatcher:'#ffb0d0',anvil:'#ff9a3a',sanctum:'#fff6c8',gmirror:'#bfeaff',mint:'#c8962a',hive:'#f6c744',prism:'#fff6c8',espire:'#2af0d0',lantern:'#ffd27a',scope:'#ffe58a',gwell:'#7a6ad8',cannon:'#c8403a',harpoon:'#4a8aa8',hearth:'#ff9a3a',icelance:'#8af0ff',forge:'#ff7a2a',ram:'#c8a070',arrow:'#4aa3e8',fire:'#e8453c',frost:'#3ac8c0',tesla:'#c869e0',crypt:'#8affa0',bell:'#f0c870',obelisk:'#3a6ad8',sandpit:'#e0c080',oasis:'#3ac8c0'};
+const TW_FLAG={inkwell:'#a87aff',bubtower:'#a8f0ff',lrod:'#ffe866',steamcan:'#f0f0f0',winder:'#e0b040',mushtower:'#ff7a9a',metronome:'#ffd060',nightlamp:'#ffe58a',musicbox:'#ff9ac0',dreamcatcher:'#ffb0d0',anvil:'#ff9a3a',sanctum:'#fff6c8',gmirror:'#bfeaff',mint:'#c8962a',hive:'#f6c744',prism:'#fff6c8',espire:'#2af0d0',lantern:'#ffd27a',scope:'#ffe58a',gwell:'#7a6ad8',cannon:'#c8403a',harpoon:'#4a8aa8',hearth:'#ff9a3a',icelance:'#8af0ff',forge:'#ff7a2a',ram:'#c8a070',arrow:'#4aa3e8',fire:'#e8453c',frost:'#3ac8c0',tesla:'#c869e0',crypt:'#8affa0',bell:'#f0c870',obelisk:'#3a6ad8',sandpit:'#e0c080',oasis:'#3ac8c0'};
 function drawTower(g,u,x,y){const s=u.spr,top=y-s.h/2,sq=u.kick>.45,k=u.kick||0,lv=u.lv||1,t=run.t;
   shadow(g,x,y+(s.h>>1)-4,s.w-2);
   const img=sq?(u.flash>0?s.f2:s.c2):(u.flash>0?s.f:s.c),bt=u.born===undefined?1:clamp((t-u.born)/.45,0,1);
@@ -8558,7 +8819,7 @@ function render(){
   if(ak==='wisp'){for(const a of amb){const x=RZ(a.x+ox),y=RZ(a.y+oy),tw=(Math.sin(a.ph*2)+1)/2,al=clamp(a.life,0,1)*clamp((9-a.life)*.5,0,1);
       g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;g.globalAlpha=.42*al*(.7+.3*tw);g.drawImage(gradSpr('rgb(122,255,208)'),x-8,y-8,16,16);g.globalAlpha=1;g.imageSmoothingEnabled=false;g.globalCompositeOperation='source-over';
       g.globalAlpha=al;g.fillStyle='#e8fff8';g.fillRect(x,y,1,1);g.globalAlpha=al*.6*tw;g.fillStyle='#9affe0';g.fillRect(x-1,y+.25,.5,.5);g.fillRect(x+1.5,y+.25,.5,.5);g.fillRect(x+.25,y-1,.5,.5);g.fillRect(x+.25,y+1.5,.5,.5);g.globalAlpha=1;}}
-  if(ak==='leaf'){for(const a of amb){const x=RZ(a.x+ox),y=RZ(a.y+oy),fl=Math.sin(a.ph*5)>0;g.globalAlpha=clamp(a.life,0,1);g.fillStyle=a.col;g.fillRect(x,y,fl?2:1,1);g.fillStyle=mixHex(a.col,SHADOW_HUE,.4);g.fillRect(x+(fl?0:1),y+.5,1,.5);}g.globalAlpha=1;}
+  if(ak==='leaf'||ak==='page'){for(const a of amb){const x=RZ(a.x+ox),y=RZ(a.y+oy),fl=Math.sin(a.ph*5)>0;g.globalAlpha=clamp(a.life,0,1);g.fillStyle=a.col;g.fillRect(x,y,fl?2:1,1);g.fillStyle=mixHex(a.col,SHADOW_HUE,.4);g.fillRect(x+(fl?0:1),y+.5,1,.5);}g.globalAlpha=1;}
   if(ak==='rain'){g.fillStyle='#b8c8e0';for(const a of amb){g.globalAlpha=clamp(a.life,0,1)*.4;const x=RZ(a.x+ox),y=RZ(a.y+oy);g.fillRect(x,y,.5,2.5);g.fillRect(x-.5,y+2.5,.5,1);}g.globalAlpha=1;}
   if(ak==='snow'){g.fillStyle='#ffffff';for(const a of amb){g.globalAlpha=clamp(a.life,0,1)*.75;g.fillRect(RZ(a.x+ox),RZ(a.y+oy),a.sz*.5,a.sz*.5);}g.globalAlpha=1;}
   if(ak==='bubble'){g.fillStyle='#c8f4ff';for(const a of amb){const x=RZ(a.x+ox),y=RZ(a.y+oy),big=a.ph%2>1.4;g.globalAlpha=clamp(a.life,0,1)*.45;g.fillRect(x,y,1,1);if(big){g.fillRect(x+1,y-1,1,1);g.fillRect(x-1,y-1,1,1);g.fillRect(x,y-2,1,1);}}g.globalAlpha=1;}
@@ -9634,6 +9895,7 @@ LEGS.fpen={slot:'ring',fin:'kolebka',name:_t('Fénixovo pero'),desc:_t('Jednou z
 LEGS.midas={slot:'gloves',fin:'dvur',name:_t('Midasova rukavice'),desc:_t('Každý dvanáctý nepřítel, kterého zabiješ, zezlátne a vybuchne zlatým výbuchem.'),hint:_t('Leží na Zlatém dvoře, jen pro odvážné (NM III+)…')};
 LEGS.crown7={slot:'helm',fin:'korunace',name:_t('Koruna sedmi střepů'),desc:_t('Každé dva takty z ní vyletí sedm střepů do sedmi nejbližších nepřátel, každý v barvě jedné kapitoly.'),hint:_t('Leží v srdci Korunovaného slunce, jen pro odvážné (NM III+)…')};
 LEGS.opearl={slot:'ring',fin:'zapomneni',name:_t('Perla zapomnění'),desc:_t('Každé čtyři takty nepřátelé kolem tebe zapomenou, kam šli: na takt se zastaví a dva takty dostávají o 30 % větší poškození. Bossové jen zpomalí.'),hint:_t('Leží v Propasti zapomnění, jen pro odvážné (NM III+)…')};
+LEGS.fatepen={slot:'amulet',fin:'osud',name:_t('Pero osudu'),desc:_t('Každé dva takty škrtne nejsilnějšího nepřítele kolem tebe: obyčejný padne hned, elita a boss dostanou silnou ránu.'),hint:_t('Leží v Knize osudu, jen pro odvážné (NM III+)…')};
 LEGS.tfeather={slot:'helm',fin:'hnizdo',name:_t('Pero hromového ptáka'),desc:_t('Každé dva takty udeří blesk do nejbližšího nepřítele a přeskočí na tři další. V bouři ho plný náboj zesílí na dvojnásobek.'),hint:_t('Leží v Hnízdě hromu, jen pro odvážné (NM III+)…')};
 LEGS.mainspring={slot:'amulet',fin:'orloj',name:_t('Hlavní pero'),desc:_t('Když stojíš, natahuješ pero. Jakmile se rozběhneš, takt máš o 40 % větší poškození. Funguje s každým hrdinou.'),hint:_t('Leží v Orloji, jen pro odvážné (NM III+)…')};
 LEGS.rootb={slot:'boots',fin:'praotec',name:_t('Kořenové boty'),desc:_t('Každé čtyři takty za tebou zůstane kořenové pole, které tři takty zraňuje nepřátele.'),hint:_t('Leží u Praotcova kořene, jen pro odvážné (NM III+)…')};
@@ -9711,12 +9973,22 @@ const RELICS={
   pal:{k:'#0a0610',P:'#4a2a6a',l:'#a87ab8'},rows:['.....k......','.....kk.....','....kPPk....','....kPPk....','...kPPPPk...','..kPPlPPPk..','..kPlPPPPk..','..kPPPPPPk..','..kPPPPPPk..','...kPPPPk...','....kkkk....','............']},
  memshell:{boss:'oblivion',name:_t('Mušle vzpomínek'),desc:_t('Každý šestnáctý takt si vzpomeneš na svou sílu: celý takt dáváš o 40 % větší poškození.'),
   pal:{s:'#c8a8b8',S:'#f0d8e8',w:'#ffffff'},rows:['............','....ssss....','..sSsSsSs...','.sSsSsSsSs..','.sSsSsSsSs..','sSsSsSsSsSs.','sSsSsSsSsSs.','.sSsSsSsSs..','..sssssss...','....sws.....','.....s......','............']},
+ bookmark:{boss:'librarian',name:_t('Záložka'),desc:_t('Každý osmý takt utiší nepřátele kolem tebe: na takt ztuhnou.'),
+  pal:{r:'#a8302a',R:'#e85a4a',g:'#c8962a'},rows:['....rrrr....','....rRRr....','....rRRr....','....rRRr....','....rRRr....','....rRRr....','....rRRr....','....rRRr....','....rRRr....','....rr.r....','....r..r....','....g..g....']},
+ nib:{boss:'quillmaster',name:_t('Hrot pera'),desc:_t('Každý čtvrtý takt vystřelí do čtyř stran ostrý řádek, který proletí nepřáteli.'),
+  pal:{w:'#f4ecd8',W:'#ffffff',g:'#c8962a',k:'#14081e'},rows:['..........ww','.........wWw','........wWw.','.......wWw..','......wWw...','.....wWw....','....gwW.....','...ggg......','..ggg.......','..kg........','.k..........','k...........']},
+ blotter:{boss:'blotking',name:_t('Savý papír'),desc:_t('Každý čtvrtý takt kápne pod nejbližšího nepřítele kaňku, která ho dva takty zraňuje a zpomaluje.'),
+  pal:{p:'#e8dcc0',P:'#f4ecd8',k:'#14081e',l:'#3e2a5e'},rows:['............','.pppppppppp.','.pPPPPPPPPp.','.pPPkkPPPPp.','.pPkllkPPPp.','.pPklllkPPp.','.pPPkllkPPp.','.pPPPkkPPPp.','.pPPPPPPkPp.','.pPPPPPPPPp.','.pppppppppp.','............']},
+ redline:{boss:'censor',name:_t('Červená tužka'),desc:_t('Každý osmý takt škrtne dlouhý řádek přes nejbližšího nepřítele a všechny za ním.'),
+  pal:{r:'#c8302a',R:'#ff5a4a',w:'#e8dcc0',k:'#2a1a0e'},rows:['..........kw','.........rRw','........rRr.','.......rRr..','......rRr...','.....rRr....','....rRr.....','...rRr......','..rRr.......','.rRr........','.rr.........','............']},
+ lastpage:{boss:'chronicler',name:_t('Poslední stránka'),desc:_t('Každý osmý takt tě na celý takt nic nezraní.'),
+  pal:{p:'#e8dcc0',P:'#fff6e0',k:'#6a5a4a',g:'#ffd060'},rows:['............','..pppppppp..','..pPPPPPPp..','..pPkkkkPp..','..pPPPPPPp..','..pPkkkPPp..','..pPPPPPPp..','..pPkkkkPp..','..pPPPPPPp..','..pPPPPgPp..','..pppppppp..','............']},
  hglass:{boss:'sandman',name:_t('Přesýpací hodiny'),desc:_t('Na první dobu každého osmého taktu zpomalí všechny nepřátele kolem tebe na jeden takt.'),
   pal:{k:'#6a4a2a',g:'#c8e8ff',y:'#e8c890'},rows:['.kkkkkkkkkk.','..gggggggg..','..gyyyyyyg..','...gyyyyg...','....gyyg....','.....gg.....','....g..g....','....g.yg....','...g.yyyg...','..gyyyyyyg..','..gggggggg..','.kkkkkkkkkk.']}};
 const REL_OF_BOSS={};for(const k in RELICS)REL_OF_BOSS[RELICS[k].boss]=k;
 const relSprC={};function relSpr(id){return relSprC[id]||(relSprC[id]=buildSprite(RELICS[id].rows,{mirror:false,pal:RELICS[id].pal}));}
 const relOwned=()=>Object.keys(RELICS).filter(k=>save.rel&&save.rel[k]);
-const LEG_IDS=Object.keys(LEGS),FIN_LEG={trun:'skull',brana:'sphinx',srdce:'mheart',zima:'wheart',paluba:'kheart',zatmeni:'eheart',nicota:'vheart',kolebka:'fpen',dvur:'midas',korunace:'crown7',ukolebavka:'sbag',mura:'nlamp',dilna:'stopw',praotec:'rootb',orloj:'mainspring',hnizdo:'tfeather',zapomneni:'opearl'};
+const LEG_IDS=Object.keys(LEGS),FIN_LEG={trun:'skull',brana:'sphinx',srdce:'mheart',zima:'wheart',paluba:'kheart',zatmeni:'eheart',nicota:'vheart',kolebka:'fpen',dvur:'midas',korunace:'crown7',ukolebavka:'sbag',mura:'nlamp',dilna:'stopw',praotec:'rootb',orloj:'mainspring',hnizdo:'tfeather',zapomneni:'opearl',osud:'fatepen'};
 // chapter sets: 4 pieces with fixed epic-level stats; drop from the chapter finale (with pity) and one comes from the chapter treasure.
 // 2 pieces = a bonus, 4 pieces = a unique ability on the beat. Flags go into heroBonus().lg, so they reach run stats and co-op like legendaries.
 const SETS={
@@ -9764,6 +10036,9 @@ SETS.brass={ch:'c15',fin:'orloj',col:'#e0b040',name:_t('Mosazný strojek'),six:1
   pieces:{helm:{name:_t('Mosazná přilba'),st:['hp','armor','crit']},armor:{name:_t('Pancíř s pérem'),st:['hp','armor','regen']},amulet:{name:_t('Klíček na krk'),st:['dmg','crit','fuse']},ring:{name:_t('Prsten z ozubení'),st:['cd','crit','dmg']},boots:{name:_t('Boty s ventily'),st:['spd','hp','dodge']},gloves:{name:_t('Rukavice strojníka'),st:['dmg','cd','crit']}},
   b2:_t('Poškození +8 % a brnění +1.'),b4n:_t('Pára'),b4:_t('Každé dva takty z tebe syčí pára: zraní nepřátele kolem a takt útočíš o 30 % silněji.'),
   b6n:_t('Natažený strojek'),b6:_t('Rychlost útoků +10 %. Každé čtyři takty vystřelí kolem tebe kruh ozubených kol.')};
+SETS.lore={ch:'c18',fin:'osud',col:'#ffd060',name:_t('Výbava kronikáře'),slots:['ring','gloves','amulet','armor'],
+  pieces:{ring:{name:_t('Pečetní prsten'),st:['crit','dmg','xp']},gloves:{name:_t('Rukavice písaře'),st:['dmg','cd','crit']},amulet:{name:_t('Kalamář na krku'),st:['dmg','crit','fuse']},armor:{name:_t('Plášť kronikáře'),st:['hp','armor','regen']}},
+  b2:_t('Poškození +6 %. Každá kletba, kterou neseš, přidá další 3 %.'),b4n:_t('Řádek osudu'),b4:_t('Každé čtyři takty napíšeš řádek: paprsek proletí nepřáteli před tebou. V knihovně po něm zůstane kaňka.')};
 SETS.drown={ch:'c17',fin:'zapomneni',col:'#7affe0',name:_t('Výstroj potápěče'),slots:['armor','amulet','helm','boots'],
   pieces:{armor:{name:_t('Potápěčský oblek'),st:['hp','armor','regen']},amulet:{name:_t('Perlový přívěsek'),st:['dmg','crit','xp']},helm:{name:_t('Mosazná přilba'),st:['hp','armor','crit']},boots:{name:_t('Olověné boty'),st:['spd','hp','dodge']}},
   b2:_t('Poškození +6 %. Pod vodou ti dech ubývá o 30 % pomaleji a v proudu jsi ještě o 10 % rychlejší.'),b4n:_t('Perlový příboj'),b4:_t('Každé čtyři takty z tebe vyletí dvě bubliny a zavřou nejbližší nepřátele. Pod vodou ti každá doplní kus dechu.')};
@@ -9874,7 +10149,7 @@ function heroBonus(h){
   {const rq=save.rq&&save.rq[h];if(rq&&RELICS[rq]&&save.rel&&save.rel[rq])B.lg['r_'+rq]=1;}
   const sc={};for(const s of SLOT_IDS){const it=eq[s]&&itemById(eq[s]);if(!it)continue;const S=itemStats(it);for(const k in S)B[k]+=S[k];if(it.lg)B.lg[it.lg]=1;if(it.af&&AFX[it.af])B.af[it.af]=(B.af[it.af]||0)+afVal(it);if(it.set)sc[it.set]=(sc[it.set]||0)+1;if(it.rn&&featOn('runes'))runeBonus(B,it);}
   runeApply(B);
-  if(sc.star>=2){B.crit+=.06;B.fuse+=.10;}if(sc.star>=4)B.lg.sst4=1;if(sc.void>=2){B.dodge+=.05;B.dmg+=.06;}if(sc.void>=4)B.lg.sv4=1;if(sc.dawn>=2){B.regen+=.5;B.hpPct+=.06;}if(sc.dawn>=4)B.lg.sd4=1;if(sc.gold>=2){B.gold+=.10;B.dmg+=.06;}if(sc.gold>=4)B.lg.sg4=1;if(sc.dream>=2){B.hpPct+=.08;B.dmg+=.06;}if(sc.dream>=4)B.lg.sdr4=1;if(sc.fear>=2){B.crit+=.06;B.dmg+=.06;}if(sc.fear>=4)B.lg.sfe4=1;if(sc.clock>=2){B.dmg+=.06;B.hpPct+=.06;}if(sc.clock>=4)B.lg.scl4=1;if(sc.root>=2){B.regen+=.5;B.hpPct+=.06;}if(sc.root>=4)B.lg.srt4=1;if(sc.gale>=2){B.dmg+=.06;B.lg.sgl2=1;}if(sc.gale>=4)B.lg.sgl4=1;if(sc.drown>=2){B.dmg+=.06;B.lg.sdw2=1;}if(sc.drown>=4)B.lg.sdw4=1;if(sc.brass>=2){B.dmg+=.08;B.armor+=1;}if(sc.brass>=4)B.lg.sbr4=1;if(sc.brass>=6){B.lg.sbr6=1;B.cd+=.10;}if(sc.crown>=2){B.dmg+=.08;B.hpPct+=.08;}if(sc.crown>=4)B.lg.sc4=1;if(sc.crown>=6){B.lg.sc6=1;B.fuse+=.15;}if(sc.bone>=2){B.hpPct+=.10;B.lg.sb2=1;}if(sc.bone>=4)B.lg.sb4=1;if(sc.sun>=2){B.cd+=.08;B.spd+=.06;}if(sc.sun>=4)B.lg.ss4=1;if(sc.forge>=2){B.dmg+=.10;B.armor+=1;}if(sc.forge>=4)B.lg.sf4=1;if(sc.frost>=2){B.hpPct+=.10;B.lg.sfr2=1;}if(sc.frost>=4)B.lg.sfr4=1;if(sc.tide>=2){B.spd+=.08;B.mag+=.15;}if(sc.tide>=4)B.lg.st4=1;if(sc.tide>=6){B.lg.st6=1;B.dmg+=.10;B.hpPct+=.10;}B.sets=sc;
+  if(sc.star>=2){B.crit+=.06;B.fuse+=.10;}if(sc.star>=4)B.lg.sst4=1;if(sc.void>=2){B.dodge+=.05;B.dmg+=.06;}if(sc.void>=4)B.lg.sv4=1;if(sc.dawn>=2){B.regen+=.5;B.hpPct+=.06;}if(sc.dawn>=4)B.lg.sd4=1;if(sc.gold>=2){B.gold+=.10;B.dmg+=.06;}if(sc.gold>=4)B.lg.sg4=1;if(sc.dream>=2){B.hpPct+=.08;B.dmg+=.06;}if(sc.dream>=4)B.lg.sdr4=1;if(sc.fear>=2){B.crit+=.06;B.dmg+=.06;}if(sc.fear>=4)B.lg.sfe4=1;if(sc.clock>=2){B.dmg+=.06;B.hpPct+=.06;}if(sc.clock>=4)B.lg.scl4=1;if(sc.root>=2){B.regen+=.5;B.hpPct+=.06;}if(sc.root>=4)B.lg.srt4=1;if(sc.gale>=2){B.dmg+=.06;B.lg.sgl2=1;}if(sc.gale>=4)B.lg.sgl4=1;if(sc.drown>=2){B.dmg+=.06;B.lg.sdw2=1;}if(sc.drown>=4)B.lg.sdw4=1;if(sc.lore>=2){B.dmg+=.06;B.lg.slr2=1;}if(sc.lore>=4)B.lg.slr4=1;if(sc.brass>=2){B.dmg+=.08;B.armor+=1;}if(sc.brass>=4)B.lg.sbr4=1;if(sc.brass>=6){B.lg.sbr6=1;B.cd+=.10;}if(sc.crown>=2){B.dmg+=.08;B.hpPct+=.08;}if(sc.crown>=4)B.lg.sc4=1;if(sc.crown>=6){B.lg.sc6=1;B.fuse+=.15;}if(sc.bone>=2){B.hpPct+=.10;B.lg.sb2=1;}if(sc.bone>=4)B.lg.sb4=1;if(sc.sun>=2){B.cd+=.08;B.spd+=.06;}if(sc.sun>=4)B.lg.ss4=1;if(sc.forge>=2){B.dmg+=.10;B.armor+=1;}if(sc.forge>=4)B.lg.sf4=1;if(sc.frost>=2){B.hpPct+=.10;B.lg.sfr2=1;}if(sc.frost>=4)B.lg.sfr4=1;if(sc.tide>=2){B.spd+=.08;B.mag+=.15;}if(sc.tide>=4)B.lg.st4=1;if(sc.tide>=6){B.lg.st6=1;B.dmg+=.10;B.hpPct+=.10;}B.sets=sc;
   const L=heroLv(h),L1=Math.min(L,20)-1,L2=Math.max(0,L-20),pr=heroPr(h)*PR_PCT;B.hpPct+=.02*L1+.01*L2+pr+ash()*ASH_ST;B.dmg+=.02*L1+.01*L2+pr+ash()*ASH_ST;B.xp+=ash()*ASH_GX;B.gold+=ash()*ASH_GX;
   const TO=featOn('talents');
   for(const t of TAL_TIERS){if(!TO||L<t)continue;const c=heroTal(h,t);if(c<0)continue;const id=TAL_CH[t][c].id;B.tal[id]=1;
@@ -10207,7 +10482,7 @@ function skyTap(ev){const cv=$('#skyCv'),r=cv.getBoundingClientRect(),x=(ev.clie
 
 // ----- 09i: the Fallen Star story — in the last phase of a chapter finale the next chapter seeps in, then a "Cesta dál" card -----
 const BRIDGE={trun:{k:'sun',line:_t('Z Morvanovy lebky sálá žár pouštního slunce…')},brana:{k:'magma',line:_t('Pod Bránou slunce se probouzí žár hor…')},
-  srdce:{k:'snow',line:_t('Srdce hory chladne, do jeskyně začíná sněžit…')},zima:{k:'thaw',line:_t('Ledový trůn taje, voda stoupá…')},paluba:{k:'stars',line:_t('Z roztržené oblohy padají hvězdy…')},zatmeni:{k:'void',line:_t('Za měsícem se otevírá Prázdnota…')},nicota:{k:'dawn',line:_t('Z nicoty se rodí nové slunce…')},ukolebavka:{k:'void',line:_t('Pod snem začíná tma…')},mura:{k:'void',line:_t('Strachy blednou a ze tmy je slyšet tikání…')},dilna:{k:'void',line:_t('Hodiny se zastavily a pod nimi roste les…')},praotec:{k:'void',line:_t('Kořeny se stáhly a odhalily mosazné město…')},orloj:{k:'gild',line:_t('Orloj dobil a nad městem se rozsvítilo nebe…')},hnizdo:{k:'thaw',line:_t('Bouře slábne a pod mraky se leskne moře…')},zapomneni:{k:'void',line:_t('Ze tmy pod propastí vyplouvají popsané stránky…')},kolebka:{k:'gild',line:_t('Slunce otevírá oko…')},dvur:{k:'stairs',line:_t('Ze dvora stoupá schodiště ze světla…')}};
+  srdce:{k:'snow',line:_t('Srdce hory chladne, do jeskyně začíná sněžit…')},zima:{k:'thaw',line:_t('Ledový trůn taje, voda stoupá…')},paluba:{k:'stars',line:_t('Z roztržené oblohy padají hvězdy…')},zatmeni:{k:'void',line:_t('Za měsícem se otevírá Prázdnota…')},nicota:{k:'dawn',line:_t('Z nicoty se rodí nové slunce…')},ukolebavka:{k:'void',line:_t('Pod snem začíná tma…')},mura:{k:'void',line:_t('Strachy blednou a ze tmy je slyšet tikání…')},dilna:{k:'void',line:_t('Hodiny se zastavily a pod nimi roste les…')},praotec:{k:'void',line:_t('Kořeny se stáhly a odhalily mosazné město…')},orloj:{k:'gild',line:_t('Orloj dobil a nad městem se rozsvítilo nebe…')},hnizdo:{k:'thaw',line:_t('Bouře slábne a pod mraky se leskne moře…')},zapomneni:{k:'void',line:_t('Ze tmy pod propastí vyplouvají popsané stránky…')},osud:{k:'magma',line:_t('Mezi stránkami je slyšet tlukot srdce…')},kolebka:{k:'gild',line:_t('Slunce otevírá oko…')},dvur:{k:'stairs',line:_t('Ze dvora stoupá schodiště ze světla…')}};
 const STORY={prolog:_t('Hvězda nad světem se rozbila a její střepy popadaly do sedmi říší. Rána tě probudila ve staré kryptě. Střepy teď drží tyrani. Jdi si pro ně.'),
   trun:_t('Z Morvanovy lebky vypadl první střep hvězdy. Je v něm vyryté drobné zlaté oko. Další střep leží na jihu, v poušti.'),
   brana:_t('Sfinga padla a z jejího oka vypadl druhý střep. Nechala ti poslední hádanku: „Kdo sbírá střepy, ale ne pro sebe?“ Pod propadlou branou stoupá žár hor.'),
@@ -10217,6 +10492,7 @@ const STORY={prolog:_t('Hvězda nad světem se rozbila a její střepy popadaly 
   zatmeni:_t('Zatmění se rozpadlo v prach a nechalo šestý střep. Na mapě oblohy tvoří místa, kam střepy dopadly, tvar oka. Za měsícem zeje díra do Prázdnoty.'),
   nicota:_t('Nicota se zhroutila a pustila sedmý střep. Zašeptala: „Neneseš je sobě…“ Vtom se ti všech sedm vytrhlo z rukou a vzlétlo. Na nebi z nich někdo kuje nové slunce.'),
   kolebka:_t('Fénix shořel a už nevstal. Slunce nad zahradou se otevřelo jako obrovské zlaté oko. Kam pohlédne, tam všechno zlátne. Na obzoru se třpytí město, které zezlátlo celé.'),
+  osud:_t('Kronikářka upustila pero a Kniha osudu se zavřela. Zbyla v ní jediná prázdná stránka. Je teplá a tepe jako srdce. Kdo ji otočí, ocitne se uvnitř Spáče.'),
   zapomneni:_t('Zapomnění se rozplynulo a moře vrátilo světu jeho vzpomínky. Spáč se ve snu otočil na bok. Na dně ruin se otevřela brána a za ní stojí nekonečná knihovna.'),
   hnizdo:_t('Hromový pták padl a jeho poslední blesk prorazil mraky až na dno moře. Bouře utichla a Spáč se přestal převalovat. Dole pod hladinou se rozsvítily zatopené ruiny.'),
   orloj:_t('Orloj odbil naposled a figury se schovaly. V ciferníku zůstal malý klíček. Šroub ho zvedl a řekl: „Tímhle se Spáčův sen natahuje. Kdo ho má, rozhoduje, kdy se probudí.“'),
@@ -10567,8 +10843,18 @@ const CMX=(()=>{
     g.fillStyle='#a8702a';for(let i=0;i<5;i++)g.fillRect(sn(gx-22+i*10),sn(gy-40),6,56);g.fillStyle='#5a3a10';for(let i=0;i<5;i++)g.fillRect(sn(gx-22+i*10),sn(gy-40+(i%2)*6),6,4);
     const hs=HERO();spr(g,hs,w/2-hs.c.width*1.5,h-hs.c.height*3-6,3);},
    ov(g,s,x,y,w,h){caption(g,x+16,y+30,_t('Na dně stojí knihovna.'),(s-1.6)/1);}}),
-  tag:_t('Kapitola XVIII · připravujeme'),road:_t('Pod vodou šustí stránky.'),
+  next:17,road:_t('Pod vodou šustí stránky.'),
   sc:{sky:['#02060e','#081a30','#10304e','#7affe0'],sun:[300,60,12,['#7affff','#e0fcff']],bands:[[150,6,'#081a30',6],[186,10,'#02060e',14]],fx:'embers',rim:'#7affe0'}});
+ C.osud=fin({st:'gold',boss:{id:'chronicler',bg:mapBg('osud','#140a10',.5),acc:'#ffd060',word:_t('ŠKRT!'),line:_t('Konec… ještě… nebyl… napsaný…'),pal:['#0a0610','#5a4470','#ffd060']},
+  mid:pts=>({pts,st:'gold',from:[24,0],draw(g,s,w,h){grad(g,0,0,w,h,['#0a0610','#1a1020','#3a2a28','#5a4030']);
+    g.fillStyle='#e8dcc0';for(let i=0;i<12;i++){const x=(i*53+17)%w,y=sn((h+20)-((s*30+i*41)%(h+40)));g.fillRect(sn(x),y,3,2);}
+    const bx=w/2,by=h*.5,k=Math.min(1,s*.5);g.fillStyle='#4a1a14';g.fillRect(sn(bx-74),sn(by-4),148,14);g.fillStyle='#e8dcc0';g.fillRect(sn(bx-70),sn(by-50),68,50);g.fillStyle='#f4ecd8';g.fillRect(sn(bx+2),sn(by-50),68,50);
+    g.fillStyle='#a89878';g.fillRect(sn(bx-2),sn(by-52),4,54);for(let i=0;i<6;i++)g.fillRect(sn(bx-62),sn(by-42+i*7),52-(i%3)*6,1);
+    glow(g,bx+36,by-25,26+30*k,'#ff5a4a',.25+.35*k);const pr=Math.round(5+3*Math.abs(Math.sin(s*5)));g.fillStyle='#c83a3a';g.fillRect(sn(bx+36-pr),sn(by-25-pr),pr*2,pr*2);g.fillStyle='#ff8a7a';g.fillRect(sn(bx+36-pr+1),sn(by-25-pr+1),2,2);
+    const hs=HERO();spr(g,hs,w/2-hs.c.width*1.5,h-hs.c.height*3-6,3);},
+   ov(g,s,x,y,w,h){caption(g,x+16,y+30,_t('Poslední stránka tepe.'),(s-1.6)/1);}}),
+  tag:_t('Kapitola XIX · připravujeme'),road:_t('Za stránkou tluče srdce.'),
+  sc:{sky:['#0a0610','#2a1020','#5a1a20','#ff8a6a'],sun:[300,60,12,['#ff5a4a','#ffd0b0']],bands:[[150,6,'#2a1020',6],[186,10,'#0a0610',14]],fx:'embers',rim:'#ff8a6a'}});
  C.praotec=fin({st:'gold',boss:{id:'rootfather',bg:mapBg('praotec','#06140a',.5),acc:'#c8ff8a',word:_t('KRRRAK!'),line:_t('Les… si pamatuje…'),pal:['#2a1a08','#3a7a2a','#c8ff8a']},
   mid:pts=>({pts,st:'gold',from:[24,0],draw(g,s,w,h){grad(g,0,0,w,h,['#0a1408','#1a2a14','#5a4a2a','#c8962a']);
     const up=Math.min(1,s*.4);g.fillStyle='#8a6214';g.fillRect(w/2-50,h*.25,100,h*.6);g.fillStyle='#c8962a';g.fillRect(w/2-46,h*.25+4,44,h*.6-4);g.fillRect(w/2+2,h*.25+4,44,h*.6-4);
@@ -10773,6 +11059,9 @@ const ITEM_ART={
  drown_helm:{pal:{g:'#8a6a2a',G:'#c8a050',w:'#5a8a9a',k:'#1a3a4a',b:'#3a3020'},rows:['......','..gggg','.gGGGG','gGwwww','gGwkkk','gGwkkk','gGwwww','.gGGGG','..gggg','.bbbbb','......','......']},
  drown_armor:{pal:{a:'#3a5a52',b:'#2a2418',g:'#c8a050',k:'#1a2a26'},rows:['......','aa....','aaa.aa','.aaggg','.aaaaa','.akaaa','.bbbbb','.aaaaa','.akaaa','.aaaaa','..aaaa','...aaa']},
  drown_amulet:{pal:{c:'#c8a050',w:'#e8f0f8',W:'#ffffff',k:'#1a1423'},rows:['..c...','...c..','....c.','....cc','...cww','...cwW','...cww','....cc','......','......','......','......']},
+ lore_ring:{pal:{a:'#c8962a',b:'#8a6214',r:'#a8302a',R:'#e85a4a'},rows:['......','......','....rr','...rRR','...rRR','...aaa','..a...','.a....','.a....','..a...','...aaa','......']},
+ lore_amulet:{pal:{c:'#c8962a',k:'#0a0612',P:'#3e2a5e',l:'#a87aff'},rows:['..c...','...c..','....c.','.....c','....kk','...kPP','...kPl','...kPP','....kk','......','......','......']},
+ lore_armor:{pal:{a:'#3a2a4a',g:'#c8962a',p:'#e8dcc0'},rows:['......','aa....','aaa.aa','.aaggg','.aaaaa','.apaaa','.aaaaa','.aaaaa','.apaaa','.aaaaa','..aaaa','...aaa']},
  gale_ring:{pal:{a:'#9aa0b4',b:'#5a6078',k:'#2a2e38',y:'#ffe866',w:'#ffffff'},rows:['....aa','...akk','...kyy','...kyw','...kyy','..bkkk','.ab...','.a....','.a....','.b....','..bbbb','......']},
  brass_helm:{pal:{a:'#a8781a',b:'#6a4a10',y:'#fff0a0',k:'#2a1a08'},rows:['......','..y...','.aaaa.','aaaaaa','akkkka','aaaaaa','aayaya','aaaaaa','.bbbbb','......','......','......']},
  brass_armor:{pal:{a:'#a8781a',b:'#6a4a10',y:'#fff0a0',w:'#d8d8e8'},rows:['......','.aa...','aaaa.y','aaaaaa','aywa.a','.aaaaa','.aaaya','.aaaaa','.ayaaa','.bbbbb','......','......']},
@@ -10792,7 +11081,7 @@ const ITEM_ART={
  const art=(rows,a,b,c)=>({full:1,pal:{a,b,c},rows});
  Object.assign(ITEM_ART,{sun_boots:art(BR,'#e8c070','#a8783a','#f6c744'),sun_gloves:art(GR,'#e8dcc0','#a89878','#2a5ab8'),
   forge_gloves:art(GR,'#8a5a3a','#4a2e1e','#e8702c'),forge_boots:art(BR,'#6a6a78','#3a3a48','#e8702c'),
-  frost_gloves:art(GR,'#bfeaff','#5a8ad8','#8af0ff'),tide_boots:art(BR,'#2a3a5a','#141c2e','#5ae0d0'),tide_gloves:art(GR,'#8a6a4a','#4a3a2a','#5ae0d0'),star_boots:art(BR,'#4a3a98','#2a2060','#ffe58a'),void_gloves:art(GR,'#2a3040','#141820','#5af0d8'),dawn_boots:art(BR,'#6a4a2a','#3e2a14','#5aa83a'),dawn_gloves:art(GR,'#3e7a2a','#24481a','#e8f0b0'),gold_boots:art(BR,'#8a1a10','#5a1008','#ffd040'),dream_boots:art(BR,'#ff9ac0','#c86a90','#ffffff'),gale_boots:art(BR,'#c8ccd8','#6a7080','#ffe866'),drown_boots:art(BR,'#3a4a52','#1a2228','#7affe0'),gale_gloves:art(GR,'#5a6078','#2a2e38','#ffe866'),brass_boots:art(BR,'#a8781a','#6a4a10','#f0f0f0'),brass_gloves:art(GR,'#e0b040','#a8781a','#2a1a08'),clock_boots:art(BR,'#7a5228','#4a3018','#ffd060'),clock_gloves:art(GR,'#e8dcbc','#a89878','#ffd060'),fear_boots:art(BR,'#3a3a5a','#1a1a2e','#a0e4ff'),fear_gloves:art(GR,'#4a4060','#2a2440','#ffe58a'),crown_boots:art(BR,'#f0e8d8','#a89878','#ffd040'),crown_gloves:art(GR,'#e0b030','#8a6214','#fff2b0')});}
+  frost_gloves:art(GR,'#bfeaff','#5a8ad8','#8af0ff'),tide_boots:art(BR,'#2a3a5a','#141c2e','#5ae0d0'),tide_gloves:art(GR,'#8a6a4a','#4a3a2a','#5ae0d0'),star_boots:art(BR,'#4a3a98','#2a2060','#ffe58a'),void_gloves:art(GR,'#2a3040','#141820','#5af0d8'),dawn_boots:art(BR,'#6a4a2a','#3e2a14','#5aa83a'),dawn_gloves:art(GR,'#3e7a2a','#24481a','#e8f0b0'),gold_boots:art(BR,'#8a1a10','#5a1008','#ffd040'),dream_boots:art(BR,'#ff9ac0','#c86a90','#ffffff'),gale_boots:art(BR,'#c8ccd8','#6a7080','#ffe866'),drown_boots:art(BR,'#3a4a52','#1a2228','#7affe0'),lore_gloves:art(GR,'#e8dcc0','#a89878','#3e2a5e'),gale_gloves:art(GR,'#5a6078','#2a2e38','#ffe866'),brass_boots:art(BR,'#a8781a','#6a4a10','#f0f0f0'),brass_gloves:art(GR,'#e0b040','#a8781a','#2a1a08'),clock_boots:art(BR,'#7a5228','#4a3018','#ffd060'),clock_gloves:art(GR,'#e8dcbc','#a89878','#ffd060'),fear_boots:art(BR,'#3a3a5a','#1a1a2e','#a0e4ff'),fear_gloves:art(GR,'#4a4060','#2a2440','#ffe58a'),crown_boots:art(BR,'#f0e8d8','#a89878','#ffd040'),crown_gloves:art(GR,'#e0b030','#8a6214','#fff2b0')});}
 // item picture: base items by slot and tier (the gem takes the rarity colour), set pieces have their own art
 function itemSpr(sl,r,set,b){const k=set?set+'_'+sl:b&&ITEM_ART[b]?b:sl+Math.min(3,r),key=k+':'+r;if(itemSprCache[key])return itemSprCache[key];const A=ITEM_ART[k]||ITEM_ART[sl+'0'];
   const rc=RAR[Math.max(1,r)].col;return itemSprCache[key]=buildSprite(A.rows,{mirror:!A.full,pal:set?Object.assign({},A.pal,{g:rc,e:rc}):Object.assign({g:rc},A.pal)});}
@@ -10925,6 +11214,8 @@ const PETS={
   pal:{a:'#8a5a2a',b:'#5a3a1a',c:'#e8d0a0',y:'#ffd040'},rows:['......','..aaa.','.aaaea','..aayy','aaaaaa','aaaccc','.aaccc','..aabb','...y.y']},
  cloudlet:{name:_t('Mráček'),r:3,dmg:6,cd:.6,kind:'fly',col:'#a8c8ff',ch:'c16',info:_t('Malý bouřkový mráček. Padá z truhly mazlíčků od Bouřných výšin.'),ab:_t('Každé čtvrté kousnutí je blesk, který přeskočí na dva další nepřátele.'),
   pal:{c:'#8a90a8',C:'#c8ccd8',k:'#2a2e40',y:'#ffe866'},rows:['......','...ccc','..cCCC','.cCCCC','cCkCCC','cCCCCC','.ccccc','...y..','..y...']},
+ bookworm:{name:_t('Knihomol'),r:3,dmg:6,cd:.6,kind:'chase',col:'#c8e88a',ch:'c18',info:_t('Červík, který prolezl půlku knihovny. Padá z truhly mazlíčků od Knihovny osudu.'),ab:_t('Každé čtvrté kousnutí vyrve nepříteli řádek z osudu: na takt ztuhne.'),
+  pal:{g:'#8ac85a',G:'#c8e88a',k:'#1a2a0a',w:'#ffffff',b:'#7a2a20',p:'#e8dcc0'},rows:['......','..gGG.','.gGkw.','.gGGG.','..gg..','.bbbbb','bppppp','bppppp','.bbbbb']},
  seahorse:{name:_t('Mořský koník'),r:3,dmg:6,cd:.6,kind:'fly',col:'#ffb060',ch:'c17',info:_t('Mořský koník z potopených ruin. Padá z truhly mazlíčků od Potopených vzpomínek.'),ab:_t('Každé čtvrté kousnutí zavře nepřítele na chvíli do bubliny. Pod vodou ti přitom doplní kus dechu.'),
   pal:{o:'#e8803a',O:'#ffb060',k:'#1a0a04',f:'#5ae0d0',w:'#ffffff'},rows:['...o.o','...ooo','..oOOO','..oOkO','...OOO','....oo','.foOOO','..oOOO','...oOO','....oo','.....o','....o.']},
  cogpup:{name:_t('Ozubeňák'),r:3,dmg:7,cd:.7,kind:'chase',col:'#e0b040',ch:'c15',info:_t('Natahovací pejsek z mosazi. Padá z truhly mazlíčků od Hodinového stroje.'),ab:_t('Každé kousnutí trochu natáhne pero: každé čtvrté odhodí nepřítele a zpomalí ho.'),
@@ -11003,6 +11294,7 @@ function petStep(P,dt){const p=run.p,D=PETS[P.k],S=P.S;
   if(D.dmg>0&&tg&&P.cd<=0){const reach=D.kind==='chase'?(tg.r||5)+7:80,dd=Math.hypot(tg.x-P.x,tg.y-P.y);
     if(dd<=reach){P.cd=D.cd/S.rt;let m=1;if(P.k==='wolf'&&P.dbl){m=2;P.dbl=false;sparks(tg.x,tg.y-3,4,'#ffffff',0,0,120);}
       if(P.k==='cuckbird'&&(M.step%16)<4)m*=3;
+      if(P.k==='bookworm'){P.bw=(P.bw||0)+1;if(P.bw%4===0&&!tg.boss){tg.pin=run.t+M.stepDur*16;petFx(tg.x,tg.y,'#e8dcc0',5);}}
       if(P.k==='seahorse'){P.sh=(P.sh||0)+1;if(P.sh%4===0){sleepEnemy(tg,1.2);petFx(tg.x,tg.y,'#a8f0ff',5);if(run.kbr)run.kbr.v=Math.min(1,run.kbr.v+.04);}}
       if(P.k==='cloudlet'){P.cz=(P.cz||0)+1;if(P.cz%4===0)KIT_MECH.charge.chain(P.x,P.y,3,.06,'#a8c8ff');}
       if(P.k==='cogpup'){P.cg=(P.cg||0)+1;if(P.cg%4===0&&!tg.boss){tg.slowT=Math.max(tg.slowT||0,1.5);const dx=tg.x-run.p.x,dy=tg.y-run.p.y,d=Math.hypot(dx,dy)||1;tg.kx=(tg.kx||0)+dx/d*140;tg.ky=(tg.ky||0)+dy/d*140;}}
@@ -11169,6 +11461,7 @@ const AWAKE={knight:{at:'ukolebavka',cost:{gold:6000,ess:60},name:_t('Probuzený
  shaman:{at:'orloj',cost:{gold:10000,ess:100},name:_t('Probuzený rampouch'),desc:_t('Na první dobu taktu padá dvakrát víc rampouchů.')},
  sailor:{at:'hnizdo',cost:{gold:11000,ess:110},name:_t('Probuzená kotva'),desc:_t('Na první dobu taktu má kotva o 50 % větší dosah a dvojnásobné poškození.')},
  nyx:{at:'zapomneni',cost:{gold:12000,ess:120},name:_t('Probuzená černá díra'),desc:_t('Každý druhý takt otevře o jednu černou díru víc a všechny jsou o 30 % větší.')},
+ reva:{at:'osud',cost:{gold:13000,ess:130},name:_t('Probuzené šlahouny'),desc:_t('Šlahouny vyrazí pod dvakrát víc nepřáteli a drží je o polovinu déle.')},
  astro:{at:'hnizdo',cost:{gold:11000,ess:110},name:_t('Probuzené souhvězdí'),desc:_t('Když se hvězdy spojí, udeří do každé z nich blesk a zraní nepřátele kolem.')},
  bard:{at:'mura',cost:{gold:7000,ess:70},name:_t('Probuzená loutna'),desc:_t('Na první dobu taktu vystřelí loutna dvakrát víc not.')}};
 const awkOn=h=>!!(save.awk&&save.awk[h]===2);
@@ -11372,7 +11665,7 @@ function renderGuide(tab){gdTab=tab=tab||gdTab;econInit();const I=k=>SPR.icon[k]
    [I('power'),_t('Vylepšení věže'),_t('Chvíli postůj u věže a vylepší se sama, nebo ťukni na Vylepšit. Maximum je úroveň 3, pak ji tím opravíš.')],
    [I('heart'),_t('Oprava'),_t('Nepřátelé věže ničí. Plně vylepšenou věž opravíš stejným tlačítkem.')],
    [dataUrl(SPR.hero.builder),HEROES.builder.name,HEROES.builder.desc]].map(r=>gdRow(...r)).join('');}
-  else if(tab==='world'){const N={'mortar':_t('Hází granáty. Uteč z červeného kruhu, než dopadnou. Jen v Nočních můrách a Nekonečné kryptě.'),'slime':_t('Pomalý, chodí v houfech.'),'bat':_t('Rychlý, létá v kličkách.'),'skeleton':_t('Jde rovnou po tobě.'),'ghost':_t('Pomalu kličkuje k tobě.'),'spider':_t('Malý a hodně rychlý.'),'zombie':_t('Pomalý, ale hodně vydrží.'),'mage':_t('Drží si odstup a střílí.'),'golem':_t('Obr, vydrží hodně a tvrdě bije.'),'wolf':_t('Rozběhne se proti tobě.'),'flameskull':_t('Řítí se na tebe v plamenech.'),'drowned':_t('Pomalý, ve vodě ho nic nezdrží. Po smrti nechá louži, která zpomaluje.'),'bonearcher':_t('Kostlivec s lukem, drží si odstup.'),'digger':_t('Každých pár taktů vykope z hrobu kostlivce.'),'scorp':_t('Vrhá se na tebe a jeho žihadlo otráví.'),'mummy':_t('Odolná. Když tě chytí, zpomalí tě.'),'cultist':_t('Hází vějíř tří nožů.'),'imp':_t('Malý a rychlý, poletuje v kličkách.'),'magslime':_t('Po smrti nechá kaluž magmatu, která pálí.'),'miner':_t('Drží si odstup a hází krumpáče.'),'yeti':_t('Pomalý a odolný. Hází sněhové koule, které zpomalí.'),'wraith':_t('Kličkuje k tobě a jeho dotek zpomaluje.'),'icearcher':_t('Drží si odstup a střílí dvojice ledových šípů, které zpomalí.'),'snowman':_t('Po smrti se rozletí na střepy ledu.'),'crab':_t('Na chvíli se zastaví a pak vyrazí přímo na tebe.'),'pirate':_t('Odolný a po smrti nechá louži, která zpomaluje.'),'jelly':_t('Na každou dobu poskočí k tobě, její dotek zpomaluje.'),'gull':_t('Krouží kolem a střemhlav se vrhá dolů.'),'starimp':_t('Na takt se přenese těsně k tobě.'),'meteor':_t('Rozjede se a vrazí do tebe.'),'starwolf':_t('Mezi vlky svítí čáry, které pálí.'),'comet':_t('Létá rovně napříč a nechává hořící ohon.'),'shade':_t('Rychlý stín, jde rovnou po tobě.'),'hollow':_t('Po smrti se rozpadne na dva stíny.'),'voideye':_t('Vznáší se, drží odstup a střílí vějíř tří střel.'),'devourer':_t('Obr, hodně vydrží a jeho dotek zpomaluje.'),'sunfl':_t('Stojí v trávě a střílí vějíř semen.'),'beetle':_t('Rozběhne se a vrhne se na tebe.'),'firefly':_t('Malá a rychlá, létá v rojích.'),'scarecrow':_t('Pomalý, ale hodně vydrží.'),'gilded':_t('Zlatá socha, která se dala do pohybu. Pomalá a odolná.'),'taxman':_t('Rychlý, a když se tě dotkne, ukradne ti zlato. Zabij ho a vrátí ho.'),'alchem':_t('Drží odstup a hází vějíř lahviček.'),'mimic':_t('Truhla, která kouše. Rozběhne se a vrhne se na tebe.'),'statue':_t('Stojí, dokud se nepřiblížíš nebo do ní neudeříš.'),'sunguard':_t('Obrněný a pomalý, hodně vydrží.'),'dmoth':_t('Rychlá a létá ve vlnách.'),'stormling':_t('Bouřkový mráček, střílí trojice jisker. Nese náboj, takže blesk bije radši do něj než do tebe.'),'papkite':_t('Papírový drak, létá ve vlnách v hejnech.'),'ballbolt':_t('Rychlý kulový blesk. Rozběhne se k tobě a po smrti vybuchne kruhem jisker.'),'windram':_t('Tank z oblaků. Rozběhne se a nabere tě rohy.'),'angler':_t('Na hlavě mu svítí světýlko, které vypadá jako bublina vzduchu. Kdo se nechá nalákat, toho kousne.'),'drowndiver':_t('Pomalý tank v mosazné přilbě. Vydrží hodně ran.'),'urchin':_t('Dokud je daleko, kutálí se k tobě. Pak stojí a čeká. Po smrti vystřelí ostny.'),'fishschool':_t('Malé rybky, které plavou jako jedna vlna.'),'windsoldier':_t('Natažený voják pochoduje přímo na tebe.'),'bomblet':_t('Rozběhne se k tobě a po smrti vybuchne kruhem střepů.'),'turret':_t('Mosazná střílna. Střílí trojice střel.'),'cinder':_t('Uhlík z kotle, létá ve vlnách v hejnech.'),'rooter':_t('Vyhrabe se ze země a rozběhne se na tebe.'),'sporer':_t('Střílí výtrusy, otráví dotekem a po smrti nechá louži.'),'woodman':_t('Tank. Když se tě dotkne, zpomalí tě.'),'glowfly':_t('Světluška, krouží ve vlnách v hejnech.'),'ticker':_t('Skáče jen na dobu, mezi dobami skoro stojí.'),'cuckoo':_t('Vykoukne a z dálky vystřelí.'),'pendulum':_t('Houpe se obloukem ve vlnách.'),'sifter':_t('Tank. Po smrti nechá pomalou bublinu času.'),'swarmcog':_t('Malé a rychlé kolečko, valí se v hejnech.'),'lurker':_t('Číhač: hýbe se, jen když se na něj nedíváš. Otoč se k němu a zmrzne.'),'eyes':_t('Z dálky střílí. Ve tmě ho prozradí jen oči.'),'closetbug':_t('Vyřítí se ze skříně rovnou na tebe.'),'spiderling':_t('Malý a rychlý, chodí v hejnech.'),'mare':_t('Přijde, když tě dožene Strach. Hodně vydrží.'),'pillow':_t('Měkký, ale hodně vydrží. Po smrti se rozprskne peří, které tě zpomalí.'),'sheep':_t('Rozběhne se a vrazí do tebe. Chodí ve stádech.'),'dozer':_t('Drží odstup a střílí trojice ospalých hvězd.'),'spark':_t('Rychlá a létá. Když ji zabiješ, rozprskne se do kruhu jisker.'),'chorist':_t('Drží odstup. Jeho chorál léčí nepřátele kolem, zabij ho první.'),'trophy':_t('Pozlacená socha bossa z dřívějška. Ožije a útočí jako kdysi.'),'shard7':_t('Krouží arénou a útočí silou své kapitoly. Rozbij ho.')},B={'slimeking':_t('Svolává další slizy.'),'lich':_t('Střílí kruhy střel.'),'demon':_t('Vrhá se na tebe a pálí kruhy střel.'),'priest':_t('Volá utopence a pod nohy ti plive louže.'),'warden':_t('Vrhá se, dupe a zhasíná pochodně.'),'ringer':_t('Každý úder zvonu je kruh střel.'),'morvan':_t('Chrání ho tři fylaktérie. Pod polovinou zdraví uzavře arénu.'),'scorpking':_t('Vrhá se a nechává za sebou jed.'),'worm':_t('Plave pod pískem, kde je nezranitelný, a vyráží pod tebou.'),'priestess':_t('Kletbou ti na chvíli obrátí ovládání.'),'sphinx':_t('Nejdřív hlídá sluneční paprsek, pak tě loví, potápí obelisky a volá vojáky.'),'forgelord':_t('Každý úder kladiva je kruh jisker, volá skřety a pod nohy ti lije magma.'),'eel':_t('Plave pod vodou, kde je nezranitelný, a vyráží pod tebou.'),'colossus':_t('Vrhá se a při dopadu se roztříští do kruhu krystalů.'),'titan':_t('Střídá vějíř a kruh magmatu. Pod polovinou zdraví se hora probudí a vybuchuje častěji.'),'crab':_t('Vrhá se bokem na tebe. Voda mu nevadí.'),'pirate':_t('Pomalý a odolný. Voda mu nevadí, po smrti nechá louži.'),'jelly':_t('Pluje do rytmu, na každou dobu vyrazí kupředu. Dotek tě zpomalí.'),'gull':_t('Krouží kolem tebe a střemhlav se vrhá.'),'crabking':_t('Vrhá se na tebe a dopad rozstříkne vějíř bublin. Volá kraby.'),'captain':_t('Pálí salvy dělových koulí a volá utopené piráty.'),'seawitch':_t('Mizí v mlze a objevuje se u tebe. Kruhy bublin a medúzy.'),'seasnake':_t('Krouží kolem tebe, plive vějíře a každý čtvrtý takt se vrhne napříč.'),'kraken':_t('Číhá u okraje paluby, pálí inkoust a útočí chapadly. Pod polovinou zdraví bouře zesílí a chapadla lámou palubu.'),'astrolab':_t('Drží odstup, střílí kruhy a spirály, volá skřítky.'),'nebula':_t('Kape hvězdný sliz a přenáší se k tobě.'),'griffin':_t('Vrhá se napříč a shazuje na tebe hvězdy.'),'orion':_t('Střílí šípy proudem i vějířem a volá vlky.'),'eclipse':_t('Kruhy střel, padající hvězdy a vlci. Když slunce mizí, bojuje dvakrát tvrději.'),'maw':_t('Jde po tobě, otevírá kolem tebe trhliny a volá stíny.'),'hoarder':_t('Drží odstup a metá po tobě obří trosky. Volá vyhaslé.'),'mirror':_t('Vrhá se napříč a přenáší se na opačnou stranu od tebe.'),'moth':_t('Kape prach, volá stíny a zhasíná lucernu.'),'nothing':_t('Spirály a kruhy střel, stíny a oči. Když polyká světlo, střed arény tě táhne do černé díry.'),'thornmom':_t('Jde po tobě a kolem tebe zasévá trnité keře.'),'reaper':_t('Vrhá se napříč a seká kosou přes celou řadu, ve které stojíš.'),'gnomon':_t('Drží odstup, roztáčí stín hodin a v poledne pálí kruhy.'),'honeyq':_t('Volá roje světlušek, kape med a střílí žihadla.'),'phoenix':_t('První tvor nového slunce, hlídá jeho kolébku. Kruhy ohně a ohnivá stopa. Když padne, změní se ve vejce: rozbij ho, než se Fénix vylíhne.'),'usurer':_t('Drží odstup, střílí a když jsi blízko, krade ti zlato. Po smrti ho vrátí.'),'mintmaster':_t('Jde po tobě a pouští lisy přes řádek i sloupec, kde stojíš.'),'gknight':_t('Vrhá se napříč a budí sochy kolem sebe.'),'dragon':_t('Leží na pokladu a chrlí oheň. Čím víc pokladu sebereš, tím je vzteklejší.'),'herald':_t('Aurelův služebník. Kruhy střel a dvořané; v půlce souboje ti řekne pravdu a oko slunce tě začne lovit.'),'stairward':_t('Vrhá se na tebe a pod nohama ti boří schody.'),'curator':_t('Drží odstup a probouzí ozvěny bossů ze své sbírky.'),'sunsmith':_t('Jde po tobě a kladivem ti značí šachovnici pod nohy.'),'den':_t('Den a Noc. Musí padnout do dvou taktů od sebe, jinak jeden oživí druhého.'),'aurel':_t('Čtyři fáze: král, sedm střepů, slunce a poslední jiskra. Ve fázi slunce se schovej do stínu.'),'watchman':_t('Drží odstup a svítí lucernou. Střílí trojice světel a volá můry.'),'ramcount':_t('Nájezdy a kruhy. Počítá ovce: jedna, dvě, tři, a pokaždé jich přiběhne víc.'),'pillowq':_t('Hází kruhy polštářů, které zpomalí, a volá polštářáky.'),'sleepwalk':_t('Jde se zavřenýma očima přímo po tobě a každé čtyři takty se objeví vedle tebe.'),'sandman':_t('Sype spirály ospalého písku. Ve druhé fázi sen mrká dvakrát častěji.'),'stormcrow':_t('Vrhá se po tobě a každé čtyři takty kolem tebe přivolá blesky. Volá papírové draky.'),'millgiant':_t('Na každou dobu točí kříž mouky jako mlýn. Ve druhé fázi má lopatek víc.'),'rodwarden':_t('Každé čtyři takty pošle k tobě řadu blesků. Volá Bouřňáky.'),'kitequeen':_t('Drží odstup, střílí vlnité salvy a pouští hejna draků.'),'thunderbird':_t('Každé čtyři takty prolétne čarou blesků a metá kruhy per. Ve druhé fázi bije bouře každý takt.'),'drownsexton':_t('Každé čtyři takty ti pod nohama otevře tři hroby. Takt předem je vidět kruh, pak z něj vybuchnou bubliny.'),'sandray':_t('Rozjíždí se proti tobě, posílá k tobě řady vířících kruhů a volá hejna ryb.'),'rustsmith':_t('Každé čtyři takty udeří kladivem tam, kde stojíš. Takt předem je vidět velký kruh.'),'inkmother':_t('Drží se opodál, točí spirálu inkoustu a volá hejna. Každé čtyři takty postříká okolí kolem tebe.'),'oblivion':_t('Každých osm taktů sáhne po jedné tvé zbrani a na čtyři takty ti ji vezme. Takt předem nad tebou bliká, kterou. Ve druhé fázi se proud obrátí.'),'brassgolem':_t('Každé čtyři takty dupne a pošle kolem sebe dvojitý kruh nýtů.'),'boiler':_t('Na každou dobu točí spirálu páry a volá Bombičky.'),'gearspider':_t('Rychle se vrhá a pouští zpomalující ozubená kola.'),'drummer':_t('Drží odstup a na každou dobu bubnuje střídavé kruhy.'),'clocktower':_t('Každou „hodinu“ vyjde jiná figura: Smrtka zvoní kruhy, Lakomec krade zlato, Marnivec střílí zrcadlové vějíře a Turek volá vojáky.'),'mushking':_t('Rozhazuje kolem tebe výtrusné louže a volá Výtrusníky.'),'rootworm':_t('Ryje se k tobě a staví ti do cesty kořeny.'),'mossbear':_t('Pomalý, ale každé čtyři takty máchne vlnou vějířů.'),'sporequeen':_t('Točí spirály lepkavých výtrusů, které zpomalují.'),'rootfather':_t('Stojí na místě. Pouští kolem sebe paprsky kořenů a arénu mu zarůstají kořeny i houby.'),'alarm':_t('Zvoní kruhy vln a volá Tikaly.'),'cuckclock':_t('Drží se dál a každé čtyři takty kukne vějíř střel.'),'sandgiant':_t('Pokládá ti pod nohy pomalé bubliny času.'),'pendknight':_t('Střílí do rytmu kyvadla, které se houpe sem a tam.'),'clockmaker':_t('Ručičky z kulek se točí kolem něj. Léčí se, když ho takt nezraníš.'),'clown':_t('Hází kruhy balonků a volá bubáky ze skříní.'),'bogey':_t('Každé čtyři takty se objeví za tvými zády.'),'spidma':_t('Plete lepkavé sítě, které zpomalují, a líhne pavoučky.'),'underbed':_t('Obklíčí tě kruhem stínů, který se stahuje.'),'nmare':_t('Žene na tebe stáda stínů s mezerou. Ve druhé fázi zhasne světla.'),'serpent':_t('Plave pod ledem, kde ho nezraníš. Vynoří se s kruhem střepů a chvíli útočí.'),'fknight':_t('Vrhá se na tebe, dopad rozmetá kruh ledu. Volá ledové přízraky.'),'wendigo':_t('Bleskové výpady končí vějířem střepů. Každé tři takty zavyje a přivolá vlky.'),'yetiking':_t('Střídá obří sněhové koule a dupnutí. Volá sněhuláky a yetie.'),'queen':_t('Kruhy ledových střepů a pomocníci. Pod polovinou zdraví začne aréna zamrzat a v bezpečí jsi jen v zářící runě.')};
+  else if(tab==='world'){const N={'mortar':_t('Hází granáty. Uteč z červeného kruhu, než dopadnou. Jen v Nočních můrách a Nekonečné kryptě.'),'slime':_t('Pomalý, chodí v houfech.'),'bat':_t('Rychlý, létá v kličkách.'),'skeleton':_t('Jde rovnou po tobě.'),'ghost':_t('Pomalu kličkuje k tobě.'),'spider':_t('Malý a hodně rychlý.'),'zombie':_t('Pomalý, ale hodně vydrží.'),'mage':_t('Drží si odstup a střílí.'),'golem':_t('Obr, vydrží hodně a tvrdě bije.'),'wolf':_t('Rozběhne se proti tobě.'),'flameskull':_t('Řítí se na tebe v plamenech.'),'drowned':_t('Pomalý, ve vodě ho nic nezdrží. Po smrti nechá louži, která zpomaluje.'),'bonearcher':_t('Kostlivec s lukem, drží si odstup.'),'digger':_t('Každých pár taktů vykope z hrobu kostlivce.'),'scorp':_t('Vrhá se na tebe a jeho žihadlo otráví.'),'mummy':_t('Odolná. Když tě chytí, zpomalí tě.'),'cultist':_t('Hází vějíř tří nožů.'),'imp':_t('Malý a rychlý, poletuje v kličkách.'),'magslime':_t('Po smrti nechá kaluž magmatu, která pálí.'),'miner':_t('Drží si odstup a hází krumpáče.'),'yeti':_t('Pomalý a odolný. Hází sněhové koule, které zpomalí.'),'wraith':_t('Kličkuje k tobě a jeho dotek zpomaluje.'),'icearcher':_t('Drží si odstup a střílí dvojice ledových šípů, které zpomalí.'),'snowman':_t('Po smrti se rozletí na střepy ledu.'),'crab':_t('Na chvíli se zastaví a pak vyrazí přímo na tebe.'),'pirate':_t('Odolný a po smrti nechá louži, která zpomaluje.'),'jelly':_t('Na každou dobu poskočí k tobě, její dotek zpomaluje.'),'gull':_t('Krouží kolem a střemhlav se vrhá dolů.'),'starimp':_t('Na takt se přenese těsně k tobě.'),'meteor':_t('Rozjede se a vrazí do tebe.'),'starwolf':_t('Mezi vlky svítí čáry, které pálí.'),'comet':_t('Létá rovně napříč a nechává hořící ohon.'),'shade':_t('Rychlý stín, jde rovnou po tobě.'),'hollow':_t('Po smrti se rozpadne na dva stíny.'),'voideye':_t('Vznáší se, drží odstup a střílí vějíř tří střel.'),'devourer':_t('Obr, hodně vydrží a jeho dotek zpomaluje.'),'sunfl':_t('Stojí v trávě a střílí vějíř semen.'),'beetle':_t('Rozběhne se a vrhne se na tebe.'),'firefly':_t('Malá a rychlá, létá v rojích.'),'scarecrow':_t('Pomalý, ale hodně vydrží.'),'gilded':_t('Zlatá socha, která se dala do pohybu. Pomalá a odolná.'),'taxman':_t('Rychlý, a když se tě dotkne, ukradne ti zlato. Zabij ho a vrátí ho.'),'alchem':_t('Drží odstup a hází vějíř lahviček.'),'mimic':_t('Truhla, která kouše. Rozběhne se a vrhne se na tebe.'),'statue':_t('Stojí, dokud se nepřiblížíš nebo do ní neudeříš.'),'sunguard':_t('Obrněný a pomalý, hodně vydrží.'),'dmoth':_t('Rychlá a létá ve vlnách.'),'stormling':_t('Bouřkový mráček, střílí trojice jisker. Nese náboj, takže blesk bije radši do něj než do tebe.'),'papkite':_t('Papírový drak, létá ve vlnách v hejnech.'),'ballbolt':_t('Rychlý kulový blesk. Rozběhne se k tobě a po smrti vybuchne kruhem jisker.'),'windram':_t('Tank z oblaků. Rozběhne se a nabere tě rohy.'),'angler':_t('Na hlavě mu svítí světýlko, které vypadá jako bublina vzduchu. Kdo se nechá nalákat, toho kousne.'),'drowndiver':_t('Pomalý tank v mosazné přilbě. Vydrží hodně ran.'),'urchin':_t('Dokud je daleko, kutálí se k tobě. Pak stojí a čeká. Po smrti vystřelí ostny.'),'fishschool':_t('Malé rybky, které plavou jako jedna vlna.'),'flypage':_t('Vytržená stránka. Přilétá v hejnech a kličkuje.'),'inkblot':_t('Pomalá kaňka. Když padne, rozpadne se na dvě menší.'),'scribe':_t('Drží si odstup a píše řádky: takt předem je vidět čára, pak z ní vystříkne inkoust.'),'tome':_t('Tlustý svazek. Stojí mezi regály jako kniha, dokud nepřijdeš blíž.'),'windsoldier':_t('Natažený voják pochoduje přímo na tebe.'),'bomblet':_t('Rozběhne se k tobě a po smrti vybuchne kruhem střepů.'),'turret':_t('Mosazná střílna. Střílí trojice střel.'),'cinder':_t('Uhlík z kotle, létá ve vlnách v hejnech.'),'rooter':_t('Vyhrabe se ze země a rozběhne se na tebe.'),'sporer':_t('Střílí výtrusy, otráví dotekem a po smrti nechá louži.'),'woodman':_t('Tank. Když se tě dotkne, zpomalí tě.'),'glowfly':_t('Světluška, krouží ve vlnách v hejnech.'),'ticker':_t('Skáče jen na dobu, mezi dobami skoro stojí.'),'cuckoo':_t('Vykoukne a z dálky vystřelí.'),'pendulum':_t('Houpe se obloukem ve vlnách.'),'sifter':_t('Tank. Po smrti nechá pomalou bublinu času.'),'swarmcog':_t('Malé a rychlé kolečko, valí se v hejnech.'),'lurker':_t('Číhač: hýbe se, jen když se na něj nedíváš. Otoč se k němu a zmrzne.'),'eyes':_t('Z dálky střílí. Ve tmě ho prozradí jen oči.'),'closetbug':_t('Vyřítí se ze skříně rovnou na tebe.'),'spiderling':_t('Malý a rychlý, chodí v hejnech.'),'mare':_t('Přijde, když tě dožene Strach. Hodně vydrží.'),'pillow':_t('Měkký, ale hodně vydrží. Po smrti se rozprskne peří, které tě zpomalí.'),'sheep':_t('Rozběhne se a vrazí do tebe. Chodí ve stádech.'),'dozer':_t('Drží odstup a střílí trojice ospalých hvězd.'),'spark':_t('Rychlá a létá. Když ji zabiješ, rozprskne se do kruhu jisker.'),'chorist':_t('Drží odstup. Jeho chorál léčí nepřátele kolem, zabij ho první.'),'trophy':_t('Pozlacená socha bossa z dřívějška. Ožije a útočí jako kdysi.'),'shard7':_t('Krouží arénou a útočí silou své kapitoly. Rozbij ho.')},B={'slimeking':_t('Svolává další slizy.'),'lich':_t('Střílí kruhy střel.'),'demon':_t('Vrhá se na tebe a pálí kruhy střel.'),'priest':_t('Volá utopence a pod nohy ti plive louže.'),'warden':_t('Vrhá se, dupe a zhasíná pochodně.'),'ringer':_t('Každý úder zvonu je kruh střel.'),'morvan':_t('Chrání ho tři fylaktérie. Pod polovinou zdraví uzavře arénu.'),'scorpking':_t('Vrhá se a nechává za sebou jed.'),'worm':_t('Plave pod pískem, kde je nezranitelný, a vyráží pod tebou.'),'priestess':_t('Kletbou ti na chvíli obrátí ovládání.'),'sphinx':_t('Nejdřív hlídá sluneční paprsek, pak tě loví, potápí obelisky a volá vojáky.'),'forgelord':_t('Každý úder kladiva je kruh jisker, volá skřety a pod nohy ti lije magma.'),'eel':_t('Plave pod vodou, kde je nezranitelný, a vyráží pod tebou.'),'colossus':_t('Vrhá se a při dopadu se roztříští do kruhu krystalů.'),'titan':_t('Střídá vějíř a kruh magmatu. Pod polovinou zdraví se hora probudí a vybuchuje častěji.'),'crab':_t('Vrhá se bokem na tebe. Voda mu nevadí.'),'pirate':_t('Pomalý a odolný. Voda mu nevadí, po smrti nechá louži.'),'jelly':_t('Pluje do rytmu, na každou dobu vyrazí kupředu. Dotek tě zpomalí.'),'gull':_t('Krouží kolem tebe a střemhlav se vrhá.'),'crabking':_t('Vrhá se na tebe a dopad rozstříkne vějíř bublin. Volá kraby.'),'captain':_t('Pálí salvy dělových koulí a volá utopené piráty.'),'seawitch':_t('Mizí v mlze a objevuje se u tebe. Kruhy bublin a medúzy.'),'seasnake':_t('Krouží kolem tebe, plive vějíře a každý čtvrtý takt se vrhne napříč.'),'kraken':_t('Číhá u okraje paluby, pálí inkoust a útočí chapadly. Pod polovinou zdraví bouře zesílí a chapadla lámou palubu.'),'astrolab':_t('Drží odstup, střílí kruhy a spirály, volá skřítky.'),'nebula':_t('Kape hvězdný sliz a přenáší se k tobě.'),'griffin':_t('Vrhá se napříč a shazuje na tebe hvězdy.'),'orion':_t('Střílí šípy proudem i vějířem a volá vlky.'),'eclipse':_t('Kruhy střel, padající hvězdy a vlci. Když slunce mizí, bojuje dvakrát tvrději.'),'maw':_t('Jde po tobě, otevírá kolem tebe trhliny a volá stíny.'),'hoarder':_t('Drží odstup a metá po tobě obří trosky. Volá vyhaslé.'),'mirror':_t('Vrhá se napříč a přenáší se na opačnou stranu od tebe.'),'moth':_t('Kape prach, volá stíny a zhasíná lucernu.'),'nothing':_t('Spirály a kruhy střel, stíny a oči. Když polyká světlo, střed arény tě táhne do černé díry.'),'thornmom':_t('Jde po tobě a kolem tebe zasévá trnité keře.'),'reaper':_t('Vrhá se napříč a seká kosou přes celou řadu, ve které stojíš.'),'gnomon':_t('Drží odstup, roztáčí stín hodin a v poledne pálí kruhy.'),'honeyq':_t('Volá roje světlušek, kape med a střílí žihadla.'),'phoenix':_t('První tvor nového slunce, hlídá jeho kolébku. Kruhy ohně a ohnivá stopa. Když padne, změní se ve vejce: rozbij ho, než se Fénix vylíhne.'),'usurer':_t('Drží odstup, střílí a když jsi blízko, krade ti zlato. Po smrti ho vrátí.'),'mintmaster':_t('Jde po tobě a pouští lisy přes řádek i sloupec, kde stojíš.'),'gknight':_t('Vrhá se napříč a budí sochy kolem sebe.'),'dragon':_t('Leží na pokladu a chrlí oheň. Čím víc pokladu sebereš, tím je vzteklejší.'),'herald':_t('Aurelův služebník. Kruhy střel a dvořané; v půlce souboje ti řekne pravdu a oko slunce tě začne lovit.'),'stairward':_t('Vrhá se na tebe a pod nohama ti boří schody.'),'curator':_t('Drží odstup a probouzí ozvěny bossů ze své sbírky.'),'sunsmith':_t('Jde po tobě a kladivem ti značí šachovnici pod nohy.'),'den':_t('Den a Noc. Musí padnout do dvou taktů od sebe, jinak jeden oživí druhého.'),'aurel':_t('Čtyři fáze: král, sedm střepů, slunce a poslední jiskra. Ve fázi slunce se schovej do stínu.'),'watchman':_t('Drží odstup a svítí lucernou. Střílí trojice světel a volá můry.'),'ramcount':_t('Nájezdy a kruhy. Počítá ovce: jedna, dvě, tři, a pokaždé jich přiběhne víc.'),'pillowq':_t('Hází kruhy polštářů, které zpomalí, a volá polštářáky.'),'sleepwalk':_t('Jde se zavřenýma očima přímo po tobě a každé čtyři takty se objeví vedle tebe.'),'sandman':_t('Sype spirály ospalého písku. Ve druhé fázi sen mrká dvakrát častěji.'),'stormcrow':_t('Vrhá se po tobě a každé čtyři takty kolem tebe přivolá blesky. Volá papírové draky.'),'millgiant':_t('Na každou dobu točí kříž mouky jako mlýn. Ve druhé fázi má lopatek víc.'),'rodwarden':_t('Každé čtyři takty pošle k tobě řadu blesků. Volá Bouřňáky.'),'kitequeen':_t('Drží odstup, střílí vlnité salvy a pouští hejna draků.'),'thunderbird':_t('Každé čtyři takty prolétne čarou blesků a metá kruhy per. Ve druhé fázi bije bouře každý takt.'),'librarian':_t('Každé čtyři takty utiší místo kolem tebe: takt předem jsou vidět kruhy, pak z nich vystříkne inkoust.'),'quillmaster':_t('Drží si odstup a každé čtyři takty napíše kolem tebe řádky. Stůj mezi nimi.'),'blotking':_t('Kape pod tebe kaňky a každé čtyři takty postříká okolí inkoustem.'),'censor':_t('Rozjíždí se proti tobě a každé čtyři takty škrtne řádek, na kterém stojíš. Ve druhé fázi i sloupec.'),'chronicler':_t('Píše kolem sebe řádky jako paprsky. Na začátku boje a ve dvou dalších fázích ti přepíše jednu kletbu.'),'drownsexton':_t('Každé čtyři takty ti pod nohama otevře tři hroby. Takt předem je vidět kruh, pak z něj vybuchnou bubliny.'),'sandray':_t('Rozjíždí se proti tobě, posílá k tobě řady vířících kruhů a volá hejna ryb.'),'rustsmith':_t('Každé čtyři takty udeří kladivem tam, kde stojíš. Takt předem je vidět velký kruh.'),'inkmother':_t('Drží se opodál, točí spirálu inkoustu a volá hejna. Každé čtyři takty postříká okolí kolem tebe.'),'oblivion':_t('Každých osm taktů sáhne po jedné tvé zbrani a na čtyři takty ti ji vezme. Takt předem nad tebou bliká, kterou. Ve druhé fázi se proud obrátí.'),'brassgolem':_t('Každé čtyři takty dupne a pošle kolem sebe dvojitý kruh nýtů.'),'boiler':_t('Na každou dobu točí spirálu páry a volá Bombičky.'),'gearspider':_t('Rychle se vrhá a pouští zpomalující ozubená kola.'),'drummer':_t('Drží odstup a na každou dobu bubnuje střídavé kruhy.'),'clocktower':_t('Každou „hodinu“ vyjde jiná figura: Smrtka zvoní kruhy, Lakomec krade zlato, Marnivec střílí zrcadlové vějíře a Turek volá vojáky.'),'mushking':_t('Rozhazuje kolem tebe výtrusné louže a volá Výtrusníky.'),'rootworm':_t('Ryje se k tobě a staví ti do cesty kořeny.'),'mossbear':_t('Pomalý, ale každé čtyři takty máchne vlnou vějířů.'),'sporequeen':_t('Točí spirály lepkavých výtrusů, které zpomalují.'),'rootfather':_t('Stojí na místě. Pouští kolem sebe paprsky kořenů a arénu mu zarůstají kořeny i houby.'),'alarm':_t('Zvoní kruhy vln a volá Tikaly.'),'cuckclock':_t('Drží se dál a každé čtyři takty kukne vějíř střel.'),'sandgiant':_t('Pokládá ti pod nohy pomalé bubliny času.'),'pendknight':_t('Střílí do rytmu kyvadla, které se houpe sem a tam.'),'clockmaker':_t('Ručičky z kulek se točí kolem něj. Léčí se, když ho takt nezraníš.'),'clown':_t('Hází kruhy balonků a volá bubáky ze skříní.'),'bogey':_t('Každé čtyři takty se objeví za tvými zády.'),'spidma':_t('Plete lepkavé sítě, které zpomalují, a líhne pavoučky.'),'underbed':_t('Obklíčí tě kruhem stínů, který se stahuje.'),'nmare':_t('Žene na tebe stáda stínů s mezerou. Ve druhé fázi zhasne světla.'),'serpent':_t('Plave pod ledem, kde ho nezraníš. Vynoří se s kruhem střepů a chvíli útočí.'),'fknight':_t('Vrhá se na tebe, dopad rozmetá kruh ledu. Volá ledové přízraky.'),'wendigo':_t('Bleskové výpady končí vějířem střepů. Každé tři takty zavyje a přivolá vlky.'),'yetiking':_t('Střídá obří sněhové koule a dupnutí. Volá sněhuláky a yetie.'),'queen':_t('Kruhy ledových střepů a pomocníci. Pod polovinou zdraví začne aréna zamrzat a v bezpečí jsi jen v zářící runě.')};
     h=gdSec(_t('Hrdinové'))+Object.keys(HEROES).map(id=>gdRow(dataUrl(SPR.hero[id]),HEROES[id].name,HEROES[id].desc+(HEROES[id].soon?' '+_t('Přijde s kapitolou ')+SOON_CH[HEROES[id].soon]+_t('. Jeho zbraň dostanou všichni, až ho vylepšíš na úroveň 8.'):''))).join('')
      +CHAPTERS.map(C=>gdSec(_t('Kapitola ')+ROMAN_CH[C.i]+' · '+C.name)+C.maps.map(id=>gdRow(thumbs[id]?thumbs[id].toDataURL():thumbUrl(id),MAPS[id].name+(MAPS[id].finale?_t(' (finále)'):''),MAPS[id].desc)).join('')).join('')
      +gdSec(_t('Nepřátelé'))+ENEMY_IDS.filter(id=>!ENEMY_DEFS[id].noHit).map(id=>gdRow(dataUrl(SPR.enemy[id]),ENEMY_DEFS[id].name,N[id]||'')).join('')
@@ -11431,6 +11724,7 @@ const ACH=[
  {id:'eclipse',ic:'trophy',name:_t('Strážce hvězd'),desc:_t('Poraz Zatmění ve finále kapitoly VI.'),title:_t('Strážce hvězd'),n:1,v:()=>save.cleared.zatmeni?1:0,g:900},
  {id:'nothing',ic:'trophy',name:_t('Světlonoš'),desc:_t('Poraz Nicotu ve finále kapitoly VII.'),title:_t('Světlonoš'),n:1,v:()=>save.cleared.nicota?1:0,g:1000},
  {id:'phoenix',ic:'trophy',name:_t('Lovec fénixe'),desc:_t('Poraz Fénixe úsvitu ve finále kapitoly VIII.'),title:_t('Lovec fénixe'),n:1,v:()=>save.cleared.kolebka?1:0,g:1200},
+ {id:'chronicler',ic:'trophy',name:_t('Poslední slovo'),desc:_t('Poraz Kronikářku ve finále kapitoly XVIII.'),title:_t('Kronikář'),n:1,v:()=>clEver('osud')?1:0,g:3600},
  {id:'oblivion',ic:'trophy',name:_t('Nezapomenutelný'),desc:_t('Poraz Zapomnění ve finále kapitoly XVII.'),title:_t('Kdo si pamatuje'),n:1,v:()=>clEver('zapomneni')?1:0,g:3400},
  {id:'thunderbird',ic:'trophy',name:_t('Krotitel hromu'),desc:_t('Poraz Hromového ptáka ve finále kapitoly XVI.'),title:_t('Pán bouře'),n:1,v:()=>clEver('hnizdo')?1:0,g:3200},
  {id:'clocktower',ic:'trophy',name:_t('Poslední hodina'),desc:_t('Poraz Orloj ve finále kapitoly XV.'),title:_t('Strojník snu'),n:1,v:()=>clEver('orloj')?1:0,g:3000},
@@ -11494,7 +11788,7 @@ const Q_PL={slime:_t('slizů'),bat:_t('netopýrů'),skeleton:_t('kostlivců'),gh
  drowned:_t('utopenců'),bonearcher:_t('kostěných lučištníků'),digger:_t('hrobníků'),scorp:_t('štírů'),cultist:_t('pouštních kultistů'),mummy:_t('mumií'),imp:_t('ohnivých skřetů'),magslime:_t('magmových slizů'),
  miner:_t('duchů horníků'),wraith:_t('ledových přízraků'),snowman:_t('sněhuláků'),icearcher:_t('ledových lučištníků'),yeti:_t('yetiů'),crab:_t('krabů'),pirate:_t('utopených pirátů'),gull:_t('racků'),jelly:_t('medúz'),
  starimp:_t('hvězdných skřítků'),meteor:_t('meteoritů'),starwolf:_t('souhvězdních vlků'),comet:_t('komet'),
- shade:_t('stínů'),hollow:_t('vyhaslých'),voideye:_t('očí prázdnoty'),devourer:_t('požíračů'),sunfl:_t('slunečnic'),beetle:_t('chroustů'),firefly:_t('světlušek'),scarecrow:_t('strašáků'),gilded:_t('pozlacených'),taxman:_t('výběrčích'),alchem:_t('alchymistů'),mimic:_t('mimiků'),statue:_t('soch'),sunguard:_t('slunečních strážců'),dmoth:_t('můr'),windsoldier:_t('vojáků'),angler:_t('ďasů'),drowndiver:_t('utopených potápěčů'),urchin:_t('ježovek'),fishschool:_t('hejn'),stormling:_t('bouřňáků'),papkite:_t('papírových draků'),ballbolt:_t('kulových blesků'),windram:_t('větrných beranů'),bomblet:_t('bombiček'),turret:_t('střílen'),cinder:_t('uhlíků'),rooter:_t('kořenáčů'),sporer:_t('výtrusníků'),woodman:_t('dřeváků'),glowfly:_t('světlun'),ticker:_t('tikalů'),cuckoo:_t('kukaček'),pendulum:_t('kyvadel'),sifter:_t('přesýpačů'),swarmcog:_t('koleček'),lurker:_t('číhačů'),eyes:_t('očí ve tmě'),closetbug:_t('bubáků'),spiderling:_t('pavoučků'),mare:_t('nočních kobyl'),pillow:_t('polštářáků'),sheep:_t('ovcí'),dozer:_t('uspávačů'),spark:_t('jisker'),chorist:_t('zpěváků kůru'),trophy:_t('ozvěn'),shard7:_t('střepů')};
+ shade:_t('stínů'),hollow:_t('vyhaslých'),voideye:_t('očí prázdnoty'),devourer:_t('požíračů'),sunfl:_t('slunečnic'),beetle:_t('chroustů'),firefly:_t('světlušek'),scarecrow:_t('strašáků'),gilded:_t('pozlacených'),taxman:_t('výběrčích'),alchem:_t('alchymistů'),mimic:_t('mimiků'),statue:_t('soch'),sunguard:_t('slunečních strážců'),dmoth:_t('můr'),windsoldier:_t('vojáků'),angler:_t('ďasů'),drowndiver:_t('utopených potápěčů'),urchin:_t('ježovek'),fishschool:_t('hejn'),flypage:_t('stránek'),inkblot:_t('kaněk'),scribe:_t('písařů'),tome:_t('svazků'),stormling:_t('bouřňáků'),papkite:_t('papírových draků'),ballbolt:_t('kulových blesků'),windram:_t('větrných beranů'),bomblet:_t('bombiček'),turret:_t('střílen'),cinder:_t('uhlíků'),rooter:_t('kořenáčů'),sporer:_t('výtrusníků'),woodman:_t('dřeváků'),glowfly:_t('světlun'),ticker:_t('tikalů'),cuckoo:_t('kukaček'),pendulum:_t('kyvadel'),sifter:_t('přesýpačů'),swarmcog:_t('koleček'),lurker:_t('číhačů'),eyes:_t('očí ve tmě'),closetbug:_t('bubáků'),spiderling:_t('pavoučků'),mare:_t('nočních kobyl'),pillow:_t('polštářáků'),sheep:_t('ovcí'),dozer:_t('uspávačů'),spark:_t('jisker'),chorist:_t('zpěváků kůru'),trophy:_t('ozvěn'),shard7:_t('střepů')};
 const Q_ACC={knight:_t('Rytíře'),archer:_t('Střelce'),mage:_t('Mága'),builder:_t('Stavitele'),bard:_t('Barda')};
 const qMin=s=>Math.floor(s/60)+_t(' min')+(s%60?' '+(s%60)+' s':'');
 const Q_TPL=[
@@ -11569,6 +11863,7 @@ const WANTED={baron:{map:'hrbitov',e:'skeleton',name:_t('Kostěný baron'),desc:
   comet:{map:'hvezdarna',e:'comet',name:_t('Bludná kometa'),desc:_t('Křižuje mapu a za sebou nechává hořící ohon. Na úder metá kruh jisker.')},
   nameless:{map:'okraj',e:'hollow',name:_t('Bezejmenný'),desc:_t('Mizí ve tmě a objeví se ti za zády. Na úder metá kruh stínů.')},
   rohac:{map:'rozbresk',e:'beetle',name:_t('Zlatý roháč'),desc:_t('Vrhá se po tobě a kudy proběhne, tam vyrostou trny. Na úder metá kruh zlatých krovek.')},
+  forbook:{map:'archiv',e:'tome',name:_t('Zakázaná kniha'),desc:_t('Kniha, kterou nikdo nesmí otevřít. Na úder metá kruh stránek a každé dva takty k tobě napíše řádek.')},
   kingangler:{map:'zpristav',e:'angler',name:_t('Král ďasů'),desc:_t('Obří ďas se světýlkem jako maják. Na úder metá kruh ostnů a každý takt k tobě pošle trojici zubů.')},
   thunkite:{map:'oblaka',e:'papkite',name:_t('Hromový drak'),desc:_t('Obří drak z hromového papíru. Na úder metá kruh jisker a každý takt vedle tebe přivolá blesk.')},
   goldspring:{map:'kola',e:'windsoldier',name:_t('Zlatý natahovák'),desc:_t('Voják ze zlata s obřím klíčem v zádech. Na úder se natáhne a vyrazí, každý takt pustí kruh nýtů.')},
@@ -11578,7 +11873,7 @@ const WANTED={baron:{map:'hrbitov',e:'skeleton',name:_t('Kostěný baron'),desc:
   blacksheep:{map:'ovci',e:'sheep',name:_t('Černá ovce'),desc:_t('Ovce, kterou nikdo nespočítal. Na úder metá kruh vlny a každou chvíli za ní přiběhnou další ovce.')},
   crownguard:{map:'schody',e:'sunguard',name:_t('Korunní strážce'),desc:_t('Obrněný strážce slunce. Na úder metá kruh světla a kudy projde, tam se prolomí schody.')},
   treasurer:{map:'predmesti',e:'mimic',name:_t('Pokladník'),desc:_t('Truhla, která utíká s cizím zlatem. Na úder metá kruh mincí a kudy proběhne, tam zezlátne zem.')}};
-const WANT_OF={};for(const id of MAP_IDS)WANT_OF[id]=({c1:'baron',c2:'widow',c3:'smith',c4:'bigfoot',c5:'seawolf',c6:'comet',c7:'nameless',c8:'rohac',c9:'treasurer',c10:'crownguard',c11:'blacksheep',c12:'bigbug',c13:'goldcog',c14:'glowcap',c15:'goldspring',c16:'thunkite',c17:'kingangler'})[CH_OF[id].id];
+const WANT_OF={};for(const id of MAP_IDS)WANT_OF[id]=({c1:'baron',c2:'widow',c3:'smith',c4:'bigfoot',c5:'seawolf',c6:'comet',c7:'nameless',c8:'rohac',c9:'treasurer',c10:'crownguard',c11:'blacksheep',c12:'bigbug',c13:'goldcog',c14:'glowcap',c15:'goldspring',c16:'thunkite',c17:'kingangler',c18:'forbook'})[CH_OF[id].id];
 const W_RW={g:150,m:20,c:2,itemP:.35};
 
 const qHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};
@@ -11700,6 +11995,7 @@ function updateWanted(dt){
       e.x=clamp(tp.x-f.x*44,16,sz-16);e.y=clamp(tp.y-f.y*44,16,sz-16);ring(e.x,e.y,10,46,e.dmg*.4,run.t,srcOf(e));sfx('zap');}}
   else if(e.want==='treasurer'){if(e.wA<=0&&run.beatNow){e.wA=2.4;ring(e.x,e.y,12,48,e.dmg*.4,run.t,srcOf(e));sfx('coin');}if(e.wB<=0&&run.barNow){e.wB=3;for(const q of run.enemies)if(!q.dead&&Math.hypot(q.x-e.x,q.y-e.y)<60)gildEnemy(q);}}
   else if(e.want==='blacksheep'){if(e.wA<=0&&run.beatNow){e.wA=2.4;ring(e.x,e.y,10,44,e.dmg*.4,run.t,srcOf(e));sfx('zap');}if(e.wB<=0&&run.barNow&&run.enemies.length<160){e.wB=4;for(let i=0;i<3;i++){const a=Math.random()*6.283;run.enemies.push(makeEnemy('sheep',clamp(e.x+Math.cos(a)*30,16,run.map.size-16),clamp(e.y+Math.sin(a)*30,16,run.map.size-16),false));}}}
+  else if(e.want==='forbook'){if(e.wA<=0&&run.beatNow){e.wA=2.4;ring(e.x,e.y,10,44,e.dmg*.4,run.t,srcOf(e));sfx('pop');}if(e.wB<=0&&run.barNow){e.wB=2;const tp=run.pls?nearPl(e.x,e.y):run.p;c18Line(e,e.x,e.y,tp.x+(tp.x-e.x)*.3,tp.y+(tp.y-e.y)*.3,12,.6);}}
   else if(e.want==='kingangler'){if(e.wA<=0&&run.beatNow){e.wA=2.4;ring(e.x,e.y,10,44,e.dmg*.4,run.t,srcOf(e));sfx('pop');}if(e.wB<=0&&run.barNow){e.wB=2;const tp=run.pls?nearPl(e.x,e.y):run.p;fan(e.x,e.y,Math.atan2(tp.y-e.y,tp.x-e.x),3,.25,60,e.dmg*.4,srcOf(e));}}
   else if(e.want==='thunkite'){if(e.wA<=0&&run.beatNow){e.wA=2.4;ring(e.x,e.y,10,44,e.dmg*.4,run.t,srcOf(e));sfx('zap');}if(e.wB<=0&&run.barNow){e.wB=2;const tp=run.pls?nearPl(e.x,e.y):run.p;c16Bolt(e,tp.x+rnd(-30,30),tp.y+rnd(-30,30),26);}}
   else if(e.want==='goldspring'){if(e.wA<=0&&run.beatNow){e.wA=1.6;const p=run.p,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;e.kx=(e.kx||0)+dx/d*160;e.ky=(e.ky||0)+dy/d*160;}if(e.wB<=0&&run.barNow){e.wB=2;ring(e.x,e.y,12,40,e.dmg*.4,run.t,srcOf(e));sfx('zap');}}
